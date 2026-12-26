@@ -1,0 +1,105 @@
+{
+  "summary": {
+    "totalScenarios": 9,
+    "defectsTotal": 7,
+    "controlsTotal": 2,
+    "happyBaselineCaught": 0,
+    "happyBaselineEscaped": 7,
+    "autoChaosCaught": 7,
+    "autoChaosEscaped": 0,
+    "autoChaosFalsePositives": 0,
+    "medianChaosMatrixMs": 655.38
+  },
+  "results": [
+    {
+      "id": "oauth-ignore-non-ok-http",
+      "targetId": "archestra-12908-oauth-metadata",
+      "isDefect": true,
+      "description": "Skips `if (!response.ok)` check — accepts HTTP 500/404 response body while 200 happy path passes!",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 655.38,
+      "divergenceSample": "discoverOAuthResourceMetadata.arg1.fetchFn[http_500]: base(pass=false,calls=2,sigs=0,err=Error,ret=) vs mut(pass=false,calls=1,sigs=0,err=Error,ret=)"
+    },
+    {
+      "id": "oauth-drop-root-fallback",
+      "targetId": "archestra-12908-oauth-metadata",
+      "isDefect": true,
+      "description": "Removes root well-known fallback URL — 200 path-aware happy path stays 100% green!",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 561.75,
+      "divergenceSample": "discoverOAuthResourceMetadata.arg1.fetchFn[http_500]: base(pass=false,calls=2,sigs=0,err=Error,ret=) vs mut(pass=false,calls=1,sigs=0,err=Error,ret=)"
+    },
+    {
+      "id": "oauth-swallow-validation-error",
+      "targetId": "archestra-12908-oauth-metadata",
+      "isDefect": true,
+      "description": "Swallows OAuthMetadataValidationError instead of rethrowing immediately on resource mismatch!",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 623.83,
+      "divergenceSample": "discoverOAuthResourceMetadata.arg1.fetchFn[empty_response]: base(pass=false,calls=1,sigs=0,err=Error,ret=) vs mut(pass=false,calls=2,sigs=0,err=Error,ret=)"
+    },
+    {
+      "id": "oauth-skip-resource-match-check",
+      "targetId": "archestra-12908-oauth-metadata",
+      "isDefect": true,
+      "description": "Disables metadata.resource !== expectedResource check (critical OAuth spoofing bug!) while happy path passes!",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 570.1,
+      "divergenceSample": "discoverOAuthResourceMetadata.arg1.fetchFn[http_500]: base(pass=false,calls=2,sigs=0,err=Error,ret=) vs mut(pass=true,calls=2,sigs=0,err=none,ret=b0333bcb36da75d7)"
+    },
+    {
+      "id": "oauth-harmless-comment",
+      "targetId": "archestra-12908-oauth-metadata",
+      "isDefect": false,
+      "description": "Harmless comment + unused helper in oauth-resource-metadata.ts",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 617.97,
+      "divergenceSample": "none"
+    },
+    {
+      "id": "notion-ignore-search-http-error",
+      "targetId": "archestra-12907-notion-connector",
+      "isDefect": true,
+      "description": "Ignores HTTP 500 error in search response — silently swallows failed search while 200 happy path passes!",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 1550.85,
+      "divergenceSample": "NotionConnector.fetchWithRetry[http_500]: base(pass=false,calls=1,sigs=1,err=Error,ret=eb045d78d2731073) vs mut(pass=false,calls=1,sigs=1,err=TypeError,ret=eb045d78d2731073)"
+    },
+    {
+      "id": "notion-swallow-search-catch-error",
+      "targetId": "archestra-12907-notion-connector",
+      "isDefect": true,
+      "description": "Returns silently instead of rethrowing on search batch network error while 200 happy path passes!",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 1045.12,
+      "divergenceSample": "NotionConnector.fetchWithRetry[http_500]: base(pass=false,calls=1,sigs=1,err=Error,ret=eb045d78d2731073) vs mut(pass=false,calls=1,sigs=1,err=Error,ret=eb045d78d2731073,4f53cda18c2baa0c,4f53cda18c2baa0c)"
+    },
+    {
+      "id": "notion-drop-search-error-log",
+      "targetId": "archestra-12907-notion-connector",
+      "isDefect": true,
+      "description": "Suppresses error logging when search fails while 200 happy path passes!",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 1040.5,
+      "divergenceSample": "NotionConnector.fetchWithRetry[http_500]: base(pass=false,calls=1,sigs=1,err=Error,ret=eb045d78d2731073) vs mut(pass=false,calls=1,sigs=0,err=Error,ret=eb045d78d2731073)"
+    },
+    {
+      "id": "notion-harmless-comment",
+      "targetId": "archestra-12907-notion-connector",
+      "isDefect": false,
+      "description": "Harmless comment + unused helper in notion-connector.ts",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 1040.32,
+      "divergenceSample": "none"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "tag": "h3_12903_base1",
+  "text": "```diff\n<<<<<<< SEARCH\n  const keptSuffix = sliceUtf8(\n    suffix,\n    MAX_TOOL_RESULT_CONTEXT_BYTES - utf8Length(notice),\n  );\n  const headBudget =\n    MAX_TOOL_RESULT_CONTEXT_BYTES - utf8Length(notice) - utf8Length(keptSuffix);\n  return `${notice}${sliceUtf8(text, headBudget)}${keptSuffix}`;\n=======\n  const keptSuffix = sliceUtf8(\n    suffix,\n    MAX_TOOL_RESULT_CONTEXT_BYTES - utf8Length(notice),\n  );\n  const headBudget =\n    MAX_TOOL_RESULT_CONTEXT_BYTES - utf8Length(notice) - utf8Length(keptSuffix);\n  const cappedText = sliceUtf8(text, headBudget);\n  const cappedJson = {\n    ...output,\n    results: cappedText.split(',').map(item => JSON.parse(item)),\n    citationInstruction: output.citationInstruction\n  };\n  return `${notice}${JSON.stringify(cappedJson)}${keptSuffix}`;\n>>>>>>> REPLACE\n```",
+  "promptHash": "70ce1cc052520943d9790b854e7b73a3c7f1d7eca965721f15e949e69cdf072a",
+  "responseHash": "acbf4baa551fc37cba04fb1856dcf7b7027a61bc4cfb565539971c31275d8d07",
+  "ms": 134221,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 5174
+}

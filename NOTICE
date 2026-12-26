@@ -1,0 +1,24 @@
+Aileron IDE
+Copyright (c) 2026 Aileron Technologies SAS
+
+This product includes software developed by Aileron Technologies SAS
+(https://aileron-tech.com, Aix-en-Provence, France).
+
+Licensing:
+- Open-source core: GNU Affero General Public License v3.0 only
+  (SPDX-License-Identifier: AGPL-3.0-only). See LICENSE.
+- Commercial dual-license: available separately from Aileron Technologies SAS
+  (LicenseRef-Aileron-Commercial). See COMMERCIAL_LICENSE.md.
+
+Contributions:
+All external contributions require acceptance of the Contributor License
+Agreement in CLA.md so Aileron Technologies SAS retains full dual-licensing
+rights.
+
+Related and third-party components:
+- Wingbox (https://github.com/aileron-tech/wingbox):
+  Copyright (c) 2026 Aileron Technologies SAS, licensed under AGPL-3.0-only
+  (portions released in Wingbox 0.31.1 and earlier carry an MIT notice).
+- TypeScript: Apache-2.0 License (Microsoft Corporation).
+- Bun runtime dependencies: see package.json and bun.lock in each workspace
+  package for third-party dependency licenses.

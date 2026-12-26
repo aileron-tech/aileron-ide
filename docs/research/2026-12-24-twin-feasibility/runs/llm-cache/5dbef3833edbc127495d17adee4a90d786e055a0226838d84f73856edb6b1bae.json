@@ -1,0 +1,10 @@
+{
+  "tag": "h3_12905_base1",
+  "text": "```ts\n<<<<<<< SEARCH\n  client_id: getMcpOAuthClientMetadataUrl(),\n=======\n  client_id: config.mcpOAuthClientMetadataUrl || getMcpOAuthClientMetadataUrl(),\n>>>>>>> REPLACE\n```",
+  "promptHash": "fc95de122dc3cab091da6670b0bc2a87b210fd41cc1acc765ae1efde3b2dc120",
+  "responseHash": "8c4d74445d3fbd532b2135235cdb81761c75ee8a360c901d7a92ca57c0351425",
+  "ms": 92628,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 5987
+}

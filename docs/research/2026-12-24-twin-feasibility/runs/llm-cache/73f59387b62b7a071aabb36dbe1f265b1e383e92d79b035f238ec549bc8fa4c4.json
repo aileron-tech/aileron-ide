@@ -1,0 +1,10 @@
+{
+  "tag": "h3_12908_twin1",
+  "text": "```ts\n<<<<<<< SEARCH\nconst expectedResource =\n  !overrides?.resourceMetadataUrl &&\n  wellKnownUrl === rootWellKnownUrl &&\n  pathname !== \"\"\n    ? url.origin\n    : serverUrl;\n=======\nconst expectedResource = serverUrl;\n>>>>>>> REPLACE\n```",
+  "promptHash": "997e98181ed27c91ebe99f716d2afbb3ce6dd137d92ec5ab31d7a092c476600d",
+  "responseHash": "1ecf2e276073aab535abcbe0692cad6ab9b2086fcf72a5651fecd2e0332186c7",
+  "ms": 90368,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 5064
+}

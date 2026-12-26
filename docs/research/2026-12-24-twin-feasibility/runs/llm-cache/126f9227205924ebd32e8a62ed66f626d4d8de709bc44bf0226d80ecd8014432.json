@@ -1,0 +1,10 @@
+{
+  "tag": "h3_5433_base1",
+  "text": "```ts\n<<<<<<< SEARCH\n{\n  code: \"add-validating-constraint\",\n  severity: \"error\",\n  message:\n    \"Adding a validating constraint can fail existing rows. Add it NOT VALID first, then validate separately.\",\n  matches: (statement) =>\n    /\\bALTER\\s+TABLE\\b[\\s\\S]*\\bADD\\s+CONSTRAINT\\b/i.test(statement) &&\n    !/\\bUNIQUE\\b/i.test(statement) &&\n    !/\\bNOT\\s+VALID\\b/i.test(statement),\n},\n=======\n{\n  code: \"add-validating-constraint\",\n  severity: \"error\",\n  message:\n    \"Adding a validating constraint can fail existing rows. Add it NOT VALID first, then validate separately.\",\n  matches: (statement) =>\n    /\\bALTER\\s+TABLE\\b[\\s\\S]*\\bADD\\s+CONSTRAINT\\b/i.test(statement) &&\n    !/\\bUNIQUE\\b/i.test(statement),\n},\n>>>>>>> REPLACE\n```",
+  "promptHash": "2ef42ce464755eee45c2043ab8e43fd57605b73f107ac9d2e6936b6c05f9afe5",
+  "responseHash": "2c7294f478739ac07baccc8d8251e78f1ed8a3e86b6c1dd99da1e77899061058",
+  "ms": 116619,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 5523
+}

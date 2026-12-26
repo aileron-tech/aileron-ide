@@ -1,0 +1,532 @@
+{
+  "experiment": "cycle12-track-12d-wrapper-equivalence-eval",
+  "generatedAt": "2026-12-24T21:04:51.012Z",
+  "summary": {
+    "wrapperMigrationFpsTotal": 13,
+    "wrapperMigrationFpsEliminated": 7,
+    "wrapperMigrationFpsRemaining": 6,
+    "wrapperMigrationFpReductionPct": 53.85,
+    "caughtBugfixesTotal": 11,
+    "caughtBugfixesPreserved": 11,
+    "caughtBugfixesLost": 0,
+    "bugfixTpRetentionPct": 100
+  },
+  "results": [
+    {
+      "group": "wrapper_migration_fp",
+      "sha": "14c0989411a408c680404b7313382b54dee8ca07",
+      "shortSha": "14c0989411",
+      "subject": "refactor: migrate src/tool/read.ts from Bun.file() to Filesystem module (#14118)",
+      "changedFiles": [
+        "packages/opencode/src/tool/read.ts"
+      ],
+      "importedLocalModulesLoaded": 8,
+      "verifiedAliasesCount": 14,
+      "rawDiverged": true,
+      "rawDivergenceCount": 31,
+      "reclassifiedStatus": "wrapper-delegation-equivalent",
+      "remainingDivergenceCount": 0,
+      "matchedWrappers": [
+        "Filesystem.stat"
+      ],
+      "reasons": [],
+      "elapsedMs": 342.76
+    },
+    {
+      "group": "wrapper_migration_fp",
+      "sha": "359360ad86e34db9074d9ef1281682206615d9cc",
+      "shortSha": "359360ad86",
+      "subject": "refactor: migrate src/provider/provider.ts from Bun.file() to Filesystem module (#14132)",
+      "changedFiles": [
+        "packages/opencode/src/provider/provider.ts"
+      ],
+      "importedLocalModulesLoaded": 14,
+      "verifiedAliasesCount": 21,
+      "rawDiverged": true,
+      "rawDivergenceCount": 10,
+      "reclassifiedStatus": "wrapper-delegation-equivalent",
+      "remainingDivergenceCount": 0,
+      "matchedWrappers": [
+        "Filesystem.readJson"
+      ],
+      "reasons": [],
+      "elapsedMs": 413.47
+    },
+    {
+      "group": "wrapper_migration_fp",
+      "sha": "36bc07a5af1c5a98bf1f9e6c1913ee720286ca6d",
+      "shortSha": "36bc07a5af",
+      "subject": "refactor: migrate src/tool/write.ts from Bun.file() to Filesystem module (#14119)",
+      "changedFiles": [
+        "packages/opencode/src/tool/write.ts"
+      ],
+      "importedLocalModulesLoaded": 11,
+      "verifiedAliasesCount": 13,
+      "rawDiverged": true,
+      "rawDivergenceCount": 31,
+      "reclassifiedStatus": "wrapper-delegation-equivalent",
+      "remainingDivergenceCount": 0,
+      "matchedWrappers": [
+        "Filesystem.exists",
+        "Filesystem.readText",
+        "Filesystem.write"
+      ],
+      "reasons": [],
+      "elapsedMs": 227.07
+    },
+    {
+      "group": "wrapper_migration_fp",
+      "sha": "3a07dd8d96e3e4cbc6787ae14add19b2d58023be",
+      "shortSha": "3a07dd8d96",
+      "subject": "refactor: migrate src/project/project.ts from Bun.file() to Filesystem/stat modules (#14126)",
+      "changedFiles": [
+        "packages/opencode/src/project/project.ts"
+      ],
+      "importedLocalModulesLoaded": 7,
+      "verifiedAliasesCount": 11,
+      "rawDiverged": true,
+      "rawDivergenceCount": 11,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 2,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/opencode/src/project/project.ts::Project.sandboxes: 2 non-wrapper divergence(s) remain"
+      ],
+      "elapsedMs": 184
+    },
+    {
+      "group": "wrapper_migration_fp",
+      "sha": "3cde93bf2decbebf9869cfbe9e8f6e960ca9ac86",
+      "shortSha": "3cde93bf2d",
+      "subject": "refactor: migrate src/auth/index.ts from Bun.file()/Bun.write() to Filesystem module (#14140)",
+      "changedFiles": [
+        "packages/opencode/src/auth/index.ts"
+      ],
+      "importedLocalModulesLoaded": 2,
+      "verifiedAliasesCount": 9,
+      "rawDiverged": true,
+      "rawDivergenceCount": 48,
+      "reclassifiedStatus": "wrapper-delegation-equivalent",
+      "remainingDivergenceCount": 0,
+      "matchedWrappers": [
+        "Filesystem.readJson",
+        "Filesystem.writeJson"
+      ],
+      "reasons": [],
+      "elapsedMs": 62.53
+    },
+    {
+      "group": "wrapper_migration_fp",
+      "sha": "5fe237a3fda1b4dcc5e76ed8b36f07d73fad3321",
+      "shortSha": "5fe237a3fd",
+      "subject": "refactor: migrate src/skill/discovery.ts from Bun.file()/Bun.write() to Filesystem module (#14133)",
+      "changedFiles": [
+        "packages/opencode/src/skill/discovery.ts"
+      ],
+      "importedLocalModulesLoaded": 3,
+      "verifiedAliasesCount": 10,
+      "rawDiverged": true,
+      "rawDivergenceCount": 20,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 20,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/opencode/src/skill/discovery.ts::Discovery.get: nominal effects are not wrapper-delegation-equivalent",
+        "packages/opencode/src/skill/discovery.ts::Discovery.pull: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 85.33
+    },
+    {
+      "group": "wrapper_migration_fp",
+      "sha": "819d09e64e1ef7c49f33ee5f668f37f50e6d61fb",
+      "shortSha": "819d09e64e",
+      "subject": "refactor: migrate src/storage/json-migration.ts from Bun.file() to Filesystem module (#14123)",
+      "changedFiles": [
+        "packages/opencode/src/storage/json-migration.ts"
+      ],
+      "importedLocalModulesLoaded": 6,
+      "verifiedAliasesCount": 10,
+      "rawDiverged": true,
+      "rawDivergenceCount": 12,
+      "reclassifiedStatus": "wrapper-delegation-equivalent",
+      "remainingDivergenceCount": 0,
+      "matchedWrappers": [
+        "Filesystem.readJson"
+      ],
+      "reasons": [],
+      "elapsedMs": 226.21
+    },
+    {
+      "group": "wrapper_migration_fp",
+      "sha": "97520c827ec59556eff6cff48b80eb84556eb5ec",
+      "shortSha": "97520c827e",
+      "subject": "refactor: migrate src/provider/models.ts from Bun.file()/Bun.write() to Filesystem module (#14131)",
+      "changedFiles": [
+        "packages/opencode/src/provider/models.ts"
+      ],
+      "importedLocalModulesLoaded": 5,
+      "verifiedAliasesCount": 11,
+      "rawDiverged": true,
+      "rawDivergenceCount": 36,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 13,
+      "matchedWrappers": [
+        "Filesystem.readJson"
+      ],
+      "reasons": [
+        "packages/opencode/src/provider/models.ts::ModelsDev.refresh: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 105.19
+    },
+    {
+      "group": "wrapper_migration_fp",
+      "sha": "9e6cb8910109cc6b11792e0bfac9268d65122c74",
+      "shortSha": "9e6cb89101",
+      "subject": "refactor: migrate src/mcp/auth.ts from Bun.file()/Bun.write() to Filesystem module (#14125)",
+      "changedFiles": [
+        "packages/opencode/src/mcp/auth.ts"
+      ],
+      "importedLocalModulesLoaded": 2,
+      "verifiedAliasesCount": 9,
+      "rawDiverged": true,
+      "rawDivergenceCount": 172,
+      "reclassifiedStatus": "wrapper-delegation-equivalent",
+      "remainingDivergenceCount": 0,
+      "matchedWrappers": [
+        "Filesystem.readJson",
+        "Filesystem.writeJson"
+      ],
+      "reasons": [],
+      "elapsedMs": 66.3
+    },
+    {
+      "group": "wrapper_migration_fp",
+      "sha": "a624871ccdd9066b5949825176970625748b9c03",
+      "shortSha": "a624871ccd",
+      "subject": "refactor: migrate src/storage/storage.ts from Bun.file()/Bun.write() to Filesystem module (#14122)",
+      "changedFiles": [
+        "packages/opencode/src/storage/storage.ts"
+      ],
+      "importedLocalModulesLoaded": 5,
+      "verifiedAliasesCount": 10,
+      "rawDiverged": true,
+      "rawDivergenceCount": 13,
+      "reclassifiedStatus": "wrapper-delegation-equivalent",
+      "remainingDivergenceCount": 0,
+      "matchedWrappers": [
+        "Filesystem.readJson",
+        "Filesystem.write"
+      ],
+      "reasons": [],
+      "elapsedMs": 123.52
+    },
+    {
+      "group": "wrapper_migration_fp",
+      "sha": "ae398539c5de6f0dea245807f9a58c8126acc29f",
+      "shortSha": "ae398539c5",
+      "subject": "refactor: migrate src/session/instruction.ts from Bun.file() to Filesystem module (#14130)",
+      "changedFiles": [
+        "packages/opencode/src/session/instruction.ts"
+      ],
+      "importedLocalModulesLoaded": 6,
+      "verifiedAliasesCount": 19,
+      "rawDiverged": true,
+      "rawDivergenceCount": 67,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 67,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/opencode/src/session/instruction.ts::InstructionPrompt.find: nominal effects are not wrapper-delegation-equivalent",
+        "packages/opencode/src/session/instruction.ts::InstructionPrompt.resolve: nominal effects are not wrapper-delegation-equivalent",
+        "packages/opencode/src/session/instruction.ts::InstructionPrompt.system: nominal effects are not wrapper-delegation-equivalent",
+        "packages/opencode/src/session/instruction.ts::InstructionPrompt.systemPaths: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 154.03
+    },
+    {
+      "group": "wrapper_migration_fp",
+      "sha": "bd52ce5640f0299f49f2bc2bfadcb95c2acec260",
+      "shortSha": "bd52ce5640",
+      "subject": "refactor: migrate remaining tool files from Bun.file() to Filesystem/stat modules (#14121)",
+      "changedFiles": [
+        "packages/opencode/src/tool/glob.ts",
+        "packages/opencode/src/tool/grep.ts",
+        "packages/opencode/src/tool/lsp.ts",
+        "packages/opencode/src/tool/truncation.ts"
+      ],
+      "importedLocalModulesLoaded": 14,
+      "verifiedAliasesCount": 16,
+      "rawDiverged": true,
+      "rawDivergenceCount": 48,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 8,
+      "matchedWrappers": [
+        "Filesystem.exists",
+        "Filesystem.write"
+      ],
+      "reasons": [
+        "packages/opencode/src/tool/glob.ts::<module>.GlobTool.execute: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 424.09
+    },
+    {
+      "group": "wrapper_migration_fp",
+      "sha": "e37a9081a673045c7be2de803806e968e5db806c",
+      "shortSha": "e37a9081a6",
+      "subject": "refactor: migrate src/cli/cmd/session.ts from Bun.file() to statSync (#14144)",
+      "changedFiles": [
+        "packages/opencode/src/cli/cmd/session.ts",
+        "packages/opencode/src/file/time.ts",
+        "packages/opencode/src/util/filesystem.ts"
+      ],
+      "importedLocalModulesLoaded": 8,
+      "verifiedAliasesCount": 14,
+      "rawDiverged": true,
+      "rawDivergenceCount": 7,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 7,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/opencode/src/file/time.ts::FileTime.assert: nominal effects are not wrapper-delegation-equivalent",
+        "packages/opencode/src/util/filesystem.ts::Filesystem.size: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 258.83
+    },
+    {
+      "group": "caught_bugfix_tp",
+      "sha": "46361cf35ce39c5b233fb5a727744255312c85d6",
+      "shortSha": "46361cf35c",
+      "subject": "fix(app): session review re-rendering too aggressively",
+      "changedFiles": [
+        "packages/ui/src/components/session-review.tsx"
+      ],
+      "importedLocalModulesLoaded": 12,
+      "verifiedAliasesCount": 21,
+      "rawDiverged": true,
+      "rawDivergenceCount": 4,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 4,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/ui/src/components/session-review.tsx::<module>.SessionReview: nominal effects are not wrapper-delegation-equivalent",
+        "packages/ui/src/components/session-review.tsx::<module>.SessionReview.handleExpandOrCollapseAll: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 420.66
+    },
+    {
+      "group": "caught_bugfix_tp",
+      "sha": "7e681b0bc02b98e932a51e5469bcaeb6649c5f75",
+      "shortSha": "7e681b0bc0",
+      "subject": "fix(app): large text pasted into prompt-input causes main thread lock",
+      "changedFiles": [
+        "packages/app/src/components/prompt-input.tsx",
+        "packages/app/src/components/prompt-input/attachments.ts",
+        "packages/app/src/components/prompt-input/editor-dom.ts"
+      ],
+      "importedLocalModulesLoaded": 7,
+      "verifiedAliasesCount": 7,
+      "rawDiverged": true,
+      "rawDivergenceCount": 33,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 33,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/app/src/components/prompt-input.tsx::<module>.PromptInput.addPart: nominal effects are not wrapper-delegation-equivalent",
+        "packages/app/src/components/prompt-input/attachments.ts::<module>.createPromptAttachments.handlePaste: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 469.57
+    },
+    {
+      "group": "caught_bugfix_tp",
+      "sha": "4e9ef3ecc1506c5087511105ac905564d2b0c73f",
+      "shortSha": "4e9ef3ecc1",
+      "subject": "fix(app): terminal issues (#14435)",
+      "changedFiles": [
+        "packages/app/src/components/terminal.tsx",
+        "packages/app/src/pages/session/terminal-panel.tsx",
+        "packages/opencode/src/pty/index.ts"
+      ],
+      "importedLocalModulesLoaded": 3,
+      "verifiedAliasesCount": 9,
+      "rawDiverged": true,
+      "rawDivergenceCount": 1,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 1,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/opencode/src/pty/index.ts::Pty.token: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 195.78
+    },
+    {
+      "group": "caught_bugfix_tp",
+      "sha": "1de12604cf74aaeacbff54d7feb18c7d41bea2b1",
+      "shortSha": "1de12604cf",
+      "subject": "fix(ui): preserve url slashes for root workspace (#14294)",
+      "changedFiles": [
+        "packages/ui/src/components/message-part.tsx"
+      ],
+      "importedLocalModulesLoaded": 20,
+      "verifiedAliasesCount": 18,
+      "rawDiverged": true,
+      "rawDivergenceCount": 2,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 2,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/ui/src/components/message-part.tsx::<module>.relativizeProjectPaths: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 688.32
+    },
+    {
+      "group": "caught_bugfix_tp",
+      "sha": "ac0b37a7b7a8dfc55a682b94cff0020ad28cca66",
+      "shortSha": "ac0b37a7b7",
+      "subject": "fix(snapshot): respect info exclude in snapshot staging (#13495)",
+      "changedFiles": [
+        "packages/opencode/src/snapshot/index.ts"
+      ],
+      "importedLocalModulesLoaded": 6,
+      "verifiedAliasesCount": 9,
+      "rawDiverged": true,
+      "rawDivergenceCount": 36,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 36,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/opencode/src/snapshot/index.ts::Snapshot.diff: nominal effects are not wrapper-delegation-equivalent",
+        "packages/opencode/src/snapshot/index.ts::Snapshot.patch: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 163.42
+    },
+    {
+      "group": "caught_bugfix_tp",
+      "sha": "93615bef28fe0e17f673ba0f90c171309f7d5f91",
+      "shortSha": "93615bef28",
+      "subject": "fix(cli): missing plugin deps cause TUI to black screen (#14432)",
+      "changedFiles": [
+        "packages/opencode/src/config/config.ts",
+        "packages/opencode/src/plugin/index.ts"
+      ],
+      "importedLocalModulesLoaded": 18,
+      "verifiedAliasesCount": 23,
+      "rawDiverged": true,
+      "rawDivergenceCount": 2,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 2,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/opencode/src/plugin/index.ts::Plugin.state: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 486.99
+    },
+    {
+      "group": "caught_bugfix_tp",
+      "sha": "fca0166488a9318540c02c63b59933d976d84ea9",
+      "shortSha": "fca0166488",
+      "subject": "fix(app): black screen on launch with sidecar server",
+      "changedFiles": [
+        "packages/desktop/src/index.tsx"
+      ],
+      "importedLocalModulesLoaded": 6,
+      "verifiedAliasesCount": 6,
+      "rawDiverged": true,
+      "rawDivergenceCount": 5,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 5,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/desktop/src/index.tsx::<module>.ServerGate: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 133.18
+    },
+    {
+      "group": "caught_bugfix_tp",
+      "sha": "f8dad0ae170acb9667d9402c162f7c29980373c1",
+      "shortSha": "f8dad0ae17",
+      "subject": "fix(app): terminal issues (#14329)",
+      "changedFiles": [
+        "packages/app/src/pages/session/terminal-panel.tsx",
+        "packages/opencode/src/pty/index.ts"
+      ],
+      "importedLocalModulesLoaded": 3,
+      "verifiedAliasesCount": 8,
+      "rawDiverged": true,
+      "rawDivergenceCount": 24,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 24,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/app/src/pages/session/terminal-panel.tsx::<module>.TerminalPanel: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 122.68
+    },
+    {
+      "group": "caught_bugfix_tp",
+      "sha": "6b8902e8b91a7561d57f80249feada949c4d0665",
+      "shortSha": "6b8902e8b9",
+      "subject": "fix(app): navigate to last session on project nav",
+      "changedFiles": [
+        "packages/app/src/pages/layout.tsx",
+        "packages/app/src/pages/layout/helpers.ts"
+      ],
+      "importedLocalModulesLoaded": 6,
+      "verifiedAliasesCount": 23,
+      "rawDiverged": true,
+      "rawDivergenceCount": 7,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 7,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/app/src/pages/layout.tsx::<module>.Layout.navigateToProject: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 398.07
+    },
+    {
+      "group": "caught_bugfix_tp",
+      "sha": "d07f09925fae3dd0eac245b1817ace5eee19f0aa",
+      "shortSha": "d07f09925f",
+      "subject": "fix(app): terminal rework (#14217)",
+      "changedFiles": [
+        "packages/app/src/components/terminal.tsx",
+        "packages/app/src/pages/session/terminal-panel.tsx",
+        "packages/opencode/src/pty/index.ts",
+        "packages/opencode/src/server/routes/pty.ts"
+      ],
+      "importedLocalModulesLoaded": 6,
+      "verifiedAliasesCount": 9,
+      "rawDiverged": true,
+      "rawDivergenceCount": 53,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 53,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/app/src/pages/session/terminal-panel.tsx::<module>.TerminalPanel: nominal effects are not wrapper-delegation-equivalent",
+        "packages/opencode/src/pty/index.ts::Pty.connect: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 244.1
+    },
+    {
+      "group": "caught_bugfix_tp",
+      "sha": "088eac9d4eaba040e7e19084fd82cbb2e32ce6ed",
+      "shortSha": "088eac9d4e",
+      "subject": "fix: opencode run crashing, and show errored tool calls in output (#14206)",
+      "changedFiles": [
+        "packages/opencode/src/cli/cmd/run.ts",
+        "packages/opencode/src/cli/ui.ts"
+      ],
+      "importedLocalModulesLoaded": 24,
+      "verifiedAliasesCount": 20,
+      "rawDiverged": true,
+      "rawDivergenceCount": 7,
+      "reclassifiedStatus": "diverged",
+      "remainingDivergenceCount": 7,
+      "matchedWrappers": [],
+      "reasons": [
+        "packages/opencode/src/cli/cmd/run.ts::<module>.RunCommand.handler.execute.tool: nominal effects are not wrapper-delegation-equivalent",
+        "packages/opencode/src/cli/cmd/run.ts::<module>.task: nominal effects are not wrapper-delegation-equivalent"
+      ],
+      "elapsedMs": 615.81
+    }
+  ]
+}

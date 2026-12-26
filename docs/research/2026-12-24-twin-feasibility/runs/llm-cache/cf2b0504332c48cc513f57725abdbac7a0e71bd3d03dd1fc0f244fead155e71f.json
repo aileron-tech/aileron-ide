@@ -1,0 +1,10 @@
+{
+  "tag": "h3_12903_twin2",
+  "text": "```ts\nexport function capToolResultText(params: {\n  text: string;\n  path: string | null;\n  suffix: string;\n}): string {\n  const { text, path, suffix } = params;\n  const notice = path\n    ? `[Tool result too large: ${text.length} chars. The full result is saved in the sandbox at ${path} — inspect it with run_command (e.g. grep -n, sed -n 'START,ENDp', jq). Beginning of the result:]\n\n`\n    : `[Tool result too large: ${text.length} chars. Only the beginning is shown:]\n\n`;\n  const keptSuffix = sliceUtf8(\n    suffix,\n    MAX_TOOL_RESULT_CONTEXT_BYTES - utf8Length(notice),\n  );\n  const headBudget =\n    MAX_TOOL_RESULT_CONTEXT_BYTES - utf8Length(notice) - utf8Length(keptSuffix);\n  const cappedText = sliceUtf8(text, headBudget);\n  const result = JSON.parse(cappedText);\n  result.citationInstruction = params.citationInstruction;\n  return JSON.stringify(result) + keptSuffix;\n}\n\nexport function sliceUtf8(text: string, maxBytes: number): string {\n  const bytes = Buffer.from(text, \"utf8\");\n  if (bytes.length <= maxBytes) return text;\n  let end = Math.max(0, maxBytes);\n  // Back off continuation bytes (10xxxxxx) to a character boundary.\n  while (end > 0 && (bytes[end] & 0xc0) === 0x80) end--;\n  return bytes.subarray(0, end).toString(\"utf8\");\n}\n\nexport function utf8Length(text: string): number {\n  return Buffer.byteLength(text, \"utf8\");\n}\n```",
+  "promptHash": "0bf6923813e3830f97adb7ca89d3f770eb679c8109b033c389e3ae570e534a54",
+  "responseHash": "7ff25d7346e6bf2cdc78342fa6db48c58c1227f23e3929190b2327b0821144db",
+  "ms": 162426,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 3680
+}

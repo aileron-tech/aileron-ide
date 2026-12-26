@@ -1,0 +1,10 @@
+{
+  "tag": "h3_6537_twin1",
+  "text": "```ts\n<<<<<<< SEARCH\nconst manifestSkills = req.skills.map<MarketplaceSkillInput>((skill) => ({\n  id: skill.id,\n  name: skill.name,\n  description: skill.description,\n  updatedAt: skill.updatedAt,\n}));\n=======\nconst manifestSkills = req.skills.map<MarketplaceSkillInput>((skill) => ({\n  id: skill.id,\n  name: skill.name.replace(/\\s+/g, '-'),\n  description: skill.description,\n  updatedAt: skill.updatedAt,\n}));\n>>>>>>> REPLACE\n\n// ...\n\nfunction buildSkillMarkdown(skill: MaterializeSkillInput): string {\n  const frontmatter: Record<string, unknown> = {\n    name: skill.name.replace(/\\s+/g, '-'),\n    description: skill.description,\n  };\n  if (skill.license) frontmatter.license = skill.license;\n  if (skill.compatibility) frontmatter.compatibility = skill.compatibility;\n  if (skill.allowedTools) frontmatter[\"allowed-tools\"] = skill.allowedTools;\n  if (skill.templated) frontmatter.templated = true;\n  if (skill.metadata && Object.keys(skill.metadata).length > 0) {\n    frontmatter.metadata = skill.metadata;\n  }\n\n  const yamlBody = dumpYaml(frontmatter, {\n    sortKeys: false,\n    lineWidth: -1,\n    quotingType: '\"',\n    forceQuotes: false,\n    noRefs: true,\n  });\n\n  const body = skill.content.trim();\n  return `---\n${yamlBody}---\n\n${body}\n`;\n}\n```",
+  "promptHash": "ba618e5db219f3062ce595a8bcdbe58688ca0d795cd57253839656aedadaaff6",
+  "responseHash": "daa005edaad65ba1143a47158c7a2e943ac328277d8d5baadf870322cab8c933",
+  "ms": 139046,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 5728
+}

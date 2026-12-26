@@ -1,0 +1,52 @@
+{
+  "C3_A_decoupledSpeedup": {
+    "requirementsEvaluated": 300,
+    "warmInProcessBaselineMs": 21.372,
+    "sandboxedBaselinePerCheckMs": 192.37,
+    "sandboxedBaseline300EstMs": 57710.9,
+    "twinDecoupledMs": 0.142,
+    "speedupVsWarmInProcess": 150.8,
+    "speedupVsSandboxed": 407284,
+    "warmCorrect": 300,
+    "twinCorrect": 300,
+    "twinCacheHits": 300,
+    "twinStaleApprovals": 0
+  },
+  "C3_B_intraFileMerkleSlicing": {
+    "file": "audit-snapshot.ts (single file, 3 independent exports, 30 stored requirements)",
+    "editsReplayed": 18,
+    "fileLevelBaselineProbeRuns": 540,
+    "fileLevelBaselineCompiles": 18,
+    "twinProbeRuns": 110,
+    "twinProbesReused": 430,
+    "twinCompiles": 9,
+    "probeExecutionReductionFactor": 4.91,
+    "fileLevelBaselineMs": 64.32,
+    "twinMs": 34.74,
+    "totalRealDeltas": 0,
+    "twinMissedRegressions": 0
+  },
+  "C3_C_blindUntouchedModules": {
+    "untouchedHiddenCallerMutation": {
+      "module": "audit-snapshot.ts",
+      "visibleReturnIdentical": true,
+      "callerInputCorrupted": true,
+      "visibleBaselineCaught": false,
+      "twinPostStateObserverCaught": true
+    },
+    "untouchedMechanicalBranchPrediction": {
+      "module": "match-image-against-registries.ts",
+      "totalPairs": 168,
+      "actualChanges": 46,
+      "fileBaselineFlagged": 168,
+      "twinPredictedFlagged": 73,
+      "reductionFactor": 2.3,
+      "twinMissedChanges": 0
+    },
+    "untouchedHarmlessRefactors": {
+      "tested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0
+    }
+  }
+}

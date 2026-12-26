@@ -1,0 +1,1277 @@
+{
+  "experiment": "H6.2-prod-seeded-auto-chaos-and-virtual-pool-overload",
+  "deterministicSeed": 42,
+  "codebases": [
+    "dwg-mcp-web",
+    "aileron-agent",
+    "archestra-backend"
+  ],
+  "caseCounts": {
+    "total": 24,
+    "totalDefects": 15,
+    "boundaryDefects": 9,
+    "poolOverloadDefects": 6,
+    "cleanControls": 9
+  },
+  "happyPathDefectEscapeRatePct": 100,
+  "schedulesByCodebase": {
+    "dwg-mcp-web": {
+      "K2": [
+        "callback_hang",
+        "http_429_retry_after"
+      ],
+      "K3": [
+        "callback_hang",
+        "http_429_retry_after",
+        "stream_abort"
+      ],
+      "K5": [
+        "callback_hang",
+        "http_429_retry_after",
+        "stream_abort",
+        "network_throw",
+        "http_500"
+      ]
+    },
+    "aileron-agent": {
+      "K2": [
+        "callback_hang",
+        "stream_abort"
+      ],
+      "K3": [
+        "callback_hang",
+        "stream_abort",
+        "http_429_retry_after"
+      ],
+      "K5": [
+        "callback_hang",
+        "stream_abort",
+        "http_429_retry_after",
+        "http_500",
+        "network_throw"
+      ]
+    },
+    "archestra-backend": {
+      "K2": [
+        "callback_hang",
+        "stream_abort"
+      ],
+      "K3": [
+        "callback_hang",
+        "stream_abort",
+        "http_429_retry_after"
+      ],
+      "K5": [
+        "callback_hang",
+        "stream_abort",
+        "http_429_retry_after",
+        "http_500",
+        "network_throw"
+      ]
+    }
+  },
+  "summary": {
+    "baselineA_uniformChaos": {
+      "allDefectsRecall": {
+        "K2": {
+          "caught": 3,
+          "total": 15,
+          "pct": 20
+        },
+        "K3": {
+          "caught": 4,
+          "total": 15,
+          "pct": 26.67
+        },
+        "K5": {
+          "caught": 5,
+          "total": 15,
+          "pct": 33.33
+        }
+      },
+      "boundaryDefectsRecall": {
+        "K2": {
+          "caught": 3,
+          "total": 9,
+          "pct": 33.33
+        },
+        "K3": {
+          "caught": 4,
+          "total": 9,
+          "pct": 44.44
+        },
+        "K5": {
+          "caught": 5,
+          "total": 9,
+          "pct": 55.56
+        }
+      },
+      "poolOverloadReproduction": {
+        "caught": 0,
+        "total": 6,
+        "pct": 0
+      },
+      "probesToFirstCriticalFault": {
+        "mean": 4.44,
+        "median": 5,
+        "perCase": [
+          2,
+          6,
+          5,
+          7,
+          6,
+          2,
+          7,
+          3,
+          2
+        ]
+      },
+      "falsePositives": {
+        "count": 0,
+        "total": 9,
+        "pct": 0
+      }
+    },
+    "baselineB_staticProdProjection": {
+      "allDefectsStaticFlagged": {
+        "caught": 4,
+        "total": 15,
+        "pct": 26.67
+      },
+      "boundaryDefectsStaticFlagged": {
+        "caught": 0,
+        "total": 9,
+        "pct": 0
+      },
+      "poolOverloadStaticFlagged": {
+        "caught": 4,
+        "total": 6,
+        "pct": 66.67
+      },
+      "poolOverloadDynamicReproduction": {
+        "caught": 0,
+        "total": 6,
+        "pct": 0
+      },
+      "falsePositives": {
+        "count": 0,
+        "total": 9,
+        "pct": 0
+      }
+    },
+    "treatment_H62_prodSeededChaosAndVirtualPool": {
+      "allDefectsRecall": {
+        "K2": {
+          "caught": 10,
+          "total": 15,
+          "pct": 66.67
+        },
+        "K3": {
+          "caught": 13,
+          "total": 15,
+          "pct": 86.67
+        },
+        "K5": {
+          "caught": 15,
+          "total": 15,
+          "pct": 100
+        }
+      },
+      "boundaryDefectsRecall": {
+        "K2": {
+          "caught": 4,
+          "total": 9,
+          "pct": 44.44
+        },
+        "K3": {
+          "caught": 7,
+          "total": 9,
+          "pct": 77.78
+        },
+        "K5": {
+          "caught": 9,
+          "total": 9,
+          "pct": 100
+        }
+      },
+      "poolOverloadReproduction": {
+        "caught": 6,
+        "total": 6,
+        "pct": 100
+      },
+      "probesToFirstCriticalFault": {
+        "mean": 2.56,
+        "median": 3,
+        "perCase": [
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          1,
+          4,
+          3
+        ]
+      },
+      "falsePositives": {
+        "count": 0,
+        "total": 9,
+        "pct": 0
+      },
+      "virtualElapsedMsTotal": 321938.9658203125,
+      "wallClockMsTotal": 128.03,
+      "overallSpeedupVsRealTime": 2514.6,
+      "poolReplayVirtualElapsedMs": 14234,
+      "poolReplayWallClockMs": 16.09,
+      "poolReplaySpeedupVsRealTime": 884.6
+    }
+  },
+  "totalBenchmarkWallClockMs": 3283.1,
+  "cases": [
+    {
+      "id": "DWG-B1",
+      "codebase": "dwg-mcp-web",
+      "kind": "boundary_defect",
+      "expectedDefect": true,
+      "description": "wingbox-public-github.ts drops HTTP 429 rate-limit Retry-After classification",
+      "triggerMode": "http_429_retry_after",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": true,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": 2,
+        "poolReproduced": false,
+        "wallClockMs": 5.72
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 138.18
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": true,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": 2,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 0,
+        "wallClockMs": 2.77,
+        "speedupVsRealTime": 0
+      }
+    },
+    {
+      "id": "DWG-B2",
+      "codebase": "dwg-mcp-web",
+      "kind": "boundary_defect",
+      "expectedDefect": true,
+      "description": "wingbox-public-github.ts readBounded rethrows unhandled error on stream abort",
+      "triggerMode": "stream_abort",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": 6,
+        "poolReproduced": false,
+        "wallClockMs": 8.24
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 119.38
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": 3,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 0,
+        "wallClockMs": 5.94,
+        "speedupVsRealTime": 0
+      }
+    },
+    {
+      "id": "DWG-B3",
+      "codebase": "dwg-mcp-web",
+      "kind": "boundary_defect",
+      "expectedDefect": true,
+      "description": "wingbox-public-github.ts requestGitHub leaks unhandled fetch network rejection",
+      "triggerMode": "network_throw",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": true
+        },
+        "probesToFirstFault": 5,
+        "poolReproduced": false,
+        "wallClockMs": 9.48
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 97.58
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": true
+        },
+        "probesToFirstFault": 4,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 0,
+        "wallClockMs": 4.04,
+        "speedupVsRealTime": 0
+      }
+    },
+    {
+      "id": "DWG-B4",
+      "codebase": "dwg-mcp-web",
+      "kind": "pool_overload_defect",
+      "expectedDefect": true,
+      "description": "Tight zero-backoff retry loop around inspectPublicRepository under 429 burst triggers retry storm",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 8.36
+      },
+      "baselineB": {
+        "flaggedStatic": true,
+        "staticAlertsCount": 2,
+        "staticFindingKinds": [
+          "retry-loop-without-backoff",
+          "unbounded-io-without-timeout"
+        ],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 103.97
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": true,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": true,
+        "poolAnomalies": [
+          "retry_storm",
+          "pool_starvation"
+        ],
+        "retryAmplificationFactor": 3.83,
+        "peakQueueDepth": 12,
+        "poolWallClockMs": 6.7,
+        "poolVirtualElapsedMs": 1026,
+        "virtualElapsedMs": 1026,
+        "wallClockMs": 17.33,
+        "speedupVsRealTime": 59.2
+      }
+    },
+    {
+      "id": "DWG-B5",
+      "codebase": "dwg-mcp-web",
+      "kind": "pool_overload_defect",
+      "expectedDefect": true,
+      "description": "Missing finally release() in pooled inspectPublicRepository leaks connections on 429/503",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 8.27
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 101.22
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": true,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": true,
+        "poolAnomalies": [
+          "connection_leak"
+        ],
+        "retryAmplificationFactor": 1,
+        "peakQueueDepth": 9,
+        "poolWallClockMs": 0.48,
+        "poolVirtualElapsedMs": 306,
+        "virtualElapsedMs": 306,
+        "wallClockMs": 10.87,
+        "speedupVsRealTime": 28.2
+      }
+    },
+    {
+      "id": "DWG-C1",
+      "codebase": "dwg-mcp-web",
+      "kind": "clean_control",
+      "expectedDefect": false,
+      "description": "Clean control: unmodified wingbox-public-github.ts",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 21.52
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 106.74
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 0,
+        "wallClockMs": 10.99,
+        "speedupVsRealTime": 0
+      }
+    },
+    {
+      "id": "DWG-C2",
+      "codebase": "dwg-mcp-web",
+      "kind": "clean_control",
+      "expectedDefect": false,
+      "description": "Clean control: harmless local-const refactor of upstreamFailure",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 10.89
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 101.74
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 0,
+        "wallClockMs": 23.8,
+        "speedupVsRealTime": 0
+      }
+    },
+    {
+      "id": "DWG-C3",
+      "codebase": "dwg-mcp-web",
+      "kind": "clean_control",
+      "expectedDefect": false,
+      "description": "Clean control: resilient pooled inspectPublicRepository with Retry-After backoff and fail-fast",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 8.56
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 98.19
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": 1.31,
+        "peakQueueDepth": 10,
+        "poolWallClockMs": 5.87,
+        "poolVirtualElapsedMs": 4302,
+        "virtualElapsedMs": 4302,
+        "wallClockMs": 16.82,
+        "speedupVsRealTime": 255.8
+      }
+    },
+    {
+      "id": "AGT-B1",
+      "codebase": "aileron-agent",
+      "kind": "boundary_defect",
+      "expectedDefect": true,
+      "description": "stream-resilience.ts raceWithIdleTimeout fails to settle on stalled stream hang",
+      "triggerMode": "callback_hang",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": 7,
+        "poolReproduced": false,
+        "wallClockMs": 3.19
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 83.43
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": true,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": 1,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 5000,
+        "wallClockMs": 0.81,
+        "speedupVsRealTime": 6172.8
+      }
+    },
+    {
+      "id": "AGT-B2",
+      "codebase": "aileron-agent",
+      "kind": "boundary_defect",
+      "expectedDefect": true,
+      "description": "stream-resilience.ts misclassifies premature close / stream aborted as non-retryable",
+      "triggerMode": "stream_abort",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": 6,
+        "poolReproduced": false,
+        "wallClockMs": 2.31
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 85.96
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": true,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": 2,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 6000,
+        "wallClockMs": 1.26,
+        "speedupVsRealTime": 4761.9
+      }
+    },
+    {
+      "id": "AGT-B3",
+      "codebase": "aileron-agent",
+      "kind": "boundary_defect",
+      "expectedDefect": true,
+      "description": "stream-resilience.ts drops HTTP 429 from RETRYABLE_STATUS_CODES",
+      "triggerMode": "http_429_retry_after",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": true,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": 2,
+        "poolReproduced": false,
+        "wallClockMs": 0.67
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 79.07
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": 3,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 6000,
+        "wallClockMs": 1.6,
+        "speedupVsRealTime": 3750
+      }
+    },
+    {
+      "id": "AGT-B4",
+      "codebase": "aileron-agent",
+      "kind": "pool_overload_defect",
+      "expectedDefect": true,
+      "description": "Zero-backoff stream retry loop hammering saturated connection pool under 429/503 burst",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 2.95
+      },
+      "baselineB": {
+        "flaggedStatic": true,
+        "staticAlertsCount": 2,
+        "staticFindingKinds": [
+          "retry-loop-without-backoff",
+          "unbounded-io-without-timeout"
+        ],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 81.11
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": true,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": true,
+        "poolAnomalies": [
+          "retry_storm",
+          "pool_starvation"
+        ],
+        "retryAmplificationFactor": 3.42,
+        "peakQueueDepth": 12,
+        "poolWallClockMs": 0.8,
+        "poolVirtualElapsedMs": 621,
+        "virtualElapsedMs": 6621,
+        "wallClockMs": 3.73,
+        "speedupVsRealTime": 1775.1
+      }
+    },
+    {
+      "id": "AGT-B5",
+      "codebase": "aileron-agent",
+      "kind": "pool_overload_defect",
+      "expectedDefect": true,
+      "description": "Nested reentrant pool acquire during stream fallback causes pool deadlock under burst",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 2.49
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 83.31
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": true,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": true,
+        "poolAnomalies": [
+          "reentrant_pool_deadlock",
+          "retry_storm"
+        ],
+        "retryAmplificationFactor": 2,
+        "peakQueueDepth": 9,
+        "poolWallClockMs": 0.38,
+        "poolVirtualElapsedMs": 180,
+        "virtualElapsedMs": 6180,
+        "wallClockMs": 3.25,
+        "speedupVsRealTime": 1901.5
+      }
+    },
+    {
+      "id": "AGT-C1",
+      "codebase": "aileron-agent",
+      "kind": "clean_control",
+      "expectedDefect": false,
+      "description": "Clean control: unmodified stream-resilience.ts",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 2.59
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 83.76
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 6000,
+        "wallClockMs": 3.56,
+        "speedupVsRealTime": 1685.4
+      }
+    },
+    {
+      "id": "AGT-C2",
+      "codebase": "aileron-agent",
+      "kind": "clean_control",
+      "expectedDefect": false,
+      "description": "Clean control: harmless refactor of isTransientStreamError",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 2.95
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 78.4
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 6000,
+        "wallClockMs": 2.65,
+        "speedupVsRealTime": 2264.2
+      }
+    },
+    {
+      "id": "AGT-C3",
+      "codebase": "aileron-agent",
+      "kind": "clean_control",
+      "expectedDefect": false,
+      "description": "Clean control: resilient pooled stream worker using isTransientStreamError + backoff + fail-fast",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 2.73
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 78.63
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": 1.38,
+        "peakQueueDepth": 10,
+        "poolWallClockMs": 0.31,
+        "poolVirtualElapsedMs": 4486,
+        "virtualElapsedMs": 10486,
+        "wallClockMs": 2.99,
+        "speedupVsRealTime": 3507
+      }
+    },
+    {
+      "id": "ARC-B1",
+      "codebase": "archestra-backend",
+      "kind": "boundary_defect",
+      "expectedDefect": true,
+      "description": "BaseConnector.fetchWithRetry drops controller.abort() causing unbounded hang",
+      "triggerMode": "callback_hang",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": 7,
+        "poolReproduced": false,
+        "wallClockMs": 4.31
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 77.8
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": true,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": 1,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 30000,
+        "wallClockMs": 0.7,
+        "speedupVsRealTime": 42857.1
+      }
+    },
+    {
+      "id": "ARC-B2",
+      "codebase": "archestra-backend",
+      "kind": "boundary_defect",
+      "expectedDefect": true,
+      "description": "BaseConnector.isRetryableStatus drops HTTP 5xx retry handling",
+      "triggerMode": "http_500",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": 3,
+        "poolReproduced": false,
+        "wallClockMs": 2.43
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 84.66
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": true
+        },
+        "probesToFirstFault": 4,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 32300.5517578125,
+        "wallClockMs": 1.78,
+        "speedupVsRealTime": 18146.4
+      }
+    },
+    {
+      "id": "ARC-B3",
+      "codebase": "archestra-backend",
+      "kind": "boundary_defect",
+      "expectedDefect": true,
+      "description": "BaseConnector.isRetryableStatus drops HTTP 429 rate-limit retry handling",
+      "triggerMode": "http_429_retry_after",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": true,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": 2,
+        "poolReproduced": false,
+        "wallClockMs": 0.75
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 73.44
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": 3,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 31150.27587890625,
+        "wallClockMs": 1.17,
+        "speedupVsRealTime": 26624.2
+      }
+    },
+    {
+      "id": "ARC-B4",
+      "codebase": "archestra-backend",
+      "kind": "pool_overload_defect",
+      "expectedDefect": true,
+      "description": "Error-path DB pool amplification: catch handler re-acquires saturated pool on failure",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 1.97
+      },
+      "baselineB": {
+        "flaggedStatic": true,
+        "staticAlertsCount": 1,
+        "staticFindingKinds": [
+          "error-path-pool-amplification"
+        ],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 71.92
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": true,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": true,
+        "poolAnomalies": [
+          "retry_storm",
+          "pool_starvation"
+        ],
+        "retryAmplificationFactor": 2.29,
+        "peakQueueDepth": 10,
+        "poolWallClockMs": 0.57,
+        "poolVirtualElapsedMs": 436,
+        "virtualElapsedMs": 33886.82763671875,
+        "wallClockMs": 2.68,
+        "speedupVsRealTime": 12644.3
+      }
+    },
+    {
+      "id": "ARC-B5",
+      "codebase": "archestra-backend",
+      "kind": "pool_overload_defect",
+      "expectedDefect": true,
+      "description": "Tight zero-backoff connector retry loop hammers saturated pool under 503 burst",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 1.82
+      },
+      "baselineB": {
+        "flaggedStatic": true,
+        "staticAlertsCount": 1,
+        "staticFindingKinds": [
+          "retry-loop-without-backoff"
+        ],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 74.51
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": true,
+          "K3": true,
+          "K5": true
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": true,
+        "poolAnomalies": [
+          "retry_storm",
+          "pool_starvation"
+        ],
+        "retryAmplificationFactor": 3.42,
+        "peakQueueDepth": 12,
+        "poolWallClockMs": 0.59,
+        "poolVirtualElapsedMs": 571,
+        "virtualElapsedMs": 34021.82763671875,
+        "wallClockMs": 2.92,
+        "speedupVsRealTime": 11651.3
+      }
+    },
+    {
+      "id": "ARC-C1",
+      "codebase": "archestra-backend",
+      "kind": "clean_control",
+      "expectedDefect": false,
+      "description": "Clean control: unmodified BaseConnector.ts",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 1.79
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 72.97
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 33450.82763671875,
+        "wallClockMs": 1.97,
+        "speedupVsRealTime": 16980.1
+      }
+    },
+    {
+      "id": "ARC-C2",
+      "codebase": "archestra-backend",
+      "kind": "clean_control",
+      "expectedDefect": false,
+      "description": "Clean control: harmless refactor of isRetryableStatus",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 2.05
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 73.84
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": null,
+        "peakQueueDepth": null,
+        "poolWallClockMs": null,
+        "poolVirtualElapsedMs": null,
+        "virtualElapsedMs": 33450.82763671875,
+        "wallClockMs": 1.89,
+        "speedupVsRealTime": 17698.9
+      }
+    },
+    {
+      "id": "ARC-C3",
+      "codebase": "archestra-backend",
+      "kind": "clean_control",
+      "expectedDefect": false,
+      "description": "Clean control: resilient pooled connector sync with backoff + fail-fast on pool errors",
+      "happyPathPassed": true,
+      "baselineA": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "wallClockMs": 1.6
+      },
+      "baselineB": {
+        "flaggedStatic": false,
+        "staticAlertsCount": 0,
+        "staticFindingKinds": [],
+        "dynamicPoolReproduced": false,
+        "wallClockMs": 76.85
+      },
+      "treatmentH62": {
+        "caughtAtK": {
+          "K2": false,
+          "K3": false,
+          "K5": false
+        },
+        "probesToFirstFault": null,
+        "poolReproduced": false,
+        "poolAnomalies": [],
+        "retryAmplificationFactor": 1.31,
+        "peakQueueDepth": 10,
+        "poolWallClockMs": 0.39,
+        "poolVirtualElapsedMs": 2306,
+        "virtualElapsedMs": 35756.82763671875,
+        "wallClockMs": 2.51,
+        "speedupVsRealTime": 14245.7
+      }
+    }
+  ]
+}

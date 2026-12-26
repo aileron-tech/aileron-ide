@@ -1,0 +1,10 @@
+{
+  "tag": "h1_12905_call1",
+  "text": "```json\n[\n  {\n    \"kind\": \"bug\",\n    \"input\": {\n      \"frontendBaseUrl\": \"http://archestra.internal:3000\",\n      \"mcpOAuthClientMetadataUrl\": \"https://public.example.com/oauth-client.json\",\n      \"redirectUri\": \"http://archestra.internal:3000/oauth-callback\"\n    },\n    \"op\": \"has\",\n    \"value\": \"client_id\": \"https://public.example.com/oauth-client.json\"\n  },\n  {\n    \"kind\": \"bug\",\n    \"input\": {\n      \"frontendBaseUrl\": \"http://archestra.internal:3000\",\n      \"mcpOAuthClientMetadataUrl\": \"https://public.example.com/oauth-client.json\",\n      \"redirectUri\": \"http://archestra.internal:3000/oauth-callback\"\n    },\n    \"op\": \"lacks\",\n    \"value\": \"client_id\": \"http://archestra.internal:3000\"\n  },\n  {\n    \"kind\": \"control\",\n    \"input\": {\n      \"frontendBaseUrl\": \"http://archestra.internal:3000\",\n      \"mcpOAuthClientMetadataUrl\": \"\",\n      \"redirectUri\": \"http://archestra.internal:3000/oauth-callback\"\n    },\n    \"op\": \"same\",\n    \"value\": \"\"\n  },\n  {\n    \"kind\": \"control\",\n    \"input\": {\n      \"frontendBaseUrl\": \"http://archestra.internal:3000\",\n      \"mcpOAuthClientMetadataUrl\": \"\",\n      \"redirectUri\": \"http://archestra.internal:3000/oauth-callback\"\n    },\n    \"op\": \"same\",\n    \"value\": \"client_id\": \"http://archestra.internal:300",
+  "promptHash": "5906475abe8de046a3beebb9574d51e9260c3b950c3aa83a3f63742e1a5fd3e3",
+  "responseHash": "450ec3adaaf441439461c0caf1216867adee2670328cbe4ced2eb8f597a3d749",
+  "ms": 130944,
+  "cached": false,
+  "maxTokens": 380,
+  "promptChars": 2302
+}

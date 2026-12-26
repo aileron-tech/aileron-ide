@@ -1,0 +1,10 @@
+{
+  "tag": "h3_5433_twin2",
+  "text": "```ts\n<<<<<<< SEARCH\nconst normalizedStatement = normalizeSql(stripSqlComments(statement));\n=======\nconst normalizedStatement = stripSqlComments(normalizeSql(statement));\n>>>>>>> REPLACE\n```",
+  "promptHash": "b8539cd49af4146df5d6d08dab09af0de5b514a8a7d91dc4acb3855f5ed44ac7",
+  "responseHash": "9789d3c654d42241fe0e60fcd3dab376f481f378f21fa3f5a9b27e342e8de414",
+  "ms": 76077,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 3979
+}

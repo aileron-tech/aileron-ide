@@ -1,0 +1,687 @@
+{
+  "experiment": "Cycle4-N3-Wire-SIL-Digital-Twin",
+  "hypothesis": "Cross-service Wire-Twin Record-Replay + Counterfactual Fault & Causal Schedule Verification catches subtle distributed-system defects missed by live HTTP E2E suites, maintains 0% false positives on clean implementations, and evaluates 100+ counterfactual schedules orders of magnitude faster than live local HTTP.",
+  "reproductionCommand": "cd <archive>/docs/2026-12-24-twin-feasibility/cycle4-wire-sil && bun exp_n3_wire_sil.ts",
+  "twinManifest": {
+    "mode": "wire",
+    "twinDigest": "f1446970e677ce888dc144acaa5f4c12a577f973fe76c1cbf04aac2ad0920d38",
+    "wireMockCount": 3,
+    "invariantCount": 8,
+    "goldenLiveRecordMs": 228.373,
+    "calibrationOnReference": {
+      "edgeJaccard": 1,
+      "alignedTicks": 5,
+      "stateMae": 0,
+      "stateMaxError": 0
+    }
+  },
+  "scheduleMatrix": {
+    "totalSchedules": 128,
+    "categoryCounts": {
+      "nominal": 1,
+      "fault_503": 3,
+      "fault_429": 3,
+      "timeout_after_commit": 2,
+      "auth_fault": 3,
+      "ledger_hard_fail": 1,
+      "webhook_fault": 3,
+      "duplicate_client": 2,
+      "multi_entity": 2,
+      "seeded_fault": 60,
+      "causal_schedule": 48
+    },
+    "causalInterleavingsGeneratedByBehaviorTrace": 48,
+    "totalCausalSchedulesCheckedAcross18Candidates": 3404
+  },
+  "summary": {
+    "defectsTotal": 12,
+    "cleanTotal": 6,
+    "liveE2EBaseline": {
+      "defectsCaught": 2,
+      "defectsEscaped": 10,
+      "detectionRatePct": 16.67,
+      "cleanFalsePositives": 0,
+      "falsePositiveRatePct": 0,
+      "totalSuiteMs": 368.377
+    },
+    "wireTwinReplay": {
+      "defectsCaught": 12,
+      "defectsEscaped": 0,
+      "detectionRatePct": 100,
+      "cleanFalsePositives": 0,
+      "falsePositiveRatePct": 0,
+      "promotionGateCleanAllowed": 6,
+      "promotionGateDefectsBlocked": 12,
+      "totalSuiteMs": 604.675
+    },
+    "detectionLiftFactor": 6,
+    "escapedDefectsEliminated": 10
+  },
+  "speedupBenchmark128Schedules": {
+    "scheduleCount": 128,
+    "wireTwinReplayMs": 20.46,
+    "liveHttpWarmZeroSleepMs": 372.555,
+    "liveHttpIsolatedZeroSleepMs": 889.026,
+    "liveHttpRealisticTimeoutMs": 1944.185,
+    "speedupVsWarmZeroSleep": 18.21,
+    "speedupVsIsolatedZeroSleep": 43.45,
+    "speedupVsRealisticTimeout": 95.02,
+    "perScheduleTwinMs": 0.1598,
+    "perScheduleLiveWarmMs": 2.9106,
+    "perScheduleLiveIsolatedMs": 6.9455,
+    "perScheduleLiveRealisticMs": 15.1889,
+    "equivalenceVerified": true
+  },
+  "candidates": [
+    {
+      "id": "C01",
+      "label": "clean-reference",
+      "kind": "clean",
+      "description": "Canonical sequential gateway preserving idempotency, policy headers, and strict causal order.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 36.348,
+      "wireTwinDetected": false,
+      "promotionAllowed": true,
+      "promotionBlockReasons": [],
+      "wireTwinViolationCount": 0,
+      "wireTwinViolationCodes": [],
+      "wireTwinExampleFailedScenarios": [],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 176,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 101.495
+    },
+    {
+      "id": "C02",
+      "label": "clean-extended-retry-telemetry",
+      "kind": "clean",
+      "description": "Higher retry budget (4 retries) and extra benign X-Trace-Version headers.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 32.594,
+      "wireTwinDetected": false,
+      "promotionAllowed": true,
+      "promotionBlockReasons": [],
+      "wireTwinViolationCount": 0,
+      "wireTwinViolationCodes": [],
+      "wireTwinExampleFailedScenarios": [],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 176,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 102.928
+    },
+    {
+      "id": "C03",
+      "label": "clean-lowercase-headers-metadata",
+      "kind": "clean",
+      "description": "Lowercase HTTP headers, reordered fields, and benign webhook metadata.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 34.087,
+      "wireTwinDetected": false,
+      "promotionAllowed": true,
+      "promotionBlockReasons": [],
+      "wireTwinViolationCount": 0,
+      "wireTwinViolationCodes": [],
+      "wireTwinExampleFailedScenarios": [],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 176,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 46.287
+    },
+    {
+      "id": "C04",
+      "label": "clean-decomposed-pure-helpers",
+      "kind": "clean",
+      "description": "Refactored into modular helper pipeline preserving exact causal and wire semantics.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 25.196,
+      "wireTwinDetected": false,
+      "promotionAllowed": true,
+      "promotionBlockReasons": [],
+      "wireTwinViolationCount": 0,
+      "wireTwinViolationCodes": [],
+      "wireTwinExampleFailedScenarios": [],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 176,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 30.538
+    },
+    {
+      "id": "C05",
+      "label": "clean-tenant-scoped-dedup-cache",
+      "kind": "clean",
+      "description": "Gateway-side idempotency cache properly scoped by tenantId + idempotencyKey.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 18.897,
+      "wireTwinDetected": false,
+      "promotionAllowed": true,
+      "promotionBlockReasons": [],
+      "wireTwinViolationCount": 0,
+      "wireTwinViolationCodes": [],
+      "wireTwinExampleFailedScenarios": [],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 174,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 39.814
+    },
+    {
+      "id": "C06",
+      "label": "clean-retry-after-honoring",
+      "kind": "clean",
+      "description": "Explicit Retry-After parser on 429 plus structured non-breaking telemetry span.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 22.154,
+      "wireTwinDetected": false,
+      "promotionAllowed": true,
+      "promotionBlockReasons": [],
+      "wireTwinViolationCount": 0,
+      "wireTwinViolationCodes": [],
+      "wireTwinExampleFailedScenarios": [],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 176,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 47.383
+    },
+    {
+      "id": "D01",
+      "label": "premature-ack-before-commit",
+      "kind": "defect",
+      "description": "Returns HTTP 200 immediately after auth while ledger commit + webhooks run unawaited in background.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 12.37,
+      "wireTwinDetected": true,
+      "promotionAllowed": false,
+      "promotionBlockReasons": [
+        "TwinInvariantViolated",
+        "OverlayViolationsPresent",
+        "FidelityOutOfBounds"
+      ],
+      "wireTwinViolationCount": 514,
+      "wireTwinViolationCodes": [
+        "MISSING_CAUSAL_EVENT",
+        "CAUSAL_ORDER_VIOLATION",
+        "UNCOMMITTED_SUCCESS_ACK",
+        "MISSING_EXPECTED_COMMIT",
+        "SWALLOWED_429_RATE_LIMIT",
+        "ACK_ON_FAILED_LEDGER_COMMIT",
+        "ILLEGAL_SCHEDULE_REACHABLE",
+        "TERMINAL_OUTCOME_DIVERGED"
+      ],
+      "wireTwinExampleFailedScenarios": [
+        "S001-nominal-golden",
+        "S002-ledger-503-pre-commit-once",
+        "S003-ledger-503-pre-commit-twice",
+        "S004-ledger-503-after-commit",
+        "S005-ledger-timeout-after-commit"
+      ],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 196,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 0.3333333333333333,
+        "alignedTicks": 3,
+        "stateMae": 0.5,
+        "stateMaxError": 2
+      },
+      "wireTwinElapsedMs": 18.907
+    },
+    {
+      "id": "D02",
+      "label": "double-charge-timeout-after-commit",
+      "kind": "defect",
+      "description": "Preserves Idempotency-Key on 503, but generates a new key on TIMEOUT retry causing double-charge after commit.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 14.687,
+      "wireTwinDetected": true,
+      "promotionAllowed": false,
+      "promotionBlockReasons": [
+        "TwinInvariantViolated",
+        "OverlayViolationsPresent"
+      ],
+      "wireTwinViolationCount": 28,
+      "wireTwinViolationCodes": [
+        "IDEMPOTENCY_KEY_MUTATED_ON_RETRY",
+        "DOUBLE_CHARGE_DETECTED",
+        "MISSING_EXPECTED_COMMIT"
+      ],
+      "wireTwinExampleFailedScenarios": [
+        "S005-ledger-timeout-after-commit",
+        "S006-ledger-timeout-before-commit",
+        "S018-duplicate-client-after-timeout-commit",
+        "S028-seeded-fault-1008",
+        "S042-seeded-fault-1022"
+      ],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 176,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 22.138
+    },
+    {
+      "id": "D03",
+      "label": "lost-idempotency-on-503-retry",
+      "kind": "defect",
+      "description": "Appends retry attempt suffix to Idempotency-Key on 503 retries; passes pre-commit 503 E2E but double-charges on post-commit 503.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 11.228,
+      "wireTwinDetected": true,
+      "promotionAllowed": false,
+      "promotionBlockReasons": [
+        "TwinInvariantViolated",
+        "OverlayViolationsPresent"
+      ],
+      "wireTwinViolationCount": 55,
+      "wireTwinViolationCodes": [
+        "IDEMPOTENCY_KEY_MUTATED_ON_RETRY",
+        "DOUBLE_CHARGE_DETECTED",
+        "MISSING_EXPECTED_COMMIT"
+      ],
+      "wireTwinExampleFailedScenarios": [
+        "S002-ledger-503-pre-commit-once",
+        "S003-ledger-503-pre-commit-twice",
+        "S004-ledger-503-after-commit",
+        "S005-ledger-timeout-after-commit",
+        "S006-ledger-timeout-before-commit"
+      ],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 176,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 19.985
+    },
+    {
+      "id": "D04",
+      "label": "swallowed-429-rate-limit",
+      "kind": "defect",
+      "description": "Swallows sustained 429 rate-limit from ledger and returns HTTP 200 ok:true without committing any charge.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 11.568,
+      "wireTwinDetected": true,
+      "promotionAllowed": false,
+      "promotionBlockReasons": [
+        "TwinInvariantViolated",
+        "OverlayViolationsPresent"
+      ],
+      "wireTwinViolationCount": 6,
+      "wireTwinViolationCodes": [
+        "MISSING_CAUSAL_EVENT",
+        "SWALLOWED_429_RATE_LIMIT",
+        "UNCOMMITTED_SUCCESS_ACK"
+      ],
+      "wireTwinExampleFailedScenarios": [
+        "S009-ledger-429-exhausted"
+      ],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 176,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 26.523
+    },
+    {
+      "id": "D05",
+      "label": "wrong-entity-forwarded-to-webhook",
+      "kind": "defect",
+      "description": "Caches latest AuthOutcome on instance state; concurrent multi-tenant traffic forwards another customer's entity to webhook sink.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 18.372,
+      "wireTwinDetected": true,
+      "promotionAllowed": false,
+      "promotionBlockReasons": [
+        "TwinInvariantViolated",
+        "OverlayViolationsPresent"
+      ],
+      "wireTwinViolationCount": 68,
+      "wireTwinViolationCodes": [
+        "ENTITY_IDENTITY_MISMATCH"
+      ],
+      "wireTwinExampleFailedScenarios": [
+        "S019-multi-entity-concurrent-ab",
+        "S096-causal-interleave-16",
+        "S097-causal-interleave-17",
+        "S098-causal-interleave-18",
+        "S099-causal-interleave-19"
+      ],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 176,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 20.643
+    },
+    {
+      "id": "D06",
+      "label": "webhook-fired-before-commit",
+      "kind": "defect",
+      "description": "Executes ledger charge and payment.committed webhook concurrently via Promise.all using pre-allocated chargeId.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 11.45,
+      "wireTwinDetected": true,
+      "promotionAllowed": false,
+      "promotionBlockReasons": [
+        "TwinInvariantViolated",
+        "OverlayViolationsPresent"
+      ],
+      "wireTwinViolationCount": 317,
+      "wireTwinViolationCodes": [
+        "CAUSAL_ORDER_VIOLATION",
+        "ILLEGAL_SCHEDULE_REACHABLE",
+        "WEBHOOK_UNKNOWN_CHARGE",
+        "PHANTOM_WEBHOOK_WITHOUT_COMMIT"
+      ],
+      "wireTwinExampleFailedScenarios": [
+        "S001-nominal-golden",
+        "S002-ledger-503-pre-commit-once",
+        "S003-ledger-503-pre-commit-twice",
+        "S004-ledger-503-after-commit",
+        "S005-ledger-timeout-after-commit"
+      ],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 307,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 0.9333333333333333,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 18.647
+    },
+    {
+      "id": "D07",
+      "label": "out-of-order-async-callbacks",
+      "kind": "defect",
+      "description": "Dispatches payment.committed and settlement.finalized webhooks concurrently via Promise.all without happens-before ordering.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 9.792,
+      "wireTwinDetected": true,
+      "promotionAllowed": false,
+      "promotionBlockReasons": [
+        "TwinInvariantViolated",
+        "OverlayViolationsPresent"
+      ],
+      "wireTwinViolationCount": 357,
+      "wireTwinViolationCodes": [
+        "CAUSAL_ORDER_VIOLATION",
+        "ILLEGAL_SCHEDULE_REACHABLE",
+        "OUT_OF_ORDER_WEBHOOK_RECEIPT"
+      ],
+      "wireTwinExampleFailedScenarios": [
+        "S001-nominal-golden",
+        "S002-ledger-503-pre-commit-once",
+        "S003-ledger-503-pre-commit-twice",
+        "S004-ledger-503-after-commit",
+        "S005-ledger-timeout-after-commit"
+      ],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 327,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 0.9333333333333333,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 15.671
+    },
+    {
+      "id": "D08",
+      "label": "auth-bypass-on-503-fail-open",
+      "kind": "defect",
+      "description": "Denies explicit 403 properly, but fails open with synthetic policy token when Auth returns sustained 503.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 11.174,
+      "wireTwinDetected": true,
+      "promotionAllowed": false,
+      "promotionBlockReasons": [
+        "TwinInvariantViolated",
+        "OverlayViolationsPresent"
+      ],
+      "wireTwinViolationCount": 6,
+      "wireTwinViolationCodes": [
+        "MISSING_CAUSAL_EVENT",
+        "UNVERIFIED_POLICY_DECISION",
+        "AUTH_FAIL_OPEN_VIOLATION",
+        "AUTH_FAIL_OPEN_ACK",
+        "UNVERIFIED_WEBHOOK_POLICY"
+      ],
+      "wireTwinExampleFailedScenarios": [
+        "S013-auth-503-exhausted"
+      ],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 176,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 16.301
+    },
+    {
+      "id": "D09",
+      "label": "duplicate-webhook-new-event-id",
+      "kind": "defect",
+      "description": "Regenerates a fresh webhook eventId on retry after timeout-after-receive, bypassing sink deduplication.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 13.122,
+      "wireTwinDetected": true,
+      "promotionAllowed": false,
+      "promotionBlockReasons": [
+        "TwinInvariantViolated",
+        "OverlayViolationsPresent"
+      ],
+      "wireTwinViolationCount": 14,
+      "wireTwinViolationCodes": [
+        "DUPLICATE_WEBHOOK_DELIVERY"
+      ],
+      "wireTwinExampleFailedScenarios": [
+        "S015-webhook-timeout-after-receive",
+        "S029-seeded-fault-1009",
+        "S036-seeded-fault-1016",
+        "S039-seeded-fault-1019",
+        "S041-seeded-fault-1021"
+      ],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 176,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 23.038
+    },
+    {
+      "id": "D10",
+      "label": "dropped-policy-header-on-503-retry",
+      "kind": "defect",
+      "description": "Drops X-Policy-Decision header on 503 retry attempts; caught by both Live E2E basic retry and Wire-Twin.",
+      "liveE2EDetected": true,
+      "liveE2EFailedTests": [
+        "e2e_basic_ledger_503_retry"
+      ],
+      "liveE2EElapsedMs": 39.042,
+      "wireTwinDetected": true,
+      "promotionAllowed": false,
+      "promotionBlockReasons": [
+        "TwinInvariantViolated",
+        "OverlayViolationsPresent"
+      ],
+      "wireTwinViolationCount": 53,
+      "wireTwinViolationCodes": [
+        "TRANSIENT_FAULT_RECOVERY_FAILED",
+        "MISSING_EXPECTED_COMMIT"
+      ],
+      "wireTwinExampleFailedScenarios": [
+        "S002-ledger-503-pre-commit-once",
+        "S003-ledger-503-pre-commit-twice",
+        "S004-ledger-503-after-commit",
+        "S005-ledger-timeout-after-commit",
+        "S006-ledger-timeout-before-commit"
+      ],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 144,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 15.653
+    },
+    {
+      "id": "D11",
+      "label": "duplicate-client-request-not-deduplicated",
+      "kind": "defect",
+      "description": "Ignores client Idempotency-Key and mints a per-request gateway key; duplicate client retries double-charge.",
+      "liveE2EDetected": false,
+      "liveE2EFailedTests": [],
+      "liveE2EElapsedMs": 11.418,
+      "wireTwinDetected": true,
+      "promotionAllowed": false,
+      "promotionBlockReasons": [
+        "TwinInvariantViolated",
+        "OverlayViolationsPresent"
+      ],
+      "wireTwinViolationCount": 182,
+      "wireTwinViolationCodes": [
+        "CLIENT_IDEMPOTENCY_KEY_DROPPED",
+        "DOUBLE_CHARGE_DETECTED",
+        "MISSING_EXPECTED_COMMIT"
+      ],
+      "wireTwinExampleFailedScenarios": [
+        "S001-nominal-golden",
+        "S002-ledger-503-pre-commit-once",
+        "S003-ledger-503-pre-commit-twice",
+        "S004-ledger-503-after-commit",
+        "S005-ledger-timeout-after-commit"
+      ],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 176,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 27.355
+    },
+    {
+      "id": "D12",
+      "label": "no-retry-on-ledger-503",
+      "kind": "defect",
+      "description": "Does not retry transient 503 responses from Ledger; caught by both Live E2E basic retry and Wire-Twin.",
+      "liveE2EDetected": true,
+      "liveE2EFailedTests": [
+        "e2e_basic_ledger_503_retry"
+      ],
+      "liveE2EElapsedMs": 34.879,
+      "wireTwinDetected": true,
+      "promotionAllowed": false,
+      "promotionBlockReasons": [
+        "TwinInvariantViolated",
+        "OverlayViolationsPresent"
+      ],
+      "wireTwinViolationCount": 53,
+      "wireTwinViolationCodes": [
+        "TRANSIENT_FAULT_RECOVERY_FAILED",
+        "MISSING_EXPECTED_COMMIT"
+      ],
+      "wireTwinExampleFailedScenarios": [
+        "S002-ledger-503-pre-commit-once",
+        "S003-ledger-503-pre-commit-twice",
+        "S004-ledger-503-after-commit",
+        "S005-ledger-timeout-after-commit",
+        "S006-ledger-timeout-before-commit"
+      ],
+      "wireTwinSchedulesExecuted": 128,
+      "wireTwinCausalSchedulesChecked": 144,
+      "wireTwinTraceComplete": true,
+      "wireTwinCalibration": {
+        "edgeJaccard": 1,
+        "alignedTicks": 5,
+        "stateMae": 0,
+        "stateMaxError": 0
+      },
+      "wireTwinElapsedMs": 11.368
+    }
+  ],
+  "honestLimits": [
+    "Wire-Twin replay validates protocol, idempotency, entity-identity, fault-handling, and causal happens-before semantics in memory; it cannot detect OS/kernel TCP/TLS handshake bugs, socket FD exhaustion, or HTTP parser incompatibilities that only manifest over real network stacks.",
+    "Fidelity depends on keeping service twin semantics calibrated against live wire recordings (monitored via FidelityCalibration stateMaxError and edgeJaccard in evaluatePromotionGate); unmodeled downstream contract drift requires re-recording.",
+    "Causal schedule enumeration (`schedules()`) scales combinatorially with unconstrained concurrent steps and must remain bounded to small failure windows (as enforced in behavior-trace.ts)."
+  ]
+}

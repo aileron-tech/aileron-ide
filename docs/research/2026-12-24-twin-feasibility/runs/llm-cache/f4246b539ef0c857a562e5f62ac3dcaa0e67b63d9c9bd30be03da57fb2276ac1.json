@@ -1,0 +1,10 @@
+{
+  "tag": "h3_12907_base1",
+  "text": "```ts\n<<<<<<< SEARCH\nconst documents: ConnectorDocument[] = [];\n=======\nconst documents: ConnectorDocument[] = [];\nfor (const item of results) {\n  if (item.object !== \"page\" || !isFullPageObject(item)) continue;\n  const pageId = item.id;\n  const doc = await this.safeItemFetch({\n    fetch: async () => {\n      const page = await this.fetchPage(pageId, credentials);\n      if (!page) return null;\n      const content = await this.fetchPageContent(pageId, credentials);\n      return pageToDocument(page, content);\n    },\n    fallback: null,\n    itemId: pageId,\n    resource: \"page\",\n    itemUnavailable: true,\n  });\n  if (doc) documents.push(doc);\n}\n>>>>>>> REPLACE\n```",
+  "promptHash": "6853dd1739ff7023792d8a86e41d682447df562565174ae99f8294abab91e750",
+  "responseHash": "f4b2ee65dfeadb622705cfc7e7429247a39ccfc73729121078a53d27a1e1cc8d",
+  "ms": 98177,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 5677
+}

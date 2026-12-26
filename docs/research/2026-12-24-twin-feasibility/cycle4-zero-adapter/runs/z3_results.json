@@ -1,0 +1,40 @@
+{
+  "realModules": 6,
+  "totalOriginalPassingTests": 57,
+  "astParsingDiscipline": {
+    "warmupAstParses": 6,
+    "workloadAAstParses": 0,
+    "workloadBAstParses": 21,
+    "totalAstParses": 27,
+    "uniqueRevisionsParsed": 27,
+    "oneParsePerRevisionVerified": true
+  },
+  "workloadA_decoupledExpectations": {
+    "expectationsEvaluated": 300,
+    "warmRealTestBaselineSample60Ms": 3670.84,
+    "warmRealTestBaseline300EstMs": 18354.18,
+    "twinDecoupled300Ms": 0.263,
+    "speedupVsWarmRealTests": 69726.5,
+    "baselineSampleCorrect": "60/60",
+    "twinCorrect": "300/300",
+    "twinCacheHits": 300,
+    "twinStaleApprovals": 0
+  },
+  "workloadB_perTestMerkleSlicing": {
+    "editsReplayed": 21,
+    "fullSuiteTestRuns": 1197,
+    "fileLevelTestRuns": 216,
+    "twinTestRuns": 33,
+    "twinTestsReused": 1164,
+    "executionReductionVsFullSuite": 36.27,
+    "executionReductionVsFileLevel": 6.55,
+    "oneFullSuitePlainMs": 3646.52,
+    "fullSuiteEstMs": 76576.89,
+    "fileLevelMs": 14335.62,
+    "twinMs": 159.04,
+    "speedupVsFullSuite": 481.5,
+    "speedupVsFileLevel": 90.14,
+    "totalRealChanges": 27,
+    "twinMissedRegressions": 0
+  }
+}

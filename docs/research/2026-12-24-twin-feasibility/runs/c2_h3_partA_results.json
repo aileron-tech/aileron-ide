@@ -1,0 +1,241 @@
+{
+  "summary": {
+    "cases": 6,
+    "bm25": {
+      "top1": 4,
+      "top3": 4,
+      "mrr": 0.6893
+    },
+    "sbflOchiai": {
+      "top1": 2,
+      "top3": 3,
+      "mrr": 0.4989
+    },
+    "twinCausalIntervention": {
+      "top1": 3,
+      "top3": 4,
+      "mrr": 0.65
+    }
+  },
+  "perCase": [
+    {
+      "id": 5433,
+      "split": "dev",
+      "totalLines": 460,
+      "reachablePredicates": 23,
+      "bm25Rank": 1,
+      "sbflOchiaiRank": 13,
+      "twinCausalRank": 1,
+      "twinTopWitnesses": [
+        {
+          "line": 249,
+          "expr": "/\\bALTER\\s+TABLE\\b[\\s\\S]*\\bADD\\s+CONSTRAINT\\b/i.test(statement)",
+          "forcedVal": true,
+          "fixesTriggered": 3,
+          "totalFixTrials": 4,
+          "controlsBroken": 1,
+          "isTrueCausal": true
+        },
+        {
+          "line": 240,
+          "expr": "/\\bADD\\s+CONSTRAINT\\b[\\s\\S]*\\bUNIQUE\\b/i.test(statement)",
+          "forcedVal": true,
+          "fixesTriggered": 0,
+          "totalFixTrials": 4,
+          "controlsBroken": 4,
+          "isTrueCausal": false
+        },
+        {
+          "line": 241,
+          "expr": "/\\bCREATE\\s+UNIQUE\\s+INDEX\\b/i.test(statement)",
+          "forcedVal": true,
+          "fixesTriggered": 0,
+          "totalFixTrials": 4,
+          "controlsBroken": 4,
+          "isTrueCausal": false
+        }
+      ]
+    },
+    {
+      "id": 6537,
+      "split": "dev",
+      "totalLines": 232,
+      "reachablePredicates": 12,
+      "bm25Rank": 19,
+      "sbflOchiaiRank": 4,
+      "twinCausalRank": 5,
+      "twinTopWitnesses": [
+        {
+          "line": 120,
+          "expr": "!skill",
+          "forcedVal": true,
+          "fixesTriggered": 0,
+          "totalFixTrials": 4,
+          "controlsBroken": 3,
+          "isTrueCausal": false
+        },
+        {
+          "line": 228,
+          "expr": "file.encoding === \"base64\"",
+          "forcedVal": true,
+          "fixesTriggered": 0,
+          "totalFixTrials": 4,
+          "controlsBroken": 0,
+          "isTrueCausal": false
+        },
+        {
+          "line": 132,
+          "expr": "!resolvedFile",
+          "forcedVal": true,
+          "fixesTriggered": 0,
+          "totalFixTrials": 4,
+          "controlsBroken": 3,
+          "isTrueCausal": false
+        }
+      ]
+    },
+    {
+      "id": 12907,
+      "split": "dev",
+      "totalLines": 858,
+      "reachablePredicates": 17,
+      "bm25Rank": 12,
+      "sbflOchiaiRank": 1,
+      "twinCausalRank": 5,
+      "twinTopWitnesses": [
+        {
+          "line": 326,
+          "expr": "!page",
+          "forcedVal": true,
+          "fixesTriggered": 0,
+          "totalFixTrials": 7,
+          "controlsBroken": 1,
+          "isTrueCausal": false
+        },
+        {
+          "line": 334,
+          "expr": "isUnchanged",
+          "forcedVal": true,
+          "fixesTriggered": 0,
+          "totalFixTrials": 7,
+          "controlsBroken": 1,
+          "isTrueCausal": false
+        },
+        {
+          "line": 344,
+          "expr": "result",
+          "forcedVal": false,
+          "fixesTriggered": 0,
+          "totalFixTrials": 7,
+          "controlsBroken": 1,
+          "isTrueCausal": false
+        }
+      ]
+    },
+    {
+      "id": 12908,
+      "split": "blind",
+      "totalLines": 106,
+      "reachablePredicates": 7,
+      "bm25Rank": 1,
+      "sbflOchiaiRank": 6,
+      "twinCausalRank": 1,
+      "twinTopWitnesses": [
+        {
+          "line": 70,
+          "expr": "metadata?.resource !== expectedResource",
+          "forcedVal": false,
+          "fixesTriggered": 2,
+          "totalFixTrials": 2,
+          "controlsBroken": 2,
+          "isTrueCausal": true
+        },
+        {
+          "line": 90,
+          "expr": "error instanceof McpOAuthOutboundError ||\n        error instanceof OAu",
+          "forcedVal": false,
+          "fixesTriggered": 0,
+          "totalFixTrials": 2,
+          "controlsBroken": 2,
+          "isTrueCausal": false
+        },
+        {
+          "line": 32,
+          "expr": "url.pathname.endsWith(\"/\")",
+          "forcedVal": false,
+          "fixesTriggered": 0,
+          "totalFixTrials": 2,
+          "controlsBroken": 0,
+          "isTrueCausal": false
+        }
+      ]
+    },
+    {
+      "id": 12903,
+      "split": "blind",
+      "totalLines": 104,
+      "reachablePredicates": 2,
+      "bm25Rank": 1,
+      "sbflOchiaiRank": 2,
+      "twinCausalRank": 2,
+      "twinTopWitnesses": [
+        {
+          "line": 15,
+          "expr": "bytes.length <= maxBytes",
+          "forcedVal": true,
+          "fixesTriggered": 0,
+          "totalFixTrials": 2,
+          "controlsBroken": 2,
+          "isTrueCausal": false
+        },
+        {
+          "line": 15,
+          "expr": "bytes.length <= maxBytes",
+          "forcedVal": false,
+          "fixesTriggered": 0,
+          "totalFixTrials": 2,
+          "controlsBroken": 0,
+          "isTrueCausal": false
+        },
+        {
+          "line": 39,
+          "expr": "path",
+          "forcedVal": false,
+          "fixesTriggered": 0,
+          "totalFixTrials": 2,
+          "controlsBroken": 1,
+          "isTrueCausal": true
+        }
+      ]
+    },
+    {
+      "id": 12905,
+      "split": "blind",
+      "totalLines": 109,
+      "reachablePredicates": 2,
+      "bm25Rank": 1,
+      "sbflOchiaiRank": 1,
+      "twinCausalRank": 1,
+      "twinTopWitnesses": [
+        {
+          "line": 78,
+          "expr": "documentUrl.protocol !== \"https:\" && !isLoopbackHost(documentUrl)",
+          "forcedVal": false,
+          "fixesTriggered": 0,
+          "totalFixTrials": 2,
+          "controlsBroken": 0,
+          "isTrueCausal": true
+        },
+        {
+          "line": 103,
+          "expr": "!config.enterpriseFeatures.fullWhiteLabeling",
+          "forcedVal": false,
+          "fixesTriggered": 0,
+          "totalFixTrials": 2,
+          "controlsBroken": 2,
+          "isTrueCausal": false
+        }
+      ]
+    }
+  ]
+}

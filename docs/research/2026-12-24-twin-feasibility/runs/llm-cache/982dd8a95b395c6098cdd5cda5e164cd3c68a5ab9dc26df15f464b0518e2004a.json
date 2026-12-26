@@ -1,0 +1,10 @@
+{
+  "tag": "h3_12907_twin1",
+  "text": "```ts\n<<<<<<< SEARCH\nconst content = await this.fetchPageContent(pageId, credentials);\nreturn pageToDocument(page, content);\n=======\nconst content = await this.fetchPageContent(pageId, credentials, 0);\nreturn pageToDocument(page, content, 0);\n>>>>>>> REPLACE\n```",
+  "promptHash": "ae94d1b11baea2a72a8fa780d34d39ee5b00e2c7d9835be2905c675b38569b9d",
+  "responseHash": "5bb0d4eaf8ad4f72cdde3218b3a3aaac4fc488234dc17402b4b0646299018821",
+  "ms": 70246,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 5368
+}

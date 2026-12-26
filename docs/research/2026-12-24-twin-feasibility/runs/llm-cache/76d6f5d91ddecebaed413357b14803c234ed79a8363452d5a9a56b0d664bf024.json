@@ -1,0 +1,10 @@
+{
+  "tag": "h1_12903_twin_call2",
+  "text": "```json\n[\n  {\n    \"kind\": \"bug\",\n    \"input\": {\n      \"knowledgeHits\": 10,\n      \"chunkSize\": 4500,\n      \"citationInstruction\": \"Always quote exact spans and cite document IDs.\",\n      \"path\": null,\n      \"suffix\": \"\"\n    },\n    \"op\": \"has\",\n    \"value\": \"citationInstruction\"\n  },\n  {\n    \"kind\": \"bug\",\n    \"input\": {\n      \"knowledgeHits\": 10,\n      \"chunkSize\": 4500,\n      \"citationInstruction\": \"Always quote exact spans and cite document IDs.\",\n      \"path\": null,\n      \"suffix\": \"\"\n    },\n    \"op\": \"lacks\",\n    \"value\": \"invalid JSON\"\n  },\n  {\n    \"kind\": \"control\",\n    \"input\": {\n      \"knowledgeHits\": 10,\n      \"chunkSize\": 4500,\n      \"citationInstruction\": \"Always quote exact spans and cite document IDs.\",\n      \"path\": null,\n      \"suffix\": \"\"\n    },\n    \"op\": \"has\",\n    \"value\": \"citationInstruction\"\n  },\n  {\n    \"kind\": \"control\",\n    \"input\": {\n      \"knowledgeHits\": 10,\n      \"chunkSize\": 4500,\n      \"citationInstruction\": \"Always quote exact spans and cite document IDs.\",\n      \"path\": null,\n      \"suffix\": \"\"\n    },\n    \"op\": \"lacks\",\n    \"value\": \"invalid JSON\"\n  }\n]\n```",
+  "promptHash": "be0ba321a645ec33183e25d4a23824ae17b1679b8d9f6287de016e6055a7ea6e",
+  "responseHash": "02d656c3c0db30fefe0426c9a70f0706fab1d85a9e2ccd0bbad93358105aff1f",
+  "ms": 154828,
+  "cached": false,
+  "maxTokens": 380,
+  "promptChars": 4101
+}

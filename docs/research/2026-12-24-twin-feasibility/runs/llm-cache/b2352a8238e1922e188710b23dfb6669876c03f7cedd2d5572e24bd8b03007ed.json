@@ -1,0 +1,10 @@
+{
+  "tag": "h3_6537_base2",
+  "text": "```ts\n<<<<<<< SEARCH\nconst skillRoot = `${pluginRoot}/skills/${slug}`;\n=======\nconst skillRoot = `${pluginRoot}/skills/${slug.replace(/\\s+/g, '_')}`;\n>>>>>>> REPLACE\n```",
+  "promptHash": "d8070e7709ab206f3620083c7ce980b765794968e35cdaeba3ebc7b678664062",
+  "responseHash": "175db55907b9082bae03c744e87e662682d0757ebbaa93ecdfd8d43315d26af0",
+  "ms": 77220,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 5541
+}

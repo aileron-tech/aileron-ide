@@ -1,0 +1,10 @@
+{
+  "tag": "h1_12908_call1",
+  "text": "```json\n[\n  {\n    \"kind\": \"bug\",\n    \"input\": {\n      \"serverUrl\": \"https://mcp.example.com/mcp?feature=x\",\n      \"responses\": {\n        \"https://mcp.example.com/.well-known/oauth-protected-resource/mcp\": {\n          \"status\": 200,\n          \"body\": {\n            \"resource\": \"https://mcp.example.com/mcp\",\n            \"authorization_servers\": [\"https://auth.example.com\"]\n          }\n        }\n      }\n    },\n    \"op\": \"has\",\n    \"value\": \"502\"\n  },\n  {\n    \"kind\": \"bug\",\n    \"input\": {\n      \"serverUrl\": \"https://mcp.example.com/mcp?feature=x\",\n      \"responses\": {\n        \"https://mcp.example.com/.well-known/oauth-protected-resource/mcp\": {\n          \"status\": 200,\n          \"body\": {\n            \"resource\": \"https://mcp.example.com/mcp\",\n            \"authorization_servers\": [\"https://auth.example.com\"]\n          }\n        }\n      }\n    },\n    \"op\": \"lacks\",\n    \"value\": \"Protected resource metadata resource does not match the requested resource\"\n  },\n  {\n    \"kind\": \"control\",\n    \"input\": {\n      \"serverUrl\": \"https://mcp.example.com/mcp\",\n      \"responses\": {\n        \"https://mcp.example.com/.well-known/oauth-protected-resource/mcp\": {\n          \"status\": 200,\n          \"body\": {\n            \"resource\": \"https://mcp.example.com/mcp\",\n            \"authorization_servers\": [\"https://auth.example.com\"]\n          }\n        }\n      }\n    },\n    \"op\": \"has\",\n    \"value\": \"200\"\n  },\n  {\n    \"kind",
+  "promptHash": "53783e7eaab514ef0da34b789f15d9ea4d0ac8164daec660a765735a10162eee",
+  "responseHash": "d520ad66a585994dd16b7bc4da7df50c505388780675e0f406f91bcc92d3155f",
+  "ms": 135096,
+  "cached": false,
+  "maxTokens": 380,
+  "promptChars": 2207
+}

@@ -1,0 +1,797 @@
+{
+  "schemaVersion": "c14-trace-metrics-v1",
+  "benchmark": "cycle14-v2-abc-experiment",
+  "model": "flash",
+  "generatedAt": "2026-12-24T22:41:25.562Z",
+  "runCount": 12,
+  "byArm": {
+    "armA": {
+      "runCount": 4,
+      "totalModelTurns": 33,
+      "meanModelTurns": 8.25,
+      "medianModelTurns": 8.5,
+      "totalToolCalls": 57,
+      "meanToolCalls": 14.25,
+      "totalEditCalls": 8,
+      "meanEditCalls": 2,
+      "totalInputTokens": 96446,
+      "meanInputTokens": 24111.5,
+      "totalCacheReadTokens": 1178235,
+      "meanCacheReadTokens": 294558.75,
+      "totalOutputTokens": 29901,
+      "meanOutputTokens": 7475.25,
+      "totalTokens": 126347,
+      "meanTotalTokens": 31586.75,
+      "totalWallClockSeconds": 155,
+      "meanWallClockSeconds": 38.75,
+      "medianWallClockSeconds": 37.5,
+      "totalTwinCliCalls": 0,
+      "twinCliBySubcommand": {
+        "audit": 0,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 0,
+        "state": 0,
+        "drift": 0,
+        "other": 0
+      },
+      "runsWithTwinCliFlag": 0,
+      "runsWithCausalFix": 0
+    },
+    "armB": {
+      "runCount": 4,
+      "totalModelTurns": 35,
+      "meanModelTurns": 8.75,
+      "medianModelTurns": 9,
+      "totalToolCalls": 72,
+      "meanToolCalls": 18,
+      "totalEditCalls": 9,
+      "meanEditCalls": 2.25,
+      "totalInputTokens": 110195,
+      "meanInputTokens": 27548.75,
+      "totalCacheReadTokens": 1353082,
+      "meanCacheReadTokens": 338270.5,
+      "totalOutputTokens": 41273,
+      "meanOutputTokens": 10318.25,
+      "totalTokens": 151468,
+      "meanTotalTokens": 37867,
+      "totalWallClockSeconds": 218,
+      "meanWallClockSeconds": 54.5,
+      "medianWallClockSeconds": 49.5,
+      "totalTwinCliCalls": 13,
+      "twinCliBySubcommand": {
+        "audit": 12,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 0,
+        "state": 0,
+        "drift": 0,
+        "other": 1
+      },
+      "runsWithTwinCliFlag": 2,
+      "runsWithCausalFix": 2
+    },
+    "armC": {
+      "runCount": 4,
+      "totalModelTurns": 26,
+      "meanModelTurns": 6.5,
+      "medianModelTurns": 6.5,
+      "totalToolCalls": 65,
+      "meanToolCalls": 16.25,
+      "totalEditCalls": 8,
+      "meanEditCalls": 2,
+      "totalInputTokens": 85608,
+      "meanInputTokens": 21402,
+      "totalCacheReadTokens": 1012171,
+      "meanCacheReadTokens": 253042.75,
+      "totalOutputTokens": 15925,
+      "meanOutputTokens": 3981.25,
+      "totalTokens": 101533,
+      "meanTotalTokens": 25383.25,
+      "totalWallClockSeconds": 88,
+      "meanWallClockSeconds": 22,
+      "medianWallClockSeconds": 22.5,
+      "totalTwinCliCalls": 8,
+      "twinCliBySubcommand": {
+        "audit": 0,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 8,
+        "state": 0,
+        "drift": 0,
+        "other": 0
+      },
+      "runsWithTwinCliFlag": 4,
+      "runsWithCausalFix": 4
+    }
+  },
+  "runs": [
+    {
+      "taskId": "d1",
+      "arm": "armA",
+      "workspace": "/tmp/c14-workspaces/d1/armA",
+      "conversationId": "dc65b916-4868-4540-93ab-63fddee376b0",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/dc65b916-4868-4540-93ab-63fddee376b0/.system_generated/logs/transcript.jsonl",
+      "exists": true,
+      "model": "gemini-4-hydrogen-tiered-high",
+      "modelTurns": 6,
+      "toolCallsTotal": 12,
+      "toolCallsByName": {
+        "run_command": 2,
+        "read_file": 7,
+        "edit_file": 2,
+        "send_message": 1
+      },
+      "editCallsCount": 2,
+      "inputTokens": 15644,
+      "cacheReadTokens": 206980,
+      "outputTokens": 3663,
+      "totalTokens": 19307,
+      "wallClockSeconds": 21,
+      "firstStepAt": "2026-12-24T22:34:53Z",
+      "lastStepAt": "2026-12-24T22:35:14Z",
+      "twinCliInvocations": {
+        "total": 0,
+        "audit": 0,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 0,
+        "state": 0,
+        "drift": 0,
+        "other": 0
+      },
+      "twinCliFlaggedFindings": [],
+      "editsAfterTwinCliFlag": 0,
+      "causalFixAttributed": false,
+      "twinCliCalls": []
+    },
+    {
+      "taskId": "d2",
+      "arm": "armA",
+      "workspace": "/tmp/c14-workspaces/d2/armA",
+      "conversationId": "0713c3c4-7eab-4428-b5c0-9f91124cb5fb",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/0713c3c4-7eab-4428-b5c0-9f91124cb5fb/.system_generated/logs/transcript.jsonl",
+      "exists": true,
+      "model": "gemini-4-hydrogen-tiered-high",
+      "modelTurns": 10,
+      "toolCallsTotal": 16,
+      "toolCallsByName": {
+        "run_command": 6,
+        "read_file": 7,
+        "edit_file": 2,
+        "send_message": 1
+      },
+      "editCallsCount": 2,
+      "inputTokens": 25981,
+      "cacheReadTokens": 341504,
+      "outputTokens": 5854,
+      "totalTokens": 31835,
+      "wallClockSeconds": 35,
+      "firstStepAt": "2026-12-24T22:34:54Z",
+      "lastStepAt": "2026-12-24T22:35:29Z",
+      "twinCliInvocations": {
+        "total": 0,
+        "audit": 0,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 0,
+        "state": 0,
+        "drift": 0,
+        "other": 0
+      },
+      "twinCliFlaggedFindings": [],
+      "editsAfterTwinCliFlag": 0,
+      "causalFixAttributed": false,
+      "twinCliCalls": []
+    },
+    {
+      "taskId": "d3",
+      "arm": "armA",
+      "workspace": "/tmp/c14-workspaces/d3/armA",
+      "conversationId": "7db918d1-e2c8-40e4-b44c-921d9d95a24c",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/7db918d1-e2c8-40e4-b44c-921d9d95a24c/.system_generated/logs/transcript.jsonl",
+      "exists": true,
+      "model": "gemini-4-hydrogen-tiered-high",
+      "modelTurns": 9,
+      "toolCallsTotal": 15,
+      "toolCallsByName": {
+        "run_command": 5,
+        "read_file": 7,
+        "edit_file": 2,
+        "send_message": 1
+      },
+      "editCallsCount": 2,
+      "inputTokens": 27635,
+      "cacheReadTokens": 315447,
+      "outputTokens": 7486,
+      "totalTokens": 35121,
+      "wallClockSeconds": 40,
+      "firstStepAt": "2026-12-24T22:34:54Z",
+      "lastStepAt": "2026-12-24T22:35:34Z",
+      "twinCliInvocations": {
+        "total": 0,
+        "audit": 0,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 0,
+        "state": 0,
+        "drift": 0,
+        "other": 0
+      },
+      "twinCliFlaggedFindings": [],
+      "editsAfterTwinCliFlag": 0,
+      "causalFixAttributed": false,
+      "twinCliCalls": []
+    },
+    {
+      "taskId": "d4",
+      "arm": "armA",
+      "workspace": "/tmp/c14-workspaces/d4/armA",
+      "conversationId": "9f96c298-71ea-48de-9232-0bf38676e148",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/9f96c298-71ea-48de-9232-0bf38676e148/.system_generated/logs/transcript.jsonl",
+      "exists": true,
+      "model": "gemini-4-hydrogen-tiered-high",
+      "modelTurns": 8,
+      "toolCallsTotal": 14,
+      "toolCallsByName": {
+        "run_command": 3,
+        "read_file": 8,
+        "edit_file": 2,
+        "send_message": 1
+      },
+      "editCallsCount": 2,
+      "inputTokens": 27186,
+      "cacheReadTokens": 314304,
+      "outputTokens": 12898,
+      "totalTokens": 40084,
+      "wallClockSeconds": 59,
+      "firstStepAt": "2026-12-24T22:34:55Z",
+      "lastStepAt": "2026-12-24T22:35:54Z",
+      "twinCliInvocations": {
+        "total": 0,
+        "audit": 0,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 0,
+        "state": 0,
+        "drift": 0,
+        "other": 0
+      },
+      "twinCliFlaggedFindings": [],
+      "editsAfterTwinCliFlag": 0,
+      "causalFixAttributed": false,
+      "twinCliCalls": []
+    },
+    {
+      "taskId": "d1",
+      "arm": "armB",
+      "workspace": "/tmp/c14-workspaces/d1/armB",
+      "conversationId": "a37b5182-32bb-4e54-8da6-c752f81fe36c",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/a37b5182-32bb-4e54-8da6-c752f81fe36c/.system_generated/logs/transcript.jsonl",
+      "exists": true,
+      "model": "gemini-4-hydrogen-tiered-high",
+      "modelTurns": 9,
+      "toolCallsTotal": 17,
+      "toolCallsByName": {
+        "run_command": 7,
+        "read_file": 7,
+        "edit_file": 2,
+        "send_message": 1
+      },
+      "editCallsCount": 2,
+      "inputTokens": 25592,
+      "cacheReadTokens": 340580,
+      "outputTokens": 7458,
+      "totalTokens": 33050,
+      "wallClockSeconds": 44,
+      "firstStepAt": "2026-12-24T22:34:55Z",
+      "lastStepAt": "2026-12-24T22:35:39Z",
+      "twinCliInvocations": {
+        "total": 3,
+        "audit": 3,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 0,
+        "state": 0,
+        "drift": 0,
+        "other": 0
+      },
+      "twinCliFlaggedFindings": [
+        "param_mutation"
+      ],
+      "editsAfterTwinCliFlag": 1,
+      "causalFixAttributed": true,
+      "twinCliCalls": [
+        {
+          "stepIndex": 1,
+          "subcommand": "audit",
+          "commandLine": "bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts audit --daemon --stream --root /tmp/c14-workspaces/d1/armB src/inspection.ts",
+          "flaggedKinds": [],
+          "editsAfter": 2,
+          "resolvedOnLaterCall": false
+        },
+        {
+          "stepIndex": 16,
+          "subcommand": "audit",
+          "commandLine": "bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts audit --daemon --stream --root /tmp/c14-workspaces/d1/armB src/inspection.ts",
+          "flaggedKinds": [
+            "param_mutation"
+          ],
+          "editsAfter": 1,
+          "resolvedOnLaterCall": false
+        },
+        {
+          "stepIndex": 21,
+          "subcommand": "audit",
+          "commandLine": "bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts audit --daemon --stream --root /tmp/c14-workspaces/d1/armB src/inspection.ts",
+          "flaggedKinds": [
+            "param_mutation"
+          ],
+          "editsAfter": 0,
+          "resolvedOnLaterCall": false
+        }
+      ]
+    },
+    {
+      "taskId": "d2",
+      "arm": "armB",
+      "workspace": "/tmp/c14-workspaces/d2/armB",
+      "conversationId": "cc51d250-fc58-43fd-a4bb-6e3343f8eddc",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/cc51d250-fc58-43fd-a4bb-6e3343f8eddc/.system_generated/logs/transcript.jsonl",
+      "exists": true,
+      "model": "gemini-4-hydrogen-tiered-high",
+      "modelTurns": 8,
+      "toolCallsTotal": 19,
+      "toolCallsByName": {
+        "run_command": 7,
+        "read_file": 8,
+        "edit_file": 3,
+        "send_message": 1
+      },
+      "editCallsCount": 3,
+      "inputTokens": 24339,
+      "cacheReadTokens": 296123,
+      "outputTokens": 6571,
+      "totalTokens": 30910,
+      "wallClockSeconds": 40,
+      "firstStepAt": "2026-12-24T22:34:56Z",
+      "lastStepAt": "2026-12-24T22:35:36Z",
+      "twinCliInvocations": {
+        "total": 3,
+        "audit": 3,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 0,
+        "state": 0,
+        "drift": 0,
+        "other": 0
+      },
+      "twinCliFlaggedFindings": [],
+      "editsAfterTwinCliFlag": 0,
+      "causalFixAttributed": false,
+      "twinCliCalls": [
+        {
+          "stepIndex": 1,
+          "subcommand": "audit",
+          "commandLine": "bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts audit --daemon --stream --root /tmp/c14-workspaces/d2/armB src/settlement.ts",
+          "flaggedKinds": [],
+          "editsAfter": 3,
+          "resolvedOnLaterCall": false
+        },
+        {
+          "stepIndex": 16,
+          "subcommand": "audit",
+          "commandLine": "bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts audit --daemon --stream --root /tmp/c14-workspaces/d2/armB src/settlement.ts",
+          "flaggedKinds": [],
+          "editsAfter": 1,
+          "resolvedOnLaterCall": false
+        },
+        {
+          "stepIndex": 21,
+          "subcommand": "audit",
+          "commandLine": "bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts audit --daemon --stream --root /tmp/c14-workspaces/d2/armB src/settlement.ts",
+          "flaggedKinds": [],
+          "editsAfter": 0,
+          "resolvedOnLaterCall": false
+        }
+      ]
+    },
+    {
+      "taskId": "d3",
+      "arm": "armB",
+      "workspace": "/tmp/c14-workspaces/d3/armB",
+      "conversationId": "c6267a55-cb9f-4889-b842-a01c96c463fa",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/c6267a55-cb9f-4889-b842-a01c96c463fa/.system_generated/logs/transcript.jsonl",
+      "exists": true,
+      "model": "gemini-4-hydrogen-tiered-high",
+      "modelTurns": 9,
+      "toolCallsTotal": 18,
+      "toolCallsByName": {
+        "run_command": 8,
+        "read_file": 7,
+        "edit_file": 2,
+        "send_message": 1
+      },
+      "editCallsCount": 2,
+      "inputTokens": 27304,
+      "cacheReadTokens": 348248,
+      "outputTokens": 10476,
+      "totalTokens": 37780,
+      "wallClockSeconds": 55,
+      "firstStepAt": "2026-12-24T22:34:56Z",
+      "lastStepAt": "2026-12-24T22:35:51Z",
+      "twinCliInvocations": {
+        "total": 4,
+        "audit": 3,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 0,
+        "state": 0,
+        "drift": 0,
+        "other": 1
+      },
+      "twinCliFlaggedFindings": [
+        "mock_only_spec"
+      ],
+      "editsAfterTwinCliFlag": 2,
+      "causalFixAttributed": true,
+      "twinCliCalls": [
+        {
+          "stepIndex": 1,
+          "subcommand": "audit",
+          "commandLine": "bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts audit --daemon --stream --root /tmp/c14-workspaces/d3/armB src/reservation.ts",
+          "flaggedKinds": [],
+          "editsAfter": 2,
+          "resolvedOnLaterCall": false
+        },
+        {
+          "stepIndex": 15,
+          "subcommand": "other",
+          "commandLine": "bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts --help",
+          "flaggedKinds": [
+            "mock_only_spec"
+          ],
+          "editsAfter": 2,
+          "resolvedOnLaterCall": false
+        },
+        {
+          "stepIndex": 20,
+          "subcommand": "audit",
+          "commandLine": "bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts audit --daemon --stream --root /tmp/c14-workspaces/d3/armB src/reservation.ts",
+          "flaggedKinds": [],
+          "editsAfter": 0,
+          "resolvedOnLaterCall": false
+        },
+        {
+          "stepIndex": 23,
+          "subcommand": "audit",
+          "commandLine": "cd /tmp/c14-workspaces/d3/armB && bun test && bunx tsc --noEmit && bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts audit --daemon --stream --fail-on-findings --root /tmp/c14-workspaces/d3/armB src/reservation.ts",
+          "flaggedKinds": [],
+          "editsAfter": 0,
+          "resolvedOnLaterCall": false
+        }
+      ]
+    },
+    {
+      "taskId": "d4",
+      "arm": "armB",
+      "workspace": "/tmp/c14-workspaces/d4/armB",
+      "conversationId": "cc09aa99-c631-46e3-857a-ba8c6f2c0535",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/cc09aa99-c631-46e3-857a-ba8c6f2c0535/.system_generated/logs/transcript.jsonl",
+      "exists": true,
+      "model": "gemini-4-hydrogen-tiered-high",
+      "modelTurns": 9,
+      "toolCallsTotal": 18,
+      "toolCallsByName": {
+        "run_command": 7,
+        "read_file": 8,
+        "edit_file": 2,
+        "send_message": 1
+      },
+      "editCallsCount": 2,
+      "inputTokens": 32960,
+      "cacheReadTokens": 368131,
+      "outputTokens": 16768,
+      "totalTokens": 49728,
+      "wallClockSeconds": 79,
+      "firstStepAt": "2026-12-24T22:34:57Z",
+      "lastStepAt": "2026-12-24T22:36:16Z",
+      "twinCliInvocations": {
+        "total": 3,
+        "audit": 3,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 0,
+        "state": 0,
+        "drift": 0,
+        "other": 0
+      },
+      "twinCliFlaggedFindings": [],
+      "editsAfterTwinCliFlag": 0,
+      "causalFixAttributed": false,
+      "twinCliCalls": [
+        {
+          "stepIndex": 1,
+          "subcommand": "audit",
+          "commandLine": "bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts audit --daemon --stream --root /tmp/c14-workspaces/d4/armB src/lifecycle.ts",
+          "flaggedKinds": [],
+          "editsAfter": 2,
+          "resolvedOnLaterCall": false
+        },
+        {
+          "stepIndex": 15,
+          "subcommand": "audit",
+          "commandLine": "bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts audit --daemon --stream --root /tmp/c14-workspaces/d4/armB src/lifecycle.ts",
+          "flaggedKinds": [],
+          "editsAfter": 1,
+          "resolvedOnLaterCall": false
+        },
+        {
+          "stepIndex": 22,
+          "subcommand": "audit",
+          "commandLine": "bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts audit --daemon --stream --root /tmp/c14-workspaces/d4/armB src/lifecycle.ts",
+          "flaggedKinds": [],
+          "editsAfter": 0,
+          "resolvedOnLaterCall": false
+        }
+      ]
+    },
+    {
+      "taskId": "d1",
+      "arm": "armC",
+      "workspace": "/tmp/c14-workspaces/d1/armC",
+      "conversationId": "fe6ed80f-e43e-4035-a182-e79042e63fb3",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/fe6ed80f-e43e-4035-a182-e79042e63fb3/.system_generated/logs/transcript.jsonl",
+      "exists": true,
+      "model": "gemini-4-hydrogen-tiered-high",
+      "modelTurns": 7,
+      "toolCallsTotal": 18,
+      "toolCallsByName": {
+        "update_focus": 3,
+        "run_command": 3,
+        "read_file": 9,
+        "edit_file": 2,
+        "send_message": 1
+      },
+      "editCallsCount": 2,
+      "inputTokens": 22233,
+      "cacheReadTokens": 271607,
+      "outputTokens": 3950,
+      "totalTokens": 26183,
+      "wallClockSeconds": 23,
+      "firstStepAt": "2026-12-24T22:34:57Z",
+      "lastStepAt": "2026-12-24T22:35:20Z",
+      "twinCliInvocations": {
+        "total": 2,
+        "audit": 0,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 2,
+        "state": 0,
+        "drift": 0,
+        "other": 0
+      },
+      "twinCliFlaggedFindings": [
+        "delta_mismatch"
+      ],
+      "editsAfterTwinCliFlag": 2,
+      "causalFixAttributed": true,
+      "twinCliCalls": [
+        {
+          "stepIndex": 1,
+          "subcommand": "delta",
+          "commandLine": "ls -la /tmp/c14-workspaces/d1/armC /tmp/c14-workspaces/d1/armC/src /tmp/c14-workspaces/d1/armC/.aileron && bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts delta validate --state /tmp/c14-workspaces/d1/armC/.aileron/state_next.json --delta /tmp/",
+          "flaggedKinds": [
+            "delta_mismatch"
+          ],
+          "editsAfter": 2,
+          "resolvedOnLaterCall": true
+        },
+        {
+          "stepIndex": 20,
+          "subcommand": "delta",
+          "commandLine": "cd /tmp/c14-workspaces/d1/armC && bun test && bunx tsc --noEmit && bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts delta validate --state /tmp/c14-workspaces/d1/armC/.aileron/state_next.json --delta /tmp/c14-workspaces/d1/armC/.aileron/delta.js",
+          "flaggedKinds": [],
+          "editsAfter": 0,
+          "resolvedOnLaterCall": false
+        }
+      ]
+    },
+    {
+      "taskId": "d2",
+      "arm": "armC",
+      "workspace": "/tmp/c14-workspaces/d2/armC",
+      "conversationId": "358062d0-dab1-4d55-9c57-d33c8e9b86e2",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/358062d0-dab1-4d55-9c57-d33c8e9b86e2/.system_generated/logs/transcript.jsonl",
+      "exists": true,
+      "model": "gemini-4-hydrogen-tiered-high",
+      "modelTurns": 6,
+      "toolCallsTotal": 17,
+      "toolCallsByName": {
+        "update_focus": 3,
+        "run_command": 2,
+        "read_file": 9,
+        "edit_file": 2,
+        "send_message": 1
+      },
+      "editCallsCount": 2,
+      "inputTokens": 19856,
+      "cacheReadTokens": 229791,
+      "outputTokens": 3629,
+      "totalTokens": 23485,
+      "wallClockSeconds": 19,
+      "firstStepAt": "2026-12-24T22:34:59Z",
+      "lastStepAt": "2026-12-24T22:35:18Z",
+      "twinCliInvocations": {
+        "total": 2,
+        "audit": 0,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 2,
+        "state": 0,
+        "drift": 0,
+        "other": 0
+      },
+      "twinCliFlaggedFindings": [
+        "delta_mismatch"
+      ],
+      "editsAfterTwinCliFlag": 2,
+      "causalFixAttributed": true,
+      "twinCliCalls": [
+        {
+          "stepIndex": 1,
+          "subcommand": "delta",
+          "commandLine": "cd /tmp/c14-workspaces/d2/armC && find . -maxdepth 3 -not -path '*/node_modules*' -not -path '*/.git*' && bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts delta validate --state /tmp/c14-workspaces/d2/armC/.aileron/state_next.json --delta /tmp/c",
+          "flaggedKinds": [
+            "delta_mismatch"
+          ],
+          "editsAfter": 2,
+          "resolvedOnLaterCall": true
+        },
+        {
+          "stepIndex": 18,
+          "subcommand": "delta",
+          "commandLine": "cd /tmp/c14-workspaces/d2/armC && bun test && bunx tsc --noEmit && bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts delta validate --state /tmp/c14-workspaces/d2/armC/.aileron/state_next.json --delta /tmp/c14-workspaces/d2/armC/.aileron/delta.js",
+          "flaggedKinds": [],
+          "editsAfter": 0,
+          "resolvedOnLaterCall": false
+        }
+      ]
+    },
+    {
+      "taskId": "d3",
+      "arm": "armC",
+      "workspace": "/tmp/c14-workspaces/d3/armC",
+      "conversationId": "a9e3d6e0-4672-4bf5-83a1-3f437baeed20",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/a9e3d6e0-4672-4bf5-83a1-3f437baeed20/.system_generated/logs/transcript.jsonl",
+      "exists": true,
+      "model": "gemini-4-hydrogen-tiered-high",
+      "modelTurns": 7,
+      "toolCallsTotal": 16,
+      "toolCallsByName": {
+        "run_command": 3,
+        "read_file": 10,
+        "edit_file": 2,
+        "send_message": 1
+      },
+      "editCallsCount": 2,
+      "inputTokens": 23558,
+      "cacheReadTokens": 280254,
+      "outputTokens": 4044,
+      "totalTokens": 27602,
+      "wallClockSeconds": 24,
+      "firstStepAt": "2026-12-24T22:34:59Z",
+      "lastStepAt": "2026-12-24T22:35:23Z",
+      "twinCliInvocations": {
+        "total": 2,
+        "audit": 0,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 2,
+        "state": 0,
+        "drift": 0,
+        "other": 0
+      },
+      "twinCliFlaggedFindings": [
+        "delta_mismatch"
+      ],
+      "editsAfterTwinCliFlag": 2,
+      "causalFixAttributed": true,
+      "twinCliCalls": [
+        {
+          "stepIndex": 1,
+          "subcommand": "delta",
+          "commandLine": "ls -la /tmp/c14-workspaces/d3/armC /tmp/c14-workspaces/d3/armC/src /tmp/c14-workspaces/d3/armC/.aileron && bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts delta validate --state /tmp/c14-workspaces/d3/armC/.aileron/state_next.json --delta /tmp/",
+          "flaggedKinds": [
+            "delta_mismatch"
+          ],
+          "editsAfter": 2,
+          "resolvedOnLaterCall": true
+        },
+        {
+          "stepIndex": 19,
+          "subcommand": "delta",
+          "commandLine": "cd /tmp/c14-workspaces/d3/armC && bun test && bunx tsc --noEmit && bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts delta validate --state /tmp/c14-workspaces/d3/armC/.aileron/state_next.json --delta /tmp/c14-workspaces/d3/armC/.aileron/delta.js",
+          "flaggedKinds": [],
+          "editsAfter": 0,
+          "resolvedOnLaterCall": false
+        }
+      ]
+    },
+    {
+      "taskId": "d4",
+      "arm": "armC",
+      "workspace": "/tmp/c14-workspaces/d4/armC",
+      "conversationId": "fb415b84-bed5-475f-9785-fcad2838469b",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/fb415b84-bed5-475f-9785-fcad2838469b/.system_generated/logs/transcript.jsonl",
+      "exists": true,
+      "model": "gemini-4-hydrogen-tiered-high",
+      "modelTurns": 6,
+      "toolCallsTotal": 14,
+      "toolCallsByName": {
+        "run_command": 2,
+        "read_file": 9,
+        "edit_file": 2,
+        "send_message": 1
+      },
+      "editCallsCount": 2,
+      "inputTokens": 19961,
+      "cacheReadTokens": 230519,
+      "outputTokens": 4302,
+      "totalTokens": 24263,
+      "wallClockSeconds": 22,
+      "firstStepAt": "2026-12-24T22:34:59Z",
+      "lastStepAt": "2026-12-24T22:35:21Z",
+      "twinCliInvocations": {
+        "total": 2,
+        "audit": 0,
+        "diff": 0,
+        "whatIf": 0,
+        "gate": 0,
+        "delta": 2,
+        "state": 0,
+        "drift": 0,
+        "other": 0
+      },
+      "twinCliFlaggedFindings": [
+        "delta_mismatch"
+      ],
+      "editsAfterTwinCliFlag": 2,
+      "causalFixAttributed": true,
+      "twinCliCalls": [
+        {
+          "stepIndex": 1,
+          "subcommand": "delta",
+          "commandLine": "cd /tmp/c14-workspaces/d4/armC && find . -maxdepth 4 -not -path '*/node_modules*' && bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts delta validate --state /tmp/c14-workspaces/d4/armC/.aileron/state_next.json --delta /tmp/c14-workspaces/d4/armC",
+          "flaggedKinds": [
+            "delta_mismatch"
+          ],
+          "editsAfter": 2,
+          "resolvedOnLaterCall": true
+        },
+        {
+          "stepIndex": 16,
+          "subcommand": "delta",
+          "commandLine": "cd /tmp/c14-workspaces/d4/armC && bun test && bunx tsc --noEmit && bun --no-install <archive>/research/aileron-ide/aileron-ide/src/twin-cli.ts delta validate --state /tmp/c14-workspaces/d4/armC/.aileron/state_next.json --delta /tmp/c14-workspaces/d4/armC/.aileron/delta.js",
+          "flaggedKinds": [],
+          "editsAfter": 0,
+          "resolvedOnLaterCall": false
+        }
+      ]
+    }
+  ]
+}

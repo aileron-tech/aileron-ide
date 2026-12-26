@@ -1,0 +1,10 @@
+{
+  "tag": "h1_12908_twin_call2",
+  "text": "```json\n[\n  {\n    \"kind\": \"bug\",\n    \"input\": {\n      \"serverUrl\": \"https://mcp.example.com/mcp?feature=x\",\n      \"responses\": {\n        \"https://mcp.example.com/.well-known/oauth-protected-resource/mcp\": {\n          \"status\": 200,\n          \"body\": {\n            \"resource\": \"https://mcp.example.com/mcp\",\n            \"authorization_servers\": [\n              \"https://auth.example.com\"\n            ]\n          }\n        }\n      }\n    },\n    \"op\": \"lacks\",\n    \"value\": \"Protected resource metadata resource does not match the requested resource\"\n  },\n  {\n    \"kind\": \"bug\",\n    \"input\": {\n      \"serverUrl\": \"https://mcp.example.com/mcp?feature=x\",\n      \"responses\": {\n        \"https://mcp.example.com/.well-known/oauth-protected-resource/mcp\": {\n          \"status\": 200,\n          \"body\": {\n            \"resource\": \"https://mcp.example.com/mcp\",\n            \"authorization_servers\": [\n              \"https://auth.example.com\"\n            ]\n          }\n        }\n      }\n    },\n    \"op\": \"has\",\n    \"value\": \"502\"\n  },\n  {\n    \"kind\": \"control\",\n    \"input\": {\n      \"serverUrl\": \"https://mcp.example.com/mcp\",\n      \"responses\": {\n        \"https://mcp.example.com/.well-known/oauth-protected-resource/mcp\": {\n          \"status\": 200,\n          \"body\": {\n            \"resource\": \"https://mcp.example.com/mcp\",\n            \"authorization_servers\": [\n              \"https://auth.example.com\"\n            ]\n          }\n        }\n      }\n    },\n    \"op\": \"has\",\n    \"value\":",
+  "promptHash": "63faaf9fd91d75c3ca20f0bfe76519bfcf8030e194a7aba0fe4a9e8be3cab5f8",
+  "responseHash": "0a1acb6b9d750b01b6b18dcc08b7b91240ef612cfb7f1ed1a15e7dceafb41772",
+  "ms": 179849,
+  "cached": false,
+  "maxTokens": 380,
+  "promptChars": 4364
+}

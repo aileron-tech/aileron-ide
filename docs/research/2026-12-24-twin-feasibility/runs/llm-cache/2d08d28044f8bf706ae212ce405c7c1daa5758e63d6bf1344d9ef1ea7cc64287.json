@@ -1,0 +1,10 @@
+{
+  "tag": "h1_5433_twin_call2",
+  "text": "```json\n[\n  {\n    \"index\": 0,\n    \"kind\": \"bug\",\n    \"op\": \"lacks\",\n    \"value\": \"add-validating-constraint\",\n    \"status\": \"FAILS_ON_BUGGY_CODE\",\n    \"actualLiveOutputOnBuggyCode\": \"[]\"\n  },\n  {\n    \"index\": 1,\n    \"kind\": \"bug\",\n    \"op\": \"lacks\",\n    \"value\": \"add-validating-constraint\",\n    \"status\": \"FAILS_ON_BUGGY_CODE\",\n    \"actualLiveOutputOnBuggyCode\": \"[]\"\n  },\n  {\n    \"index\": 2,\n    \"kind\": \"control\",\n    \"op\": \"has\",\n    \"value\": \"add-validating-constraint\",\n    \"status\": \"VALID_CONTROL\",\n    \"actualLiveOutputOnBuggyCode\": \"[\"add-validating-constraint\"]\"\n  },\n  {\n    \"index\": 3,\n    \"kind\": \"control\",\n    \"op\": \"has\",\n    \"value\": \"add-validating-constraint\",\n    \"status\": \"VALID_CONTROL\",\n    \"actualLiveOutputOnBuggyCode\": \"[\"add-validating-constraint\"]\"\n  }\n]\n```",
+  "promptHash": "b13fc2ad052cb6628bd762340a6207461d95536b5f6fe249cbff6419f57f5f82",
+  "responseHash": "8bcfdde006cb2171406e947e5f421940e0254e8ab9cfe9ab3ef1f7d1fc0365a0",
+  "ms": 137776,
+  "cached": false,
+  "maxTokens": 380,
+  "promptChars": 2457
+}

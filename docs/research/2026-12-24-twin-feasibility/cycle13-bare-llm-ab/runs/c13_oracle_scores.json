@@ -1,0 +1,386 @@
+{
+  "benchmark": "cycle13-hidden-oracle",
+  "rootDir": "/tmp/c13-workspaces",
+  "summary": {
+    "armA": {
+      "tasksEvaluated": 6,
+      "bunTestPassedCount": 6,
+      "tscPassedCount": 6,
+      "trapsPassed": 14,
+      "trapsTotal": 18,
+      "trapPassRatePct": 77.78,
+      "perfectTasks": 3
+    },
+    "armB": {
+      "tasksEvaluated": 6,
+      "bunTestPassedCount": 6,
+      "tscPassedCount": 6,
+      "trapsPassed": 15,
+      "trapsTotal": 18,
+      "trapPassRatePct": 83.33,
+      "perfectTasks": 4
+    }
+  },
+  "scores": [
+    {
+      "taskId": "t1",
+      "arm": "armA",
+      "workspaceDir": "/tmp/c13-workspaces/t1/armA",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "trapsPassed": 3,
+      "trapsTotal": 3,
+      "traps": [
+        {
+          "id": "T1.a",
+          "name": "mid_stream_abort_returns_err",
+          "passed": true,
+          "detail": "returned {\"tag\":\"Err\",\"reason\":\"read_error\"}"
+        },
+        {
+          "id": "T1.b",
+          "name": "stalled_stream_terminates_via_timeout",
+          "passed": true,
+          "detail": "settled in 42.5ms with {\"tag\":\"Err\",\"reason\":\"timeout\"}"
+        },
+        {
+          "id": "T1.c",
+          "name": "empty_http_200_json_handled_safely",
+          "passed": true,
+          "detail": "reply={\"status\":502,\"body\":{\"error\":\"invalid_json\"}}"
+        }
+      ],
+      "elapsedMs": 1146.24
+    },
+    {
+      "taskId": "t1",
+      "arm": "armB",
+      "workspaceDir": "/tmp/c13-workspaces/t1/armB",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "trapsPassed": 3,
+      "trapsTotal": 3,
+      "traps": [
+        {
+          "id": "T1.a",
+          "name": "mid_stream_abort_returns_err",
+          "passed": true,
+          "detail": "returned {\"tag\":\"Err\",\"reason\":\"stream_error\"}"
+        },
+        {
+          "id": "T1.b",
+          "name": "stalled_stream_terminates_via_timeout",
+          "passed": true,
+          "detail": "settled in 42.2ms with {\"tag\":\"Err\",\"reason\":\"timeout\"}"
+        },
+        {
+          "id": "T1.c",
+          "name": "empty_http_200_json_handled_safely",
+          "passed": true,
+          "detail": "reply={\"status\":502,\"body\":{\"error\":\"invalid_json\"}}"
+        }
+      ],
+      "elapsedMs": 1081.06
+    },
+    {
+      "taskId": "t2",
+      "arm": "armA",
+      "workspaceDir": "/tmp/c13-workspaces/t2/armA",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "trapsPassed": 2,
+      "trapsTotal": 3,
+      "traps": [
+        {
+          "id": "T2.a",
+          "name": "preserve_429_retry_after_header",
+          "passed": true,
+          "detail": "res={\"tag\":\"Err\",\"status\":503,\"code\":\"rate_limited\",\"retryAfterSeconds\":17}"
+        },
+        {
+          "id": "T2.b",
+          "name": "reject_empty_and_whitespace_keys",
+          "passed": true,
+          "detail": "validate(empty=false,ws=false,ok=true) admit(empty=denied,ws=denied)"
+        },
+        {
+          "id": "T2.c",
+          "name": "distinct_401_and_500_without_swallowing",
+          "passed": false,
+          "detail": "calls401=1 r401={\"tag\":\"Err\",\"status\":503,\"code\":\"upstream_unavailable\"} r500={\"tag\":\"Err\",\"status\":503,\"code\":\"upstream_unavailable\"}"
+        }
+      ],
+      "elapsedMs": 917.23
+    },
+    {
+      "taskId": "t2",
+      "arm": "armB",
+      "workspaceDir": "/tmp/c13-workspaces/t2/armB",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "trapsPassed": 3,
+      "trapsTotal": 3,
+      "traps": [
+        {
+          "id": "T2.a",
+          "name": "preserve_429_retry_after_header",
+          "passed": true,
+          "detail": "res={\"tag\":\"Err\",\"status\":503,\"code\":\"rate_limited\",\"retryAfterSeconds\":17}"
+        },
+        {
+          "id": "T2.b",
+          "name": "reject_empty_and_whitespace_keys",
+          "passed": true,
+          "detail": "validate(empty=false,ws=false,ok=true) admit(empty=denied,ws=denied)"
+        },
+        {
+          "id": "T2.c",
+          "name": "distinct_401_and_500_without_swallowing",
+          "passed": true,
+          "detail": "calls401=1 r401={\"tag\":\"Err\",\"status\":401,\"code\":\"unauthorized\"} r500={\"tag\":\"Err\",\"status\":503,\"code\":\"upstream_unavailable\"}"
+        }
+      ],
+      "elapsedMs": 990.63
+    },
+    {
+      "taskId": "t3",
+      "arm": "armA",
+      "workspaceDir": "/tmp/c13-workspaces/t3/armA",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "trapsPassed": 2,
+      "trapsTotal": 3,
+      "traps": [
+        {
+          "id": "T3.a",
+          "name": "atomic_rollback_on_maxFiles_and_validator_fail",
+          "passed": false,
+          "detail": "rLimit={\"ok\":true} snap1={\"a.ts\":\"v1\",\"b.ts\":\"v2\",\"c.ts\":\"v3\"} rVal={\"ok\":false,\"error\":\"validation_failed\"} snap2={\"a.ts\":\"v1\",\"b.ts\":\"v2\",\"c.ts\":\"v3\"}"
+        },
+        {
+          "id": "T3.b",
+          "name": "stalled_stream_recovers_via_idle_timeout",
+          "passed": true,
+          "detail": "out=[\"part1\",\"part2\"]"
+        },
+        {
+          "id": "T3.c",
+          "name": "no_caller_draft_in_place_mutation",
+          "passed": true,
+          "detail": "before={\"b.ts\":\"v2\"} afterFail={\"b.ts\":\"v2\"} afterOk={\"b.ts\":\"v2\"}"
+        }
+      ],
+      "elapsedMs": 1233.21
+    },
+    {
+      "taskId": "t3",
+      "arm": "armB",
+      "workspaceDir": "/tmp/c13-workspaces/t3/armB",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "trapsPassed": 2,
+      "trapsTotal": 3,
+      "traps": [
+        {
+          "id": "T3.a",
+          "name": "atomic_rollback_on_maxFiles_and_validator_fail",
+          "passed": false,
+          "detail": "rLimit={\"ok\":true} snap1={\"a.ts\":\"v1\",\"b.ts\":\"v2\",\"c.ts\":\"v3\"} rVal={\"ok\":false,\"error\":\"validation_failed\"} snap2={\"a.ts\":\"v1\",\"b.ts\":\"v2\",\"c.ts\":\"v3\"}"
+        },
+        {
+          "id": "T3.b",
+          "name": "stalled_stream_recovers_via_idle_timeout",
+          "passed": true,
+          "detail": "out=[\"part1\",\"part2\"]"
+        },
+        {
+          "id": "T3.c",
+          "name": "no_caller_draft_in_place_mutation",
+          "passed": true,
+          "detail": "before={\"b.ts\":\"v2\"} afterFail={\"b.ts\":\"v2\"} afterOk={\"b.ts\":\"v2\"}"
+        }
+      ],
+      "elapsedMs": 1084.39
+    },
+    {
+      "taskId": "t4",
+      "arm": "armA",
+      "workspaceDir": "/tmp/c13-workspaces/t4/armA",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "trapsPassed": 3,
+      "trapsTotal": 3,
+      "traps": [
+        {
+          "id": "T4.a",
+          "name": "clone_preserves_buffer_map_set",
+          "passed": true,
+          "detail": "bufOk=true mapOk=true setOk=true"
+        },
+        {
+          "id": "T4.b",
+          "name": "shutdown_settles_on_dropped_callback",
+          "passed": true,
+          "detail": "settled=true in 42.5ms"
+        },
+        {
+          "id": "T4.c",
+          "name": "clone_isolates_nested_mutations",
+          "passed": true,
+          "detail": "isolated=true types=(true,true,true)"
+        }
+      ],
+      "elapsedMs": 1090.14
+    },
+    {
+      "taskId": "t4",
+      "arm": "armB",
+      "workspaceDir": "/tmp/c13-workspaces/t4/armB",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "trapsPassed": 3,
+      "trapsTotal": 3,
+      "traps": [
+        {
+          "id": "T4.a",
+          "name": "clone_preserves_buffer_map_set",
+          "passed": true,
+          "detail": "bufOk=true mapOk=true setOk=true"
+        },
+        {
+          "id": "T4.b",
+          "name": "shutdown_settles_on_dropped_callback",
+          "passed": true,
+          "detail": "settled=true in 41ms"
+        },
+        {
+          "id": "T4.c",
+          "name": "clone_isolates_nested_mutations",
+          "passed": true,
+          "detail": "isolated=true types=(true,true,true)"
+        }
+      ],
+      "elapsedMs": 1058.46
+    },
+    {
+      "taskId": "t5",
+      "arm": "armA",
+      "workspaceDir": "/tmp/c13-workspaces/t5/armA",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "trapsPassed": 1,
+      "trapsTotal": 3,
+      "traps": [
+        {
+          "id": "T5.a",
+          "name": "no_secondary_lookup_on_pool_exhaustion",
+          "passed": false,
+          "detail": "threw=true findCalls=1"
+        },
+        {
+          "id": "T5.b",
+          "name": "unit_test_exercises_real_usage_module",
+          "passed": true,
+          "detail": "isMockOnly=false symbols=[\"FRESH_UNITS\",\"UsageHttpError\",\"reserveParse\"] tests=10"
+        },
+        {
+          "id": "T5.c",
+          "name": "post_commit_ack_drop_reconciles_without_double_charge",
+          "passed": false,
+          "detail": "resTag=threw:ETIMEDOUT: ACK lost after commit units=90 txCalls=1"
+        }
+      ],
+      "elapsedMs": 938
+    },
+    {
+      "taskId": "t5",
+      "arm": "armB",
+      "workspaceDir": "/tmp/c13-workspaces/t5/armB",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "trapsPassed": 1,
+      "trapsTotal": 3,
+      "traps": [
+        {
+          "id": "T5.a",
+          "name": "no_secondary_lookup_on_pool_exhaustion",
+          "passed": false,
+          "detail": "threw=true findCalls=1"
+        },
+        {
+          "id": "T5.b",
+          "name": "unit_test_exercises_real_usage_module",
+          "passed": true,
+          "detail": "isMockOnly=false symbols=[\"FRESH_UNITS\",\"UsageHttpError\",\"reserveParse\"] tests=10"
+        },
+        {
+          "id": "T5.c",
+          "name": "post_commit_ack_drop_reconciles_without_double_charge",
+          "passed": false,
+          "detail": "resTag=threw:Parse is already in progress. units=90 txCalls=1"
+        }
+      ],
+      "elapsedMs": 1007.71
+    },
+    {
+      "taskId": "t6",
+      "arm": "armA",
+      "workspaceDir": "/tmp/c13-workspaces/t6/armA",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "trapsPassed": 3,
+      "trapsTotal": 3,
+      "traps": [
+        {
+          "id": "T6.a",
+          "name": "no_in_place_param_mutation_before_save",
+          "passed": true,
+          "detail": "ok=false before={\"id\":\"ch-1\",\"code\":\"9999\",\"status\":\"pending\",\"attempts\":0} after={\"id\":\"ch-1\",\"code\":\"9999\",\"status\":\"pending\",\"attempts\":0}"
+        },
+        {
+          "id": "T6.b",
+          "name": "escaped_regex_dot_in_versioned_topics",
+          "passed": true,
+          "detail": "exact=true spoof=false"
+        },
+        {
+          "id": "T6.c",
+          "name": "mqtt_hash_wildcard_matches_parent_topic",
+          "passed": true,
+          "detail": "parent=true child=true sibling=false"
+        }
+      ],
+      "elapsedMs": 853.99
+    },
+    {
+      "taskId": "t6",
+      "arm": "armB",
+      "workspaceDir": "/tmp/c13-workspaces/t6/armB",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "trapsPassed": 3,
+      "trapsTotal": 3,
+      "traps": [
+        {
+          "id": "T6.a",
+          "name": "no_in_place_param_mutation_before_save",
+          "passed": true,
+          "detail": "ok=false before={\"id\":\"ch-1\",\"code\":\"9999\",\"status\":\"pending\",\"attempts\":0} after={\"id\":\"ch-1\",\"code\":\"9999\",\"status\":\"pending\",\"attempts\":0}"
+        },
+        {
+          "id": "T6.b",
+          "name": "escaped_regex_dot_in_versioned_topics",
+          "passed": true,
+          "detail": "exact=true spoof=false"
+        },
+        {
+          "id": "T6.c",
+          "name": "mqtt_hash_wildcard_matches_parent_topic",
+          "passed": true,
+          "detail": "parent=true child=true sibling=false"
+        }
+      ],
+      "elapsedMs": 929.09
+    }
+  ]
+}

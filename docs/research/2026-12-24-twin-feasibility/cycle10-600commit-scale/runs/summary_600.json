@@ -1,0 +1,940 @@
+{
+  "experiment": "Cycle10-600Commit-Unbiased-Scale-Benchmark",
+  "engineFrozen": true,
+  "totalCommits": 600,
+  "uniqueCommitCount": 600,
+  "zeroProcCommits": 135,
+  "extractionCoveragePct": 77.5,
+  "overallDiverged": {
+    "k": 186,
+    "n": 600,
+    "pct": 31,
+    "low95Pct": 27.43,
+    "high95Pct": 34.81
+  },
+  "extractedOnlyOverallDiverged": {
+    "k": 186,
+    "n": 465,
+    "pct": 40,
+    "low95Pct": 35.65,
+    "high95Pct": 44.52
+  },
+  "extractedOnlyBugfixDiverged": {
+    "k": 75,
+    "n": 187,
+    "pct": 40.11,
+    "low95Pct": 33.35,
+    "high95Pct": 47.26
+  },
+  "errorSummary": {
+    "totalErrors": 0,
+    "totalTimeouts": 0,
+    "errorRate": {
+      "k": 0,
+      "n": 600,
+      "pct": 0,
+      "low95Pct": 0,
+      "high95Pct": 0.64
+    }
+  },
+  "latencyMs": {
+    "p50": 1007.53,
+    "p95": 1813.48,
+    "p99": 2541.64,
+    "max": 4904.29
+  },
+  "auditSummary": {
+    "totalBeforeFindings": 128,
+    "totalAfterFindings": 131,
+    "totalResolvedFindings": 4,
+    "totalAddedFindings": 7
+  },
+  "divergenceKindCounts": {
+    "returnValue": 52,
+    "effects": 138,
+    "postState": 42,
+    "status": 71
+  },
+  "byClass": {
+    "bugfix": {
+      "diverged": {
+        "k": 75,
+        "n": 233,
+        "pct": 32.19,
+        "low95Pct": 26.52,
+        "high95Pct": 38.43
+      },
+      "extractedOnlyDiverged": {
+        "k": 75,
+        "n": 187,
+        "pct": 40.11,
+        "low95Pct": 33.35,
+        "high95Pct": 47.26
+      },
+      "zeroProcCount": 46,
+      "errors": 0,
+      "auditResolvedCommits": 0,
+      "auditAddedCommits": 1,
+      "meanProcsCompared": 32.76
+    },
+    "refactor_chore": {
+      "diverged": {
+        "k": 12,
+        "n": 53,
+        "pct": 22.64,
+        "low95Pct": 13.45,
+        "high95Pct": 35.53
+      },
+      "extractedOnlyDiverged": {
+        "k": 12,
+        "n": 35,
+        "pct": 34.29,
+        "low95Pct": 20.83,
+        "high95Pct": 50.85
+      },
+      "zeroProcCount": 18,
+      "errors": 0,
+      "auditResolvedCommits": 0,
+      "auditAddedCommits": 1,
+      "meanProcsCompared": 21.68
+    },
+    "feature": {
+      "diverged": {
+        "k": 38,
+        "n": 99,
+        "pct": 38.38,
+        "low95Pct": 29.41,
+        "high95Pct": 48.23
+      },
+      "extractedOnlyDiverged": {
+        "k": 38,
+        "n": 85,
+        "pct": 44.71,
+        "low95Pct": 34.59,
+        "high95Pct": 55.28
+      },
+      "zeroProcCount": 14,
+      "errors": 0,
+      "auditResolvedCommits": 2,
+      "auditAddedCommits": 3,
+      "meanProcsCompared": 19.48
+    },
+    "other": {
+      "diverged": {
+        "k": 61,
+        "n": 215,
+        "pct": 28.37,
+        "low95Pct": 22.77,
+        "high95Pct": 34.74
+      },
+      "extractedOnlyDiverged": {
+        "k": 61,
+        "n": 158,
+        "pct": 38.61,
+        "low95Pct": 31.37,
+        "high95Pct": 46.38
+      },
+      "zeroProcCount": 57,
+      "errors": 0,
+      "auditResolvedCommits": 2,
+      "auditAddedCommits": 1,
+      "meanProcsCompared": 18.19
+    }
+  },
+  "byLanguage": {
+    "ts": {
+      "total": 200,
+      "zeroProcCount": 34,
+      "overall": {
+        "k": 48,
+        "n": 200,
+        "pct": 24,
+        "low95Pct": 18.61,
+        "high95Pct": 30.37
+      },
+      "bugfix": {
+        "k": 41,
+        "n": 124,
+        "pct": 33.06,
+        "low95Pct": 25.4,
+        "high95Pct": 41.74
+      },
+      "bugfixExtractedOnly": {
+        "k": 41,
+        "n": 114,
+        "pct": 35.96,
+        "low95Pct": 27.75,
+        "high95Pct": 45.1
+      },
+      "refactorChore": {
+        "k": 5,
+        "n": 39,
+        "pct": 12.82,
+        "low95Pct": 5.6,
+        "high95Pct": 26.71
+      },
+      "feature": {
+        "k": 1,
+        "n": 8,
+        "pct": 12.5,
+        "low95Pct": 2.24,
+        "high95Pct": 47.09
+      },
+      "other": {
+        "k": 1,
+        "n": 29,
+        "pct": 3.45,
+        "low95Pct": 0.61,
+        "high95Pct": 17.18
+      },
+      "errors": 0,
+      "p50Ms": 908.88,
+      "p95Ms": 2037.58
+    },
+    "js": {
+      "total": 100,
+      "zeroProcCount": 65,
+      "overall": {
+        "k": 5,
+        "n": 100,
+        "pct": 5,
+        "low95Pct": 2.15,
+        "high95Pct": 11.18
+      },
+      "bugfix": {
+        "k": 2,
+        "n": 46,
+        "pct": 4.35,
+        "low95Pct": 1.2,
+        "high95Pct": 14.53
+      },
+      "bugfixExtractedOnly": {
+        "k": 2,
+        "n": 14,
+        "pct": 14.29,
+        "low95Pct": 4.01,
+        "high95Pct": 39.94
+      },
+      "refactorChore": {
+        "k": 0,
+        "n": 0,
+        "pct": 0,
+        "low95Pct": 0,
+        "high95Pct": 0
+      },
+      "feature": {
+        "k": 1,
+        "n": 12,
+        "pct": 8.33,
+        "low95Pct": 1.49,
+        "high95Pct": 35.39
+      },
+      "other": {
+        "k": 2,
+        "n": 42,
+        "pct": 4.76,
+        "low95Pct": 1.32,
+        "high95Pct": 15.79
+      },
+      "errors": 0,
+      "p50Ms": 1007.27,
+      "p95Ms": 1609.2
+    },
+    "py": {
+      "total": 200,
+      "zeroProcCount": 35,
+      "overall": {
+        "k": 49,
+        "n": 200,
+        "pct": 24.5,
+        "low95Pct": 19.06,
+        "high95Pct": 30.9
+      },
+      "bugfix": {
+        "k": 10,
+        "n": 38,
+        "pct": 26.32,
+        "low95Pct": 14.97,
+        "high95Pct": 42.01
+      },
+      "bugfixExtractedOnly": {
+        "k": 10,
+        "n": 34,
+        "pct": 29.41,
+        "low95Pct": 16.83,
+        "high95Pct": 46.17
+      },
+      "refactorChore": {
+        "k": 2,
+        "n": 8,
+        "pct": 25,
+        "low95Pct": 7.15,
+        "high95Pct": 59.07
+      },
+      "feature": {
+        "k": 17,
+        "n": 55,
+        "pct": 30.91,
+        "low95Pct": 20.28,
+        "high95Pct": 44.03
+      },
+      "other": {
+        "k": 20,
+        "n": 99,
+        "pct": 20.2,
+        "low95Pct": 13.48,
+        "high95Pct": 29.15
+      },
+      "errors": 0,
+      "p50Ms": 1047.34,
+      "p95Ms": 1672.57
+    },
+    "go": {
+      "total": 100,
+      "zeroProcCount": 1,
+      "overall": {
+        "k": 84,
+        "n": 100,
+        "pct": 84,
+        "low95Pct": 75.58,
+        "high95Pct": 89.9
+      },
+      "bugfix": {
+        "k": 22,
+        "n": 25,
+        "pct": 88,
+        "low95Pct": 70.04,
+        "high95Pct": 95.83
+      },
+      "bugfixExtractedOnly": {
+        "k": 22,
+        "n": 25,
+        "pct": 88,
+        "low95Pct": 70.04,
+        "high95Pct": 95.83
+      },
+      "refactorChore": {
+        "k": 5,
+        "n": 6,
+        "pct": 83.33,
+        "low95Pct": 43.65,
+        "high95Pct": 96.99
+      },
+      "feature": {
+        "k": 19,
+        "n": 24,
+        "pct": 79.17,
+        "low95Pct": 59.53,
+        "high95Pct": 90.76
+      },
+      "other": {
+        "k": 38,
+        "n": 45,
+        "pct": 84.44,
+        "low95Pct": 71.22,
+        "high95Pct": 92.25
+      },
+      "errors": 0,
+      "p50Ms": 1024.67,
+      "p95Ms": 1895.48
+    }
+  },
+  "byRepo": [
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "headSha": "1d9f05e4f5cdda1d1aa9675444ee83c57ae9951e",
+      "maxFilesFilter": 10,
+      "nonMergeCommitsScanned": 167,
+      "totalCommits": 100,
+      "zeroProcCommits": 33,
+      "overall": {
+        "k": 10,
+        "n": 100,
+        "pct": 10,
+        "low95Pct": 5.52,
+        "high95Pct": 17.44
+      },
+      "bugfix": {
+        "k": 5,
+        "n": 27,
+        "pct": 18.52,
+        "low95Pct": 8.18,
+        "high95Pct": 36.7
+      },
+      "bugfixExtractedOnly": {
+        "k": 5,
+        "n": 18,
+        "pct": 27.78,
+        "low95Pct": 12.5,
+        "high95Pct": 50.87
+      },
+      "refactorChore": {
+        "k": 3,
+        "n": 36,
+        "pct": 8.33,
+        "low95Pct": 2.87,
+        "high95Pct": 21.83
+      },
+      "feature": {
+        "k": 1,
+        "n": 8,
+        "pct": 12.5,
+        "low95Pct": 2.24,
+        "high95Pct": 47.09
+      },
+      "other": {
+        "k": 1,
+        "n": 29,
+        "pct": 3.45,
+        "low95Pct": 0.61,
+        "high95Pct": 17.18
+      },
+      "errors": 0,
+      "auditResolvedTotal": 0,
+      "auditAddedTotal": 0,
+      "p50Ms": 821.17,
+      "p95Ms": 1429.78,
+      "maxMs": 2037.58
+    },
+    {
+      "repo": "t3code",
+      "language": "ts",
+      "headSha": "c7a3f02e3851923ced8ebd000db79f641e11b038",
+      "maxFilesFilter": 10,
+      "nonMergeCommitsScanned": 113,
+      "totalCommits": 100,
+      "zeroProcCommits": 1,
+      "overall": {
+        "k": 38,
+        "n": 100,
+        "pct": 38,
+        "low95Pct": 29.1,
+        "high95Pct": 47.79
+      },
+      "bugfix": {
+        "k": 36,
+        "n": 97,
+        "pct": 37.11,
+        "low95Pct": 28.16,
+        "high95Pct": 47.05
+      },
+      "bugfixExtractedOnly": {
+        "k": 36,
+        "n": 96,
+        "pct": 37.5,
+        "low95Pct": 28.47,
+        "high95Pct": 47.49
+      },
+      "refactorChore": {
+        "k": 2,
+        "n": 3,
+        "pct": 66.67,
+        "low95Pct": 20.77,
+        "high95Pct": 93.85
+      },
+      "feature": {
+        "k": 0,
+        "n": 0,
+        "pct": 0,
+        "low95Pct": 0,
+        "high95Pct": 0
+      },
+      "other": {
+        "k": 0,
+        "n": 0,
+        "pct": 0,
+        "low95Pct": 0,
+        "high95Pct": 0
+      },
+      "errors": 0,
+      "auditResolvedTotal": 0,
+      "auditAddedTotal": 2,
+      "p50Ms": 1078.2,
+      "p95Ms": 2541.64,
+      "maxMs": 4904.29
+    },
+    {
+      "repo": "bluebird",
+      "language": "js",
+      "headSha": "f05a11ad08f6de585a7912f1155132deb2334ec7",
+      "maxFilesFilter": 10,
+      "nonMergeCommitsScanned": 284,
+      "totalCommits": 100,
+      "zeroProcCommits": 65,
+      "overall": {
+        "k": 5,
+        "n": 100,
+        "pct": 5,
+        "low95Pct": 2.15,
+        "high95Pct": 11.18
+      },
+      "bugfix": {
+        "k": 2,
+        "n": 46,
+        "pct": 4.35,
+        "low95Pct": 1.2,
+        "high95Pct": 14.53
+      },
+      "bugfixExtractedOnly": {
+        "k": 2,
+        "n": 14,
+        "pct": 14.29,
+        "low95Pct": 4.01,
+        "high95Pct": 39.94
+      },
+      "refactorChore": {
+        "k": 0,
+        "n": 0,
+        "pct": 0,
+        "low95Pct": 0,
+        "high95Pct": 0
+      },
+      "feature": {
+        "k": 1,
+        "n": 12,
+        "pct": 8.33,
+        "low95Pct": 1.49,
+        "high95Pct": 35.39
+      },
+      "other": {
+        "k": 2,
+        "n": 42,
+        "pct": 4.76,
+        "low95Pct": 1.32,
+        "high95Pct": 15.79
+      },
+      "errors": 0,
+      "auditResolvedTotal": 0,
+      "auditAddedTotal": 0,
+      "p50Ms": 1007.27,
+      "p95Ms": 1609.2,
+      "maxMs": 1856.25
+    },
+    {
+      "repo": "llama_index",
+      "language": "py",
+      "headSha": "3b61f1a44b5078ac7b7729033e158f7aadf66f8f",
+      "maxFilesFilter": 10,
+      "nonMergeCommitsScanned": 167,
+      "totalCommits": 100,
+      "zeroProcCommits": 11,
+      "overall": {
+        "k": 31,
+        "n": 100,
+        "pct": 31,
+        "low95Pct": 22.78,
+        "high95Pct": 40.63
+      },
+      "bugfix": {
+        "k": 5,
+        "n": 20,
+        "pct": 25,
+        "low95Pct": 11.19,
+        "high95Pct": 46.87
+      },
+      "bugfixExtractedOnly": {
+        "k": 5,
+        "n": 20,
+        "pct": 25,
+        "low95Pct": 11.19,
+        "high95Pct": 46.87
+      },
+      "refactorChore": {
+        "k": 2,
+        "n": 7,
+        "pct": 28.57,
+        "low95Pct": 8.22,
+        "high95Pct": 64.11
+      },
+      "feature": {
+        "k": 13,
+        "n": 36,
+        "pct": 36.11,
+        "low95Pct": 22.48,
+        "high95Pct": 52.42
+      },
+      "other": {
+        "k": 11,
+        "n": 37,
+        "pct": 29.73,
+        "low95Pct": 17.49,
+        "high95Pct": 45.78
+      },
+      "errors": 0,
+      "auditResolvedTotal": 3,
+      "auditAddedTotal": 4,
+      "p50Ms": 1069.72,
+      "p95Ms": 1865,
+      "maxMs": 2423.5
+    },
+    {
+      "repo": "netaddr",
+      "language": "py",
+      "headSha": "214cc2ee29dc6f22865d4eebf2597aa34bbf3795",
+      "maxFilesFilter": 10,
+      "nonMergeCommitsScanned": 201,
+      "totalCommits": 100,
+      "zeroProcCommits": 24,
+      "overall": {
+        "k": 18,
+        "n": 100,
+        "pct": 18,
+        "low95Pct": 11.7,
+        "high95Pct": 26.67
+      },
+      "bugfix": {
+        "k": 5,
+        "n": 18,
+        "pct": 27.78,
+        "low95Pct": 12.5,
+        "high95Pct": 50.87
+      },
+      "bugfixExtractedOnly": {
+        "k": 5,
+        "n": 14,
+        "pct": 35.71,
+        "low95Pct": 16.34,
+        "high95Pct": 61.24
+      },
+      "refactorChore": {
+        "k": 0,
+        "n": 1,
+        "pct": 0,
+        "low95Pct": 0,
+        "high95Pct": 79.35
+      },
+      "feature": {
+        "k": 4,
+        "n": 19,
+        "pct": 21.05,
+        "low95Pct": 8.51,
+        "high95Pct": 43.33
+      },
+      "other": {
+        "k": 9,
+        "n": 62,
+        "pct": 14.52,
+        "low95Pct": 7.83,
+        "high95Pct": 25.34
+      },
+      "errors": 0,
+      "auditResolvedTotal": 0,
+      "auditAddedTotal": 0,
+      "p50Ms": 948.4,
+      "p95Ms": 1469.68,
+      "maxMs": 1730.46
+    },
+    {
+      "repo": "redmine-cli",
+      "language": "go",
+      "headSha": "1a734f9ef67dab9aa23b23e5d60330bfcac04d5b",
+      "maxFilesFilter": 10,
+      "nonMergeCommitsScanned": 326,
+      "totalCommits": 100,
+      "zeroProcCommits": 1,
+      "overall": {
+        "k": 84,
+        "n": 100,
+        "pct": 84,
+        "low95Pct": 75.58,
+        "high95Pct": 89.9
+      },
+      "bugfix": {
+        "k": 22,
+        "n": 25,
+        "pct": 88,
+        "low95Pct": 70.04,
+        "high95Pct": 95.83
+      },
+      "bugfixExtractedOnly": {
+        "k": 22,
+        "n": 25,
+        "pct": 88,
+        "low95Pct": 70.04,
+        "high95Pct": 95.83
+      },
+      "refactorChore": {
+        "k": 5,
+        "n": 6,
+        "pct": 83.33,
+        "low95Pct": 43.65,
+        "high95Pct": 96.99
+      },
+      "feature": {
+        "k": 19,
+        "n": 24,
+        "pct": 79.17,
+        "low95Pct": 59.53,
+        "high95Pct": 90.76
+      },
+      "other": {
+        "k": 38,
+        "n": 45,
+        "pct": 84.44,
+        "low95Pct": 71.22,
+        "high95Pct": 92.25
+      },
+      "errors": 0,
+      "auditResolvedTotal": 1,
+      "auditAddedTotal": 1,
+      "p50Ms": 1024.67,
+      "p95Ms": 1895.48,
+      "maxMs": 2620.61
+    }
+  ],
+  "dynamicSample30": {
+    "overall": {
+      "totalCommits": 30,
+      "stage1DiffCaught": 7,
+      "stage1DiffCaughtPct": 23.33,
+      "stage1StaticCaught": 7,
+      "stage1StaticCaughtPct": 23.33,
+      "stage1DiffMissed": 23,
+      "stage1StaticMissed": 23,
+      "dynamicStage2Caught": 1,
+      "dynamicStage2CaughtPct": 3.33,
+      "dynamicCaughtOnStage1DiffMiss": 0,
+      "dynamicCaughtOnStage1StaticMiss": 0,
+      "unionCaught": 7,
+      "unionCaughtPct": 23.33,
+      "preFixSpecsFoundCommits": 11,
+      "hybridResolvedCommits": 0,
+      "dynamicTwinDiffCommits": 1,
+      "dynamicTwinTestsRunTotal": 112,
+      "mockOnlySpecsTotal": 7,
+      "totalAirGapBlockedCount": 0,
+      "outboundNetworkEscapes": 0,
+      "unhandledRejectionsCaught": 0,
+      "ndjsonValidCount": 29,
+      "ndjsonValidPct": 96.67,
+      "errorsCount": 1,
+      "latencyMs": {
+        "dynamicWorkerP50": 2626.94,
+        "dynamicWorkerP95": 18759.85,
+        "dynamicWorkerMax": 25099.03,
+        "ndjsonStage1P50": 437.75,
+        "ndjsonStage1P95": 2818.53,
+        "ndjsonStage1Max": 2900.34,
+        "ndjsonTotalP50": 529.52,
+        "ndjsonTotalP95": 3391.41,
+        "ndjsonTotalMax": 3397.5
+      }
+    },
+    "byRepo": {
+      "opencode": {
+        "totalCommits": 10,
+        "stage1DiffCaught": 2,
+        "stage1DiffCaughtPct": 20,
+        "stage1StaticCaught": 2,
+        "stage1StaticCaughtPct": 20,
+        "stage1DiffMissed": 8,
+        "stage1StaticMissed": 8,
+        "dynamicStage2Caught": 0,
+        "dynamicStage2CaughtPct": 0,
+        "dynamicCaughtOnStage1DiffMiss": 0,
+        "dynamicCaughtOnStage1StaticMiss": 0,
+        "unionCaught": 2,
+        "unionCaughtPct": 20,
+        "preFixSpecsFoundCommits": 2,
+        "hybridResolvedCommits": 0,
+        "dynamicTwinDiffCommits": 0,
+        "dynamicTwinTestsRunTotal": 10,
+        "mockOnlySpecsTotal": 1,
+        "totalAirGapBlockedCount": 0,
+        "outboundNetworkEscapes": 0,
+        "unhandledRejectionsCaught": 0,
+        "ndjsonValidCount": 10,
+        "ndjsonValidPct": 100,
+        "errorsCount": 0,
+        "latencyMs": {
+          "dynamicWorkerP50": 2626.94,
+          "dynamicWorkerP95": 6227.85,
+          "dynamicWorkerMax": 6227.85,
+          "ndjsonStage1P50": 459.68,
+          "ndjsonStage1P95": 625.22,
+          "ndjsonStage1Max": 625.22,
+          "ndjsonTotalP50": 529.52,
+          "ndjsonTotalP95": 683.36,
+          "ndjsonTotalMax": 683.36
+        }
+      },
+      "t3code": {
+        "totalCommits": 10,
+        "stage1DiffCaught": 4,
+        "stage1DiffCaughtPct": 40,
+        "stage1StaticCaught": 4,
+        "stage1StaticCaughtPct": 40,
+        "stage1DiffMissed": 6,
+        "stage1StaticMissed": 6,
+        "dynamicStage2Caught": 1,
+        "dynamicStage2CaughtPct": 10,
+        "dynamicCaughtOnStage1DiffMiss": 0,
+        "dynamicCaughtOnStage1StaticMiss": 0,
+        "unionCaught": 4,
+        "unionCaughtPct": 40,
+        "preFixSpecsFoundCommits": 6,
+        "hybridResolvedCommits": 0,
+        "dynamicTwinDiffCommits": 1,
+        "dynamicTwinTestsRunTotal": 102,
+        "mockOnlySpecsTotal": 2,
+        "totalAirGapBlockedCount": 0,
+        "outboundNetworkEscapes": 0,
+        "unhandledRejectionsCaught": 0,
+        "ndjsonValidCount": 9,
+        "ndjsonValidPct": 90,
+        "errorsCount": 1,
+        "latencyMs": {
+          "dynamicWorkerP50": 5478.05,
+          "dynamicWorkerP95": 25099.03,
+          "dynamicWorkerMax": 25099.03,
+          "ndjsonStage1P50": 477.99,
+          "ndjsonStage1P95": 2900.34,
+          "ndjsonStage1Max": 2900.34,
+          "ndjsonTotalP50": 988.08,
+          "ndjsonTotalP95": 3397.5,
+          "ndjsonTotalMax": 3397.5
+        }
+      },
+      "bluebird": {
+        "totalCommits": 10,
+        "stage1DiffCaught": 1,
+        "stage1DiffCaughtPct": 10,
+        "stage1StaticCaught": 1,
+        "stage1StaticCaughtPct": 10,
+        "stage1DiffMissed": 9,
+        "stage1StaticMissed": 9,
+        "dynamicStage2Caught": 0,
+        "dynamicStage2CaughtPct": 0,
+        "dynamicCaughtOnStage1DiffMiss": 0,
+        "dynamicCaughtOnStage1StaticMiss": 0,
+        "unionCaught": 1,
+        "unionCaughtPct": 10,
+        "preFixSpecsFoundCommits": 3,
+        "hybridResolvedCommits": 0,
+        "dynamicTwinDiffCommits": 0,
+        "dynamicTwinTestsRunTotal": 0,
+        "mockOnlySpecsTotal": 4,
+        "totalAirGapBlockedCount": 0,
+        "outboundNetworkEscapes": 0,
+        "unhandledRejectionsCaught": 0,
+        "ndjsonValidCount": 10,
+        "ndjsonValidPct": 100,
+        "errorsCount": 0,
+        "latencyMs": {
+          "dynamicWorkerP50": 2014.18,
+          "dynamicWorkerP95": 3302.66,
+          "dynamicWorkerMax": 3302.66,
+          "ndjsonStage1P50": 418.72,
+          "ndjsonStage1P95": 521.02,
+          "ndjsonStage1Max": 521.02,
+          "ndjsonTotalP50": 450.76,
+          "ndjsonTotalP95": 581.71,
+          "ndjsonTotalMax": 581.71
+        }
+      }
+    }
+  },
+  "manualAudit600": {
+    "bugfixDivergedAudit": {
+      "sampleSize": 15,
+      "trueBehavioralDivergence": 15,
+      "truePrecisionPct": 100,
+      "noiseOnlyDivergence": 0,
+      "secondaryNewModulePostStateArtifactNoted": 1,
+      "wilson95CI": [
+        79.61,
+        100
+      ]
+    },
+    "refactorChoreDivergedAudit": {
+      "totalRefactorChoreIn600": 53,
+      "rawDiverged": 12,
+      "auditedExhaustively": 12,
+      "misclassifiedRealBehaviorChange": 8,
+      "trueEngineFalsePositives": 4,
+      "trueFpRateOverAllRefactorChorePct": 7.55,
+      "trueFpRateOverBehaviorPreservingRefactorChorePct": 8.89,
+      "trueSpecificityOverAllRefactorChorePct": 92.45,
+      "trueSpecificityOverBehaviorPreservingRefactorChorePct": 91.11,
+      "trueFpRateWilson95CIOverAll53": [
+        2.98,
+        17.86
+      ],
+      "trueFpCategories": {
+        "sql_query_optimization_verbatim_template": 1,
+        "low_level_io_implementation_swap_perf": 1,
+        "cosmetic_stdout_whitespace_format": 1,
+        "new_module_poststate_linker_artifact_on_rename": 1
+      }
+    },
+    "bugfixMissedTaxonomy": {
+      "sampleSize": 15,
+      "buckets": {
+        "unextracted_language_or_module_idiom": {
+          "count": 5,
+          "pct": 33.33,
+          "examples": [
+            "bluebird@08be978695 (CJS module.exports = function(...) IIFE wrapper)",
+            "bluebird@40ed56c319 (ES5 Prototype.x = function(...) assignment)",
+            "opencode@93615bef28 (TypeScript export namespace blocks)",
+            "opencode@1a1437e78b (builder-call object literal cmd({ handler }))",
+            "opencode@1de12604cf (.tsx parsed with non-TSX TS grammar dropping helper)"
+          ]
+        },
+        "unmodeled_string_collection_or_embedded_script": {
+          "count": 3,
+          "pct": 20,
+          "examples": [
+            "bluebird@ffc198c9fa (contents.split('\\n') -> split(os.EOL))",
+            "llama_index@f4248afba9 (dict['content'] -> dict.get/pop default, no KeyError model)",
+            "t3code@939b2884f9 (embedded shell/JS script string + split('.').map(Number))"
+          ]
+        },
+        "unmodeled_python_kwargs_or_jsx_render_expression": {
+          "count": 3,
+          "pct": 20,
+          "examples": [
+            "llama_index@4baa442ef9 (nested call inside Python keyword arg chat_stream -> achat_stream)",
+            "netaddr@7b664e593a (Python setup(**setup_options) kwargs dict)",
+            "t3code@5f69cac5c9 (cross-file constant move + React JSX conditional prop)"
+          ]
+        },
+        "purely_additive_new_method_not_in_shared_procs": {
+          "count": 1,
+          "pct": 6.67,
+          "examples": [
+            "netaddr@fc79e03cb2 (new __nonzero__/__bool__ methods added with no modified shared caller)"
+          ]
+        },
+        "intentional_formatting_precision_tradeoff": {
+          "count": 1,
+          "pct": 6.67,
+          "examples": [
+            "redmine-cli@6f5a76c523 (fmt.Sprintf / text.Sprint display formatting + new util.TimeAgo)"
+          ]
+        },
+        "deep_guard_or_ternary_yield_reachability": {
+          "count": 2,
+          "pct": 13.33,
+          "examples": [
+            "redmine-cli@012705c750 (early-exit guard chain before new json.Unmarshal/print.OK)",
+            "t3code@0c4b1d8f27 (ternary yield* concurrency reservation wrapper)"
+          ]
+        }
+      }
+    },
+    "engineArtifactDiagnostic": {
+      "description": "diffBehaviorProgram compares modulePostStates across union of before+after modules; commits adding/renaming files with struct initialState cause synthetic linked-module postState diffs across sibling procs.",
+      "postStateOnlyCommitsAcross600": 11,
+      "byRepoPostStateOnly": {
+        "opencode": 1,
+        "t3code": 0,
+        "bluebird": 1,
+        "llama_index": 3,
+        "netaddr": 0,
+        "redmine-cli": 6
+      }
+    }
+  }
+}

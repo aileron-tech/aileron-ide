@@ -1,0 +1,472 @@
+{
+  "experiment": "cycle9-track-9c-oss-10commit-specificity",
+  "generatedAt": "2026-12-24T21:13:51.326Z",
+  "reproductionCommand": "cd <archive>/docs/2026-12-24-twin-feasibility/cycle9-30commit-ceiling && bun exp_c9_specificity_10.ts",
+  "summary": {
+    "totalCleanCommits": 10,
+    "jsTsCommitsEvaluatedDynamically": 6,
+    "staticDiffFalsePositives": 0,
+    "staticDiffFalsePositiveRatePct": 0,
+    "staticAuditDeltaFalsePositives": 0,
+    "staticAuditDeltaFalsePositiveRatePct": 0,
+    "dynamicHybridFalsePositives": 0,
+    "dynamicHybridFalsePositiveRatePct": 0,
+    "overallFalsePositives": 0,
+    "overallFalsePositiveRatePct": 0,
+    "specificityPct": 100,
+    "totalAirGapBlockedCount": 0,
+    "totalElapsedMs": 4212.46
+  },
+  "commits": [
+    {
+      "id": "spec-t3code-01",
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "bb9658d3a7",
+      "refactorKind": "perf-prefilter-equivalent",
+      "title": "perf(shared): command output failure scan rejects clean output in one pass",
+      "changedProdFiles": [
+        "packages/shared/src/toolOutput.ts"
+      ],
+      "matchingTestFiles": [
+        "packages/shared/src/toolOutput.test.ts"
+      ],
+      "staticDiff": {
+        "ok": true,
+        "status": "equivalent",
+        "procsCompared": 14,
+        "divergedProcs": 0,
+        "divergenceSummaries": [],
+        "falsePositive": false,
+        "elapsedMs": 124.69
+      },
+      "staticAuditDelta": {
+        "ok": true,
+        "beforeFindings": 0,
+        "afterFindings": 0,
+        "newlyIntroducedFindings": [],
+        "disappearedFindings": [],
+        "falsePositive": false,
+        "elapsedMs": 5.33
+      },
+      "dynamicHybrid": {
+        "applicable": true,
+        "beforeConfirmedAndDynamicCount": 0,
+        "afterConfirmedAndDynamicCount": 0,
+        "newlyIntroducedDynamicFindings": [],
+        "behavioralDiffCount": 0,
+        "behavioralDiffDetails": [],
+        "merkleReusedSpecs": 0,
+        "airGapBlockedCount": 0,
+        "falsePositive": false,
+        "elapsedMs": 277.58
+      },
+      "overallFalsePositive": false
+    },
+    {
+      "id": "spec-t3code-02",
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "d3e0e8b8ab",
+      "refactorKind": "helper-simplification",
+      "title": "refactor(shared): simplify remote branch filtering",
+      "changedProdFiles": [
+        "packages/shared/src/git.ts"
+      ],
+      "matchingTestFiles": [
+        "packages/shared/src/git.test.ts"
+      ],
+      "staticDiff": {
+        "ok": true,
+        "status": "equivalent",
+        "procsCompared": 21,
+        "divergedProcs": 0,
+        "divergenceSummaries": [],
+        "falsePositive": false,
+        "elapsedMs": 31.37
+      },
+      "staticAuditDelta": {
+        "ok": true,
+        "beforeFindings": 0,
+        "afterFindings": 0,
+        "newlyIntroducedFindings": [],
+        "disappearedFindings": [],
+        "falsePositive": false,
+        "elapsedMs": 2.47
+      },
+      "dynamicHybrid": {
+        "applicable": true,
+        "beforeConfirmedAndDynamicCount": 0,
+        "afterConfirmedAndDynamicCount": 0,
+        "newlyIntroducedDynamicFindings": [],
+        "behavioralDiffCount": 0,
+        "behavioralDiffDetails": [],
+        "merkleReusedSpecs": 0,
+        "airGapBlockedCount": 0,
+        "falsePositive": false,
+        "elapsedMs": 403.24
+      },
+      "overallFalsePositive": false
+    },
+    {
+      "id": "spec-emailmcp-01",
+      "repo": "email-mcp",
+      "language": "ts",
+      "sha": "5b3e657",
+      "refactorKind": "lint-format-type-alias",
+      "title": "fix(lint): resolve biome/eslint formatting conflicts",
+      "changedProdFiles": [
+        "src/config/loader.ts",
+        "src/services/hooks.service.ts",
+        "src/services/imap.service.ts",
+        "src/services/local-calendar.service.ts",
+        "src/services/reminders.service.ts",
+        "src/tools/calendar.tool.ts",
+        "src/tools/register.ts",
+        "src/utils/calendar-state.ts",
+        "src/utils/conference-details.ts",
+        "src/utils/meeting-url.ts"
+      ],
+      "matchingTestFiles": [],
+      "staticDiff": {
+        "ok": true,
+        "status": "equivalent",
+        "procsCompared": 108,
+        "divergedProcs": 0,
+        "divergenceSummaries": [],
+        "falsePositive": false,
+        "elapsedMs": 452.6
+      },
+      "staticAuditDelta": {
+        "ok": true,
+        "beforeFindings": 0,
+        "afterFindings": 0,
+        "newlyIntroducedFindings": [],
+        "disappearedFindings": [],
+        "falsePositive": false,
+        "elapsedMs": 31.95
+      },
+      "dynamicHybrid": {
+        "applicable": true,
+        "beforeConfirmedAndDynamicCount": 0,
+        "afterConfirmedAndDynamicCount": 0,
+        "newlyIntroducedDynamicFindings": [],
+        "behavioralDiffCount": 0,
+        "behavioralDiffDetails": [],
+        "merkleReusedSpecs": 0,
+        "airGapBlockedCount": 0,
+        "falsePositive": false,
+        "elapsedMs": 669.52
+      },
+      "overallFalsePositive": false
+    },
+    {
+      "id": "spec-emailmcp-02",
+      "repo": "email-mcp",
+      "language": "ts",
+      "sha": "bb5d265",
+      "refactorKind": "project-format-style",
+      "title": "style: format and lint entire project (no behavioral changes)",
+      "changedProdFiles": [
+        "src/config/loader.ts",
+        "src/services/hooks.service.ts",
+        "src/services/imap.service.ts",
+        "src/services/notifier.service.ts",
+        "src/services/presets.ts",
+        "src/tools/emails.tool.ts",
+        "src/tools/watcher.tool.ts"
+      ],
+      "matchingTestFiles": [],
+      "staticDiff": {
+        "ok": true,
+        "status": "equivalent",
+        "procsCompared": 96,
+        "divergedProcs": 0,
+        "divergenceSummaries": [],
+        "falsePositive": false,
+        "elapsedMs": 338.17
+      },
+      "staticAuditDelta": {
+        "ok": true,
+        "beforeFindings": 0,
+        "afterFindings": 0,
+        "newlyIntroducedFindings": [],
+        "disappearedFindings": [],
+        "falsePositive": false,
+        "elapsedMs": 28.24
+      },
+      "dynamicHybrid": {
+        "applicable": true,
+        "beforeConfirmedAndDynamicCount": 0,
+        "afterConfirmedAndDynamicCount": 0,
+        "newlyIntroducedDynamicFindings": [],
+        "behavioralDiffCount": 0,
+        "behavioralDiffDetails": [],
+        "merkleReusedSpecs": 0,
+        "airGapBlockedCount": 0,
+        "falsePositive": false,
+        "elapsedMs": 528.73
+      },
+      "overallFalsePositive": false
+    },
+    {
+      "id": "spec-anythingllm-01",
+      "repo": "anything-llm",
+      "language": "js",
+      "sha": "ef785af",
+      "refactorKind": "unused-import-removal",
+      "title": "remove unused dep",
+      "changedProdFiles": [
+        "server/utils/vectorDbProviders/chroma/index.js"
+      ],
+      "matchingTestFiles": [],
+      "staticDiff": {
+        "ok": true,
+        "status": "equivalent",
+        "procsCompared": 18,
+        "divergedProcs": 0,
+        "divergenceSummaries": [],
+        "falsePositive": false,
+        "elapsedMs": 19.29
+      },
+      "staticAuditDelta": {
+        "ok": true,
+        "beforeFindings": 0,
+        "afterFindings": 0,
+        "newlyIntroducedFindings": [],
+        "disappearedFindings": [],
+        "falsePositive": false,
+        "elapsedMs": 2.49
+      },
+      "dynamicHybrid": {
+        "applicable": true,
+        "beforeConfirmedAndDynamicCount": 0,
+        "afterConfirmedAndDynamicCount": 0,
+        "newlyIntroducedDynamicFindings": [],
+        "behavioralDiffCount": 0,
+        "behavioralDiffDetails": [],
+        "merkleReusedSpecs": 0,
+        "airGapBlockedCount": 0,
+        "falsePositive": false,
+        "elapsedMs": 89.02
+      },
+      "overallFalsePositive": false
+    },
+    {
+      "id": "spec-anythingllm-02",
+      "repo": "anything-llm",
+      "language": "js",
+      "sha": "970d38c",
+      "refactorKind": "debug-console-removal",
+      "title": "remove console",
+      "changedProdFiles": [
+        "server/models/invite.js"
+      ],
+      "matchingTestFiles": [],
+      "staticDiff": {
+        "ok": true,
+        "status": "equivalent",
+        "procsCompared": 12,
+        "divergedProcs": 0,
+        "divergenceSummaries": [],
+        "falsePositive": false,
+        "elapsedMs": 27.03
+      },
+      "staticAuditDelta": {
+        "ok": true,
+        "beforeFindings": 0,
+        "afterFindings": 0,
+        "newlyIntroducedFindings": [],
+        "disappearedFindings": [],
+        "falsePositive": false,
+        "elapsedMs": 2.21
+      },
+      "dynamicHybrid": {
+        "applicable": true,
+        "beforeConfirmedAndDynamicCount": 0,
+        "afterConfirmedAndDynamicCount": 0,
+        "newlyIntroducedDynamicFindings": [],
+        "behavioralDiffCount": 0,
+        "behavioralDiffDetails": [],
+        "merkleReusedSpecs": 0,
+        "airGapBlockedCount": 0,
+        "falsePositive": false,
+        "elapsedMs": 36.58
+      },
+      "overallFalsePositive": false
+    },
+    {
+      "id": "spec-pageindex-01",
+      "repo": "PageIndex",
+      "language": "py",
+      "sha": "982514a",
+      "refactorKind": "comment-only",
+      "title": "Trim comments",
+      "changedProdFiles": [
+        "pageindex/utils.py"
+      ],
+      "matchingTestFiles": [],
+      "staticDiff": {
+        "ok": true,
+        "status": "equivalent",
+        "procsCompared": 58,
+        "divergedProcs": 0,
+        "divergenceSummaries": [],
+        "falsePositive": false,
+        "elapsedMs": 47.82
+      },
+      "staticAuditDelta": {
+        "ok": true,
+        "beforeFindings": 0,
+        "afterFindings": 0,
+        "newlyIntroducedFindings": [],
+        "disappearedFindings": [],
+        "falsePositive": false,
+        "elapsedMs": 4.43
+      },
+      "dynamicHybrid": {
+        "applicable": false,
+        "beforeConfirmedAndDynamicCount": 0,
+        "afterConfirmedAndDynamicCount": 0,
+        "newlyIntroducedDynamicFindings": [],
+        "behavioralDiffCount": 0,
+        "behavioralDiffDetails": [],
+        "merkleReusedSpecs": 0,
+        "airGapBlockedCount": 0,
+        "falsePositive": false,
+        "elapsedMs": 0
+      },
+      "overallFalsePositive": false
+    },
+    {
+      "id": "spec-pageindex-02",
+      "repo": "PageIndex",
+      "language": "py",
+      "sha": "49e85f5",
+      "refactorKind": "signature-format-docstring",
+      "title": "style: create_metadata_schema matches create_folder signature and docstring layout",
+      "changedProdFiles": [
+        "pageindex/client.py",
+        "pageindex/cloud_api.py"
+      ],
+      "matchingTestFiles": [],
+      "staticDiff": {
+        "ok": true,
+        "status": "equivalent",
+        "procsCompared": 81,
+        "divergedProcs": 0,
+        "divergenceSummaries": [],
+        "falsePositive": false,
+        "elapsedMs": 96.22
+      },
+      "staticAuditDelta": {
+        "ok": true,
+        "beforeFindings": 1,
+        "afterFindings": 1,
+        "newlyIntroducedFindings": [],
+        "disappearedFindings": [],
+        "falsePositive": false,
+        "elapsedMs": 10.25
+      },
+      "dynamicHybrid": {
+        "applicable": false,
+        "beforeConfirmedAndDynamicCount": 0,
+        "afterConfirmedAndDynamicCount": 0,
+        "newlyIntroducedDynamicFindings": [],
+        "behavioralDiffCount": 0,
+        "behavioralDiffDetails": [],
+        "merkleReusedSpecs": 0,
+        "airGapBlockedCount": 0,
+        "falsePositive": false,
+        "elapsedMs": 0
+      },
+      "overallFalsePositive": false
+    },
+    {
+      "id": "spec-redmine-01",
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "0f99747",
+      "refactorKind": "comment-only",
+      "title": "Example on Temp Folder instead of own type (comment-only)",
+      "changedProdFiles": [
+        "internal/config/config.go"
+      ],
+      "matchingTestFiles": [],
+      "staticDiff": {
+        "ok": true,
+        "status": "equivalent",
+        "procsCompared": 17,
+        "divergedProcs": 0,
+        "divergenceSummaries": [],
+        "falsePositive": false,
+        "elapsedMs": 42.52
+      },
+      "staticAuditDelta": {
+        "ok": true,
+        "beforeFindings": 0,
+        "afterFindings": 0,
+        "newlyIntroducedFindings": [],
+        "disappearedFindings": [],
+        "falsePositive": false,
+        "elapsedMs": 3.23
+      },
+      "dynamicHybrid": {
+        "applicable": false,
+        "beforeConfirmedAndDynamicCount": 0,
+        "afterConfirmedAndDynamicCount": 0,
+        "newlyIntroducedDynamicFindings": [],
+        "behavioralDiffCount": 0,
+        "behavioralDiffDetails": [],
+        "merkleReusedSpecs": 0,
+        "airGapBlockedCount": 0,
+        "falsePositive": false,
+        "elapsedMs": 0
+      },
+      "overallFalsePositive": false
+    },
+    {
+      "id": "spec-redmine-02",
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "f8bb462",
+      "refactorKind": "extract-function-refactor",
+      "title": "seperate view of issue so we can use it for the preview",
+      "changedProdFiles": [
+        "internal/cmd/issue/view.go"
+      ],
+      "matchingTestFiles": [],
+      "staticDiff": {
+        "ok": true,
+        "status": "equivalent",
+        "procsCompared": 3,
+        "divergedProcs": 0,
+        "divergenceSummaries": [],
+        "falsePositive": false,
+        "elapsedMs": 11.92
+      },
+      "staticAuditDelta": {
+        "ok": true,
+        "beforeFindings": 0,
+        "afterFindings": 0,
+        "newlyIntroducedFindings": [],
+        "disappearedFindings": [],
+        "falsePositive": false,
+        "elapsedMs": 0.97
+      },
+      "dynamicHybrid": {
+        "applicable": false,
+        "beforeConfirmedAndDynamicCount": 0,
+        "afterConfirmedAndDynamicCount": 0,
+        "newlyIntroducedDynamicFindings": [],
+        "behavioralDiffCount": 0,
+        "behavioralDiffDetails": [],
+        "merkleReusedSpecs": 0,
+        "airGapBlockedCount": 0,
+        "falsePositive": false,
+        "elapsedMs": 0
+      },
+      "overallFalsePositive": false
+    }
+  ]
+}

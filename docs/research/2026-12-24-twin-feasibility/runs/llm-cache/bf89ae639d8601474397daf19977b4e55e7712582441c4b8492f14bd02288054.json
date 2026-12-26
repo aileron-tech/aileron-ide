@@ -1,0 +1,10 @@
+{
+  "tag": "h3_12908_base2",
+  "text": "```ts\n<<<<<<< SEARCH\nconst expectedResource =\n  !overrides?.resourceMetadataUrl &&\n  wellKnownUrl === rootWellKnownUrl &&\n  pathname !== \"\"\n    ? url.origin\n    : serverUrl;\n=======\nconst expectedResource = serverUrl;\n>>>>>>> REPLACE\n```",
+  "promptHash": "2587a4c7bfb9fb921d84496945935476e0f786d6fd265af392d2934e67954a48",
+  "responseHash": "1ecf2e276073aab535abcbe0692cad6ab9b2086fcf72a5651fecd2e0332186c7",
+  "ms": 68554,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 5337
+}

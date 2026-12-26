@@ -1,0 +1,1511 @@
+{
+  "methodology": {
+    "repo": "ext-iot-service ($EXTERNAL_BENCH_TARGET_DIR) (100% READ-ONLY)",
+    "blindToStaticAudit": true,
+    "adapterCodeLines": 0,
+    "maxReachableBranchSitesPerModule": 12,
+    "volatilityMaskPolicy": "Two unmodified baseline runs infer exact volatile leaf paths (e.g. Date.now(), randomBytes, PEM keys) automatically with zero per-module config. Volatile leaves still verify presence and typeof; all deterministic leaves require exact match.",
+    "timeoutPolicy": "Each mutant executes in an isolated Bun Worker (5x baseline clamped 3.5s-18s). Non-terminating mutants are credited as KILLED by BOTH original tests and Twin."
+  },
+  "summary": {
+    "targetsProbed": 21,
+    "targetsLoadedCleanly": 21,
+    "targetsWithExecutableProductionBranches": 20,
+    "targetsWithZeroProductionBranchesHit": 1,
+    "mockOnlySpecsIdentified": 3,
+    "totalTestsInProbedSpecs": 615,
+    "totalOriginalPassingTests": 594,
+    "totalBranchSitesInProbedModules": 670,
+    "totalReachableBranchSitesHit": 404,
+    "totalMechanicalMutantsTested": 286,
+    "totalMutantsTimedOut": 7,
+    "originalTestsCaught": 223,
+    "originalTestsSurvivedTotal": 63,
+    "originalTestsMutationScore": 0.7797,
+    "zeroAdapterTwinCaught": 251,
+    "zeroAdapterTwinEscapedTotal": 35,
+    "zeroAdapterTwinMutationScore": 0.8776,
+    "caughtExclusivelyByZeroAdapterTwin": 28,
+    "escapedMutantReductionOverAllSurvivors": 0.4444,
+    "channelHitsAmongSurvived": {
+      "boundaryCalls": 10,
+      "exportReturns": 19,
+      "inputMutations": 1,
+      "postStates": 12
+    },
+    "harmlessRefactorsTested": 78,
+    "opaqueSnapshotFalseRejects": 78,
+    "zeroAdapterTwinFalseRejects": 1,
+    "opaqueSnapshotFalsePositiveRate": 1,
+    "zeroAdapterTwinFalsePositiveRate": 0.0128
+  },
+  "mockOnlyUnitSpecs": [
+    {
+      "spec": "infrastructure/devices-api-adapter.spec.ts",
+      "intendedProductionModule": "src/infrastructure/adapters/devices-api.adapter.ts",
+      "finding": "35 unit tests import ONLY MockExternalDevicesApiAdapter; production ExternalDevicesApiAdapter is never imported or executed in unit tests."
+    },
+    {
+      "spec": "repos/device-runtime-repository.spec.ts",
+      "intendedProductionModule": "src/repos/device-runtime.repo.ts",
+      "finding": "31 unit tests import ONLY MockDeviceRuntimeRepository; production DeviceRuntimeRepository is never imported or executed in unit tests."
+    },
+    {
+      "spec": "repos/tenant-repository.spec.ts",
+      "intendedProductionModule": "src/repos/tenant.repo.ts",
+      "finding": "34 unit tests import ONLY MockTenantRepository; production TenantRepository is never imported or executed in unit tests."
+    }
+  ],
+  "perModule": [
+    {
+      "id": "pki-fsm",
+      "category": "common",
+      "moduleRelPath": "src/common/pki-fsm.ts",
+      "testRelPath": "src/common/pki-fsm.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 11,
+      "originalPassingTests": 11,
+      "totalBranchSitesInModule": 16,
+      "reachableBranchSitesHit": 14,
+      "branchReachabilityRatio": 0.875,
+      "branchSitesSampled": 12,
+      "discoveredBoundaries": [],
+      "volatilePathsMaskedCount": 0,
+      "mutantsTested": 18,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 17,
+      "originalTestsSurvivedTotal": 1,
+      "twinCaughtTotal": 17,
+      "twinCaughtAmongSurvived": 0,
+      "originalTestsMutationScore": 0.9444,
+      "zeroAdapterTwinMutationScore": 0.9444,
+      "escapedMutantReductionAllSurvivors": 0,
+      "channelHitsAmongSurvived": {},
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": []
+    },
+    {
+      "id": "pki-fsm-logon",
+      "category": "protocol",
+      "moduleRelPath": "src/common/pki-fsm.ts",
+      "testRelPath": "src/protocol/fsm-logon-transitions.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 13,
+      "originalPassingTests": 13,
+      "totalBranchSitesInModule": 16,
+      "reachableBranchSitesHit": 10,
+      "branchReachabilityRatio": 0.625,
+      "branchSitesSampled": 10,
+      "discoveredBoundaries": [],
+      "volatilePathsMaskedCount": 3,
+      "mutantsTested": 15,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 12,
+      "originalTestsSurvivedTotal": 3,
+      "twinCaughtTotal": 14,
+      "twinCaughtAmongSurvived": 2,
+      "originalTestsMutationScore": 0.8,
+      "zeroAdapterTwinMutationScore": 0.9333,
+      "escapedMutantReductionAllSurvivors": 0.6667,
+      "channelHitsAmongSurvived": {
+        "exportReturns": 2,
+        "postStates": 1
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/common/pki-fsm.ts",
+          "line": 184,
+          "enclosingFn": "PKIFSM.validateTransition",
+          "expr": "!event",
+          "forcedValue": false,
+          "channels": [
+            "exportReturns",
+            "postStates"
+          ],
+          "testName": "FSM Logon State Transitions > LOGGED_IN state rejects invalid messages > shall reject link_status from LOGGED_IN state (bypasses FSM) - FSM-LOGON-005",
+          "diffDetail": "exportReturns(PKIFSM.validateTransition: {\"error\":\"Invalid message type: link_status\",\"success\":false} => null); postStates(PKIFSM.validateTransition: {\"MAX_ATTEMPTS\":3} => {\"MAX_ATTEMPTS\":3})"
+        },
+        {
+          "file": "src/common/pki-fsm.ts",
+          "line": 325,
+          "enclosingFn": "PKIFSM.determineAction",
+          "expr": "messageType === \"challenge_response\"",
+          "forcedValue": false,
+          "channels": [
+            "exportReturns"
+          ],
+          "testName": "FSM Logon State Transitions > Existing FSM transitions are preserved > CHALLENGED -> CHALLENGE_VALIDATED on challenge_response - FSM-EXISTING-002",
+          "diffDetail": "exportReturns(PKIFSM.determineAction: {\"data\":{\"fields\":{\"serialNumber\":\"DEVICE-001\"},\"nonce\":\"nonce-abc\"},\"type\" => {\"data\":{\"fields\":{\"serialNumber\":\"DEVICE-001\"},\"nonce\":\"nonce-abc\"},\"type\")"
+        }
+      ]
+    },
+    {
+      "id": "color-logger",
+      "category": "common",
+      "moduleRelPath": "src/common/color-logger.ts",
+      "testRelPath": "src/common/color-logger.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 3,
+      "originalPassingTests": 1,
+      "totalBranchSitesInModule": 28,
+      "reachableBranchSitesHit": 8,
+      "branchReachabilityRatio": 0.2857,
+      "branchSitesSampled": 8,
+      "discoveredBoundaries": [],
+      "volatilePathsMaskedCount": 2,
+      "mutantsTested": 10,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 5,
+      "originalTestsSurvivedTotal": 5,
+      "twinCaughtTotal": 5,
+      "twinCaughtAmongSurvived": 0,
+      "originalTestsMutationScore": 0.5,
+      "zeroAdapterTwinMutationScore": 0.5,
+      "escapedMutantReductionAllSurvivors": 0,
+      "channelHitsAmongSurvived": {},
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": []
+    },
+    {
+      "id": "cache-service",
+      "category": "infrastructure",
+      "moduleRelPath": "src/infrastructure/cache/cache.service.ts",
+      "testRelPath": "src/infrastructure/cache-service.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 46,
+      "originalPassingTests": 46,
+      "totalBranchSitesInModule": 17,
+      "reachableBranchSitesHit": 17,
+      "branchReachabilityRatio": 1,
+      "branchSitesSampled": 12,
+      "discoveredBoundaries": [],
+      "volatilePathsMaskedCount": 398,
+      "mutantsTested": 24,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 23,
+      "originalTestsSurvivedTotal": 1,
+      "twinCaughtTotal": 24,
+      "twinCaughtAmongSurvived": 1,
+      "originalTestsMutationScore": 0.9583,
+      "zeroAdapterTwinMutationScore": 1,
+      "escapedMutantReductionAllSurvivors": 1,
+      "channelHitsAmongSurvived": {
+        "postStates": 1
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/infrastructure/cache/cache.service.ts",
+          "line": 33,
+          "enclosingFn": "CacheService.set",
+          "expr": "ttl !== undefined",
+          "forcedValue": true,
+          "channels": [
+            "postStates"
+          ],
+          "testName": "CacheService > Basic Cache Operations > set and get > should store and retrieve a simple value",
+          "diffDetail": "postStates(CacheService.cleanupExpired: {\"cache\":{\"__map\":[[\"key1\",{\"value\":\"value1\"}]]}} => {\"cache\":{\"__map\":[[\"key1\",{\"expiresAt\":null,\"value\":\"value1\"}]]})"
+        }
+      ]
+    },
+    {
+      "id": "mssql-adapter",
+      "category": "infrastructure",
+      "moduleRelPath": "src/infrastructure/adapters/mssql-adapter.ts",
+      "testRelPath": "src/infrastructure/mssql-adapter.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 4,
+      "originalPassingTests": 3,
+      "totalBranchSitesInModule": 7,
+      "reachableBranchSitesHit": 4,
+      "branchReachabilityRatio": 0.5714,
+      "branchSitesSampled": 4,
+      "discoveredBoundaries": [],
+      "volatilePathsMaskedCount": 0,
+      "mutantsTested": 6,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 4,
+      "originalTestsSurvivedTotal": 2,
+      "twinCaughtTotal": 5,
+      "twinCaughtAmongSurvived": 1,
+      "originalTestsMutationScore": 0.6667,
+      "zeroAdapterTwinMutationScore": 0.8333,
+      "escapedMutantReductionAllSurvivors": 0.5,
+      "channelHitsAmongSurvived": {
+        "exportReturns": 1
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/infrastructure/adapters/mssql-adapter.ts",
+          "line": 63,
+          "enclosingFn": "parseSqlServerUrl",
+          "expr": "portStr",
+          "forcedValue": true,
+          "channels": [
+            "exportReturns"
+          ],
+          "testName": "parseSqlServerUrl > does not truncate a legacy password containing '?'",
+          "diffDetail": "exportReturns(parseSqlServerUrl: {\"config\":{\"connectionTimeout\":30000,\"database\":\"example-iot-prd-sql-db-0 => {\"config\":{\"connectionTimeout\":30000,\"database\":\"example-iot-prd-sql-db-0)"
+        }
+      ]
+    },
+    {
+      "id": "openssl-pool",
+      "category": "infrastructure",
+      "moduleRelPath": "src/infrastructure/adapters/openssl-pool.ts",
+      "testRelPath": "src/infrastructure/openssl-pool.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 1,
+      "originalPassingTests": 1,
+      "totalBranchSitesInModule": 5,
+      "reachableBranchSitesHit": 3,
+      "branchReachabilityRatio": 0.6,
+      "branchSitesSampled": 3,
+      "discoveredBoundaries": [],
+      "volatilePathsMaskedCount": 0,
+      "mutantsTested": 5,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 5,
+      "originalTestsSurvivedTotal": 0,
+      "twinCaughtTotal": 5,
+      "twinCaughtAmongSurvived": 0,
+      "originalTestsMutationScore": 1,
+      "zeroAdapterTwinMutationScore": 1,
+      "escapedMutantReductionAllSurvivors": 0,
+      "channelHitsAmongSurvived": {},
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": []
+    },
+    {
+      "id": "openssl-crypto-adapter",
+      "category": "infrastructure",
+      "moduleRelPath": "src/infrastructure/adapters/openssl-crypto.adapter.ts",
+      "testRelPath": "src/infrastructure/crypto-adapter.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 24,
+      "originalPassingTests": 24,
+      "totalBranchSitesInModule": 17,
+      "reachableBranchSitesHit": 15,
+      "branchReachabilityRatio": 0.8824,
+      "branchSitesSampled": 12,
+      "discoveredBoundaries": [],
+      "volatilePathsMaskedCount": 155,
+      "mutantsTested": 16,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 6,
+      "originalTestsSurvivedTotal": 10,
+      "twinCaughtTotal": 11,
+      "twinCaughtAmongSurvived": 5,
+      "originalTestsMutationScore": 0.375,
+      "zeroAdapterTwinMutationScore": 0.6875,
+      "escapedMutantReductionAllSurvivors": 0.5,
+      "channelHitsAmongSurvived": {
+        "exportReturns": 5
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/infrastructure/adapters/openssl-crypto.adapter.ts",
+          "line": 344,
+          "enclosingFn": "OpenSSLCryptoAdapter.formatSubject",
+          "expr": "subject.country",
+          "forcedValue": false,
+          "channels": [
+            "exportReturns"
+          ],
+          "testName": "OpenSSLCryptoAdapter > Certificate Operations > creates a self-signed certificate",
+          "diffDetail": "exportReturns(OpenSSLCryptoAdapter.formatSubject: \"/C=US/O=Test Org/CN=test.device.local\" => \"/O=Test Org/CN=test.device.local\")"
+        },
+        {
+          "file": "src/infrastructure/adapters/openssl-crypto.adapter.ts",
+          "line": 345,
+          "enclosingFn": "OpenSSLCryptoAdapter.formatSubject",
+          "expr": "subject.state",
+          "forcedValue": true,
+          "channels": [
+            "exportReturns"
+          ],
+          "testName": "OpenSSLCryptoAdapter > Certificate Operations > creates a self-signed certificate",
+          "diffDetail": "exportReturns(OpenSSLCryptoAdapter.formatSubject: \"/C=US/O=Test Org/CN=test.device.local\" => \"/C=US/ST=undefined/O=Test Org/CN=test.device.local\")"
+        },
+        {
+          "file": "src/infrastructure/adapters/openssl-crypto.adapter.ts",
+          "line": 346,
+          "enclosingFn": "OpenSSLCryptoAdapter.formatSubject",
+          "expr": "subject.locality",
+          "forcedValue": true,
+          "channels": [
+            "exportReturns"
+          ],
+          "testName": "OpenSSLCryptoAdapter > Certificate Operations > creates a self-signed certificate",
+          "diffDetail": "exportReturns(OpenSSLCryptoAdapter.formatSubject: \"/C=US/O=Test Org/CN=test.device.local\" => \"/C=US/L=undefined/O=Test Org/CN=test.device.local\")"
+        },
+        {
+          "file": "src/infrastructure/adapters/openssl-crypto.adapter.ts",
+          "line": 347,
+          "enclosingFn": "OpenSSLCryptoAdapter.formatSubject",
+          "expr": "subject.organization",
+          "forcedValue": true,
+          "channels": [
+            "exportReturns"
+          ],
+          "testName": "OpenSSLCryptoAdapter > Certificate Utilities > calculates SHA256 fingerprint",
+          "diffDetail": "exportReturns(OpenSSLCryptoAdapter.formatSubject: \"/CN=util.test\" => \"/O=undefined/CN=util.test\")"
+        },
+        {
+          "file": "src/infrastructure/adapters/openssl-crypto.adapter.ts",
+          "line": 348,
+          "enclosingFn": "OpenSSLCryptoAdapter.formatSubject",
+          "expr": "subject.organizationalUnit",
+          "forcedValue": true,
+          "channels": [
+            "exportReturns"
+          ],
+          "testName": "OpenSSLCryptoAdapter > Certificate Operations > creates a self-signed certificate",
+          "diffDetail": "exportReturns(OpenSSLCryptoAdapter.formatSubject: \"/C=US/O=Test Org/CN=test.device.local\" => \"/C=US/O=Test Org/OU=undefined/CN=test.device.local\")"
+        }
+      ]
+    },
+    {
+      "id": "cert-repo",
+      "category": "repos",
+      "moduleRelPath": "src/repos/cert.repo.ts",
+      "testRelPath": "src/repos/certificate-repository.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 44,
+      "originalPassingTests": 43,
+      "totalBranchSitesInModule": 11,
+      "reachableBranchSitesHit": 5,
+      "branchReachabilityRatio": 0.4545,
+      "branchSitesSampled": 5,
+      "discoveredBoundaries": [
+        "CertificateRepository.dep0.$transaction"
+      ],
+      "volatilePathsMaskedCount": 74,
+      "mutantsTested": 7,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 4,
+      "originalTestsSurvivedTotal": 3,
+      "twinCaughtTotal": 6,
+      "twinCaughtAmongSurvived": 2,
+      "originalTestsMutationScore": 0.5714,
+      "zeroAdapterTwinMutationScore": 0.8571,
+      "escapedMutantReductionAllSurvivors": 0.6667,
+      "channelHitsAmongSurvived": {
+        "exportReturns": 2
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/repos/cert.repo.ts",
+          "line": 488,
+          "enclosingFn": "CertificateRepository.mapToCertificate",
+          "expr": "cert.revokedAt",
+          "forcedValue": false,
+          "channels": [
+            "exportReturns"
+          ],
+          "testName": "CertificateRepository Integration Tests > findRevoked > should query revoked certificates - REQ-CERT-006",
+          "diffDetail": "exportReturns(CertificateRepository.mapToCertificate: {\"certificateSerialNumber\":\"ABC123\",\"deviceId\":\"\",\"deviceSerialNumber\":\"\",\" => {\"certificateSerialNumber\":\"ABC123\",\"deviceId\":\"\",\"deviceSerialNumber\":\"\",\")"
+        },
+        {
+          "file": "src/repos/cert.repo.ts",
+          "line": 488,
+          "enclosingFn": "CertificateRepository.mapToCertificate",
+          "expr": "cert.revokedAt",
+          "forcedValue": true,
+          "channels": [
+            "exportReturns"
+          ],
+          "testName": "CertificateRepository Integration Tests > findById > should query database by ID - REQ-CERT-001",
+          "diffDetail": "exportReturns(CertificateRepository.mapToCertificate: {\"certificateSerialNumber\":\"ABC123\",\"deviceId\":\"\",\"deviceSerialNumber\":\"\",\" => {\"certificateSerialNumber\":\"ABC123\",\"deviceId\":\"\",\"deviceSerialNumber\":\"\",\")"
+        }
+      ]
+    },
+    {
+      "id": "challenge-repo",
+      "category": "repos",
+      "moduleRelPath": "src/repos/challenge.repo.ts",
+      "testRelPath": "src/repos/challenge-repository.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 36,
+      "originalPassingTests": 36,
+      "totalBranchSitesInModule": 8,
+      "reachableBranchSitesHit": 6,
+      "branchReachabilityRatio": 0.75,
+      "branchSitesSampled": 6,
+      "discoveredBoundaries": [
+        "ChallengeRepository.dep0.$transaction"
+      ],
+      "volatilePathsMaskedCount": 4,
+      "mutantsTested": 9,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 8,
+      "originalTestsSurvivedTotal": 1,
+      "twinCaughtTotal": 9,
+      "twinCaughtAmongSurvived": 1,
+      "originalTestsMutationScore": 0.8889,
+      "zeroAdapterTwinMutationScore": 1,
+      "escapedMutantReductionAllSurvivors": 1,
+      "channelHitsAmongSurvived": {
+        "exportReturns": 1
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/repos/challenge.repo.ts",
+          "line": 182,
+          "enclosingFn": "ChallengeRepository.toDomainModel",
+          "expr": "dbChallenge.responseNonce",
+          "forcedValue": true,
+          "channels": [
+            "exportReturns"
+          ],
+          "testName": "ChallengeRepository Integration Tests with Prisma Mock > find > should query database by device serial - REQ-CHAL-002",
+          "diffDetail": "exportReturns(ChallengeRepository.toDomainModel: {\"createdAt\":\"[VOLATILE:string]\",\"deviceId\":\"device-1\",\"expiresAt\":\"[VOLATI => {\"createdAt\":\"[VOLATILE:string]\",\"deviceId\":\"device-1\",\"expiresAt\":\"[VOLATI)"
+        }
+      ]
+    },
+    {
+      "id": "device-repo",
+      "category": "repos",
+      "moduleRelPath": "src/repos/device.repo.ts",
+      "testRelPath": "src/repos/device-repository.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 16,
+      "originalPassingTests": 16,
+      "totalBranchSitesInModule": 6,
+      "reachableBranchSitesHit": 6,
+      "branchReachabilityRatio": 1,
+      "branchSitesSampled": 6,
+      "discoveredBoundaries": [
+        "DeviceRepository.dep0.getDevice",
+        "DeviceRepository.dep0.getDevicesByTenant",
+        "DeviceRepository.dep0.listDevices",
+        "DeviceRepository.dep1.delete",
+        "DeviceRepository.dep1.get",
+        "DeviceRepository.dep1.set"
+      ],
+      "volatilePathsMaskedCount": 206,
+      "mutantsTested": 11,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 7,
+      "originalTestsSurvivedTotal": 4,
+      "twinCaughtTotal": 10,
+      "twinCaughtAmongSurvived": 3,
+      "originalTestsMutationScore": 0.6364,
+      "zeroAdapterTwinMutationScore": 0.9091,
+      "escapedMutantReductionAllSurvivors": 0.75,
+      "channelHitsAmongSurvived": {
+        "boundaryCalls": 2,
+        "exportReturns": 3,
+        "postStates": 3
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/repos/device.repo.ts",
+          "line": 54,
+          "enclosingFn": "DeviceRepository.findBySerialNumber",
+          "expr": "pendingRequest",
+          "forcedValue": false,
+          "channels": [
+            "boundaryCalls",
+            "exportReturns",
+            "postStates"
+          ],
+          "testName": "DeviceRepository Unit Tests > Data integrity > should properly handle concurrent cache operations",
+          "diffDetail": "exportReturns(DeviceRepository.findBySerialNumber: {\"cellModuleId\":\"CM-001\",\"cellModuleNumber\":\"CMN-001\",\"createdAt\":\"[VOLATIL => {\"remoteUpdateable\":false,\"slotId\":\"CERT_FACTORY\",\"state\":\"IDLE\",\"type\":\"ce); boundaryCalls(DeviceRepository.dep1.delete: {\"args\":[\"device-repo:TEST-001\"],\"boundary\":\"DeviceRepository.dep1.delete\", => {\"args\":[\"TEST-001\"],\"boundary\":\"DeviceRepository.dep0.getDevice\",\"outcomeK); postStates(DeviceRepository.findBySerialNumber: {\"cacheKeyPrefix\":\"device-repo:\",\"cacheKeys\":{\"__set\":[\"device-re => {\"cacheKeyPrefix\":\"device-repo:\",\"cacheKeys\":{\"__set\":[\"device-re)"
+        },
+        {
+          "file": "src/repos/device.repo.ts",
+          "line": 121,
+          "enclosingFn": "DeviceRepository.invalidateCache",
+          "expr": "serialNumber",
+          "forcedValue": false,
+          "channels": [
+            "exportReturns",
+            "postStates"
+          ],
+          "testName": "DeviceRepository Unit Tests > invalidateCache > should invalidate specific device cache - REQ-DEVICE-010",
+          "diffDetail": "exportReturns(DeviceRepository.cacheKey: \"device-repo:TEST-001\" => undefined); postStates(DeviceRepository.cacheKey: {\"cacheKeyPrefix\":\"device-repo:\",\"cacheKeys\":{\"__set\":[\"device-re => {\"cacheKeyPrefix\":\"device-repo:\",\"cacheKeys\":{\"__set\":[]},\"cacheT)"
+        },
+        {
+          "file": "src/repos/device.repo.ts",
+          "line": 142,
+          "enclosingFn": "DeviceRepository.refreshCache",
+          "expr": "deviceIdentity",
+          "forcedValue": false,
+          "channels": [
+            "boundaryCalls",
+            "exportReturns",
+            "postStates"
+          ],
+          "testName": "DeviceRepository Unit Tests > refreshCache > should force reload device from API - REQ-DEVICE-011",
+          "diffDetail": "exportReturns(DeviceRepository.createSlot: {\"remoteUpdateable\":false,\"slotId\":\"CERT_FACTORY\",\"state\":\"IDLE\",\"type\":\"ce => undefined); boundaryCalls(DeviceRepository.dep1.set: {\"args\":[\"device-repo:TEST-001\",{\"cellModuleId\":\"CM-001\",\"cellModuleNumber\" => {\"args\":[\"device-repo:TEST-001\"],\"boundary\":\"DeviceRepository.dep1.get\",\"ou); postStates(DeviceRepository.createSlot: {\"cacheKeyPrefix\":\"device-repo:\",\"cacheKeys\":{\"__set\":[]},\"cacheT => {\"cacheKeyPrefix\":\"device-repo:\",\"cacheKeys\":{\"__set\":[]},\"cacheT)"
+        }
+      ]
+    },
+    {
+      "id": "provisioning-session-repo",
+      "category": "repos",
+      "moduleRelPath": "src/repos/provisioning-session.repo.ts",
+      "testRelPath": "src/repos/provisioning-session-repository.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 50,
+      "originalPassingTests": 50,
+      "totalBranchSitesInModule": 56,
+      "reachableBranchSitesHit": 35,
+      "branchReachabilityRatio": 0.625,
+      "branchSitesSampled": 12,
+      "discoveredBoundaries": [
+        "ProvisioningSessionRepository.dep0.$executeRaw",
+        "ProvisioningSessionRepository.dep0.$transaction"
+      ],
+      "volatilePathsMaskedCount": 9,
+      "mutantsTested": 17,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 12,
+      "originalTestsSurvivedTotal": 5,
+      "twinCaughtTotal": 14,
+      "twinCaughtAmongSurvived": 2,
+      "originalTestsMutationScore": 0.7059,
+      "zeroAdapterTwinMutationScore": 0.8235,
+      "escapedMutantReductionAllSurvivors": 0.4,
+      "channelHitsAmongSurvived": {
+        "exportReturns": 2,
+        "inputMutations": 1,
+        "postStates": 2
+      },
+      "harmlessRefactorsTested": 3,
+      "opaqueSnapshotFalseRejects": 3,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/repos/provisioning-session.repo.ts",
+          "line": 136,
+          "enclosingFn": "ProvisioningSessionRepository.resetDisconnected",
+          "expr": "!this.disconnectBatch",
+          "forcedValue": true,
+          "channels": [
+            "exportReturns",
+            "inputMutations",
+            "postStates"
+          ],
+          "testName": "rechecks every ID after a failed disconnect transaction REQ-EXT-110",
+          "diffDetail": "exportReturns(ProvisioningSessionRepository.closeFailedSession: false => undefined); postStates(ProvisioningSessionRepository.closeFailedSession: {\"prisma\":{}} => {\"prisma\":{}}); inputMutations(1->2)"
+        },
+        {
+          "file": "src/repos/provisioning-session.repo.ts",
+          "line": 150,
+          "enclosingFn": "ProvisioningSessionRepository.retireLogons",
+          "expr": "ids.size === 1",
+          "forcedValue": true,
+          "channels": [
+            "exportReturns",
+            "postStates"
+          ],
+          "testName": "rechecks every ID after a failed disconnect transaction REQ-EXT-110",
+          "diffDetail": "exportReturns(ProvisioningSessionRepository.closeFailedSession: false => undefined); postStates(ProvisioningSessionRepository.closeFailedSession: {\"prisma\":{}} => {\"prisma\":{}})"
+        }
+      ]
+    },
+    {
+      "id": "revocation-list-repo",
+      "category": "repos",
+      "moduleRelPath": "src/repos/revocation-list.repo.ts",
+      "testRelPath": "src/repos/revocation-list-repository.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 32,
+      "originalPassingTests": 32,
+      "totalBranchSitesInModule": 24,
+      "reachableBranchSitesHit": 3,
+      "branchReachabilityRatio": 0.125,
+      "branchSitesSampled": 3,
+      "discoveredBoundaries": [
+        "RevocationListRepository.dep0.$transaction"
+      ],
+      "volatilePathsMaskedCount": 0,
+      "mutantsTested": 3,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 2,
+      "originalTestsSurvivedTotal": 1,
+      "twinCaughtTotal": 2,
+      "twinCaughtAmongSurvived": 0,
+      "originalTestsMutationScore": 0.6667,
+      "zeroAdapterTwinMutationScore": 0.6667,
+      "escapedMutantReductionAllSurvivors": 0,
+      "channelHitsAmongSurvived": {},
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": []
+    },
+    {
+      "id": "audit-log-repo",
+      "category": "repos",
+      "moduleRelPath": "src/repos/audit-log.repo.ts",
+      "testRelPath": "src/repos/audit-log-repository.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 37,
+      "originalPassingTests": 37,
+      "totalBranchSitesInModule": 5,
+      "reachableBranchSitesHit": 0,
+      "branchReachabilityRatio": 0,
+      "branchSitesSampled": 0,
+      "discoveredBoundaries": [],
+      "volatilePathsMaskedCount": 0,
+      "mutantsTested": 0,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 0,
+      "originalTestsSurvivedTotal": 0,
+      "twinCaughtTotal": 0,
+      "twinCaughtAmongSurvived": 0,
+      "originalTestsMutationScore": 0,
+      "zeroAdapterTwinMutationScore": 0,
+      "escapedMutantReductionAllSurvivors": 0,
+      "channelHitsAmongSurvived": {},
+      "harmlessRefactorsTested": 0,
+      "opaqueSnapshotFalseRejects": 0,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": []
+    },
+    {
+      "id": "ca-service",
+      "category": "services",
+      "moduleRelPath": "src/services/ca.service.ts",
+      "testRelPath": "src/services/ca.service.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 40,
+      "originalPassingTests": 39,
+      "totalBranchSitesInModule": 81,
+      "reachableBranchSitesHit": 48,
+      "branchReachabilityRatio": 0.5926,
+      "branchSitesSampled": 12,
+      "discoveredBoundaries": [
+        "CAService.dep0.calculateFingerprint",
+        "CAService.dep0.createCertificate",
+        "CAService.dep0.extractPublicKey",
+        "CAService.dep0.generateKeyPair",
+        "CAService.dep0.parseCSR",
+        "CAService.dep0.verifyCSR",
+        "CAService.dep1.deactivatePreviousCertificates",
+        "CAService.dep1.findBySerialNumber",
+        "CAService.dep1.findLatestByRole",
+        "CAService.dep1.save",
+        "CAService.dep1.withIssuanceTransaction",
+        "CAService.dep2.addRevocation",
+        "CAService.dep2.isRevoked",
+        "CAService.dep2.isRevokedBySerial",
+        "CAService.dep3.logCertificateEvent"
+      ],
+      "volatilePathsMaskedCount": 2984,
+      "mutantsTested": 18,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 17,
+      "originalTestsSurvivedTotal": 1,
+      "twinCaughtTotal": 18,
+      "twinCaughtAmongSurvived": 1,
+      "originalTestsMutationScore": 0.9444,
+      "zeroAdapterTwinMutationScore": 1,
+      "escapedMutantReductionAllSurvivors": 1,
+      "channelHitsAmongSurvived": {
+        "boundaryCalls": 1
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/services/ca.service.ts",
+          "line": 437,
+          "enclosingFn": "CAService.getCACertificatePem",
+          "expr": "!this.supportedRoles.includes(role)",
+          "forcedValue": false,
+          "channels": [
+            "boundaryCalls"
+          ],
+          "testName": "CAService > Legacy Methods > should throw error for non-existent CA role in getCACertificatePem",
+          "diffDetail": "boundaryCalls(len 15->16)"
+        }
+      ]
+    },
+    {
+      "id": "certificate-validation-service",
+      "category": "services",
+      "moduleRelPath": "src/services/certificate-validation.service.ts",
+      "testRelPath": "src/services/certificate-validation.service.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 26,
+      "originalPassingTests": 26,
+      "totalBranchSitesInModule": 6,
+      "reachableBranchSitesHit": 6,
+      "branchReachabilityRatio": 1,
+      "branchSitesSampled": 6,
+      "discoveredBoundaries": [
+        "CertificateValidationService.dep1.addRevocation",
+        "CertificateValidationService.dep1.getRevocationList",
+        "CertificateValidationService.dep1.isRevoked",
+        "CertificateValidationService.dep1.isRevokedByFingerprint",
+        "CertificateValidationService.dep1.isRevokedBySerial",
+        "CertificateValidationService.dep1.syncRevocationList",
+        "CertificateValidationService.dep2.getCertificateChain",
+        "CertificateValidationService.dep2.validateCertificate"
+      ],
+      "volatilePathsMaskedCount": 40,
+      "mutantsTested": 12,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 10,
+      "originalTestsSurvivedTotal": 2,
+      "twinCaughtTotal": 11,
+      "twinCaughtAmongSurvived": 1,
+      "originalTestsMutationScore": 0.8333,
+      "zeroAdapterTwinMutationScore": 0.9167,
+      "escapedMutantReductionAllSurvivors": 0.5,
+      "channelHitsAmongSurvived": {
+        "boundaryCalls": 1
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/services/certificate-validation.service.ts",
+          "line": 91,
+          "enclosingFn": "CertificateValidationService.checkRevocationStatus",
+          "expr": "certificate.id && (await this.revocationListRepository.isRevoked(certificate.id))",
+          "forcedValue": false,
+          "channels": [
+            "boundaryCalls"
+          ],
+          "testName": "CertificateValidationService > Revocation Status Checking > should detect revoked certificate by ID",
+          "diffDetail": "boundaryCalls(len 1->3)"
+        }
+      ]
+    },
+    {
+      "id": "challenge-service",
+      "category": "services",
+      "moduleRelPath": "src/services/challenge.service.ts",
+      "testRelPath": "src/services/challenge.service.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 19,
+      "originalPassingTests": 19,
+      "totalBranchSitesInModule": 8,
+      "reachableBranchSitesHit": 8,
+      "branchReachabilityRatio": 1,
+      "branchSitesSampled": 8,
+      "discoveredBoundaries": [
+        "ChallengeService.dep0.find",
+        "ChallengeService.dep0.save",
+        "ChallengeService.dep1.verifySignature"
+      ],
+      "volatilePathsMaskedCount": 260,
+      "mutantsTested": 14,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 11,
+      "originalTestsSurvivedTotal": 3,
+      "twinCaughtTotal": 14,
+      "twinCaughtAmongSurvived": 3,
+      "originalTestsMutationScore": 0.7857,
+      "zeroAdapterTwinMutationScore": 1,
+      "escapedMutantReductionAllSurvivors": 1,
+      "channelHitsAmongSurvived": {
+        "boundaryCalls": 3,
+        "exportReturns": 2,
+        "postStates": 2
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/services/challenge.service.ts",
+          "line": 43,
+          "enclosingFn": "ChallengeService.generateChallenge",
+          "expr": "existingChallenge",
+          "forcedValue": false,
+          "channels": [
+            "boundaryCalls",
+            "exportReturns",
+            "postStates"
+          ],
+          "testName": "ChallengeService Unit Tests > generateChallenge > should expire existing challenge before creating new one - REQ-CHAL-009",
+          "diffDetail": "exportReturns(ChallengeService.expireChallenge: undefined => \"5c4bb3edd03456fac799c3d40339eae6\"); boundaryCalls(ChallengeService.dep0.find: {\"args\":[\"DEVICE-001\"],\"boundary\":\"ChallengeService.dep0.find\",\"outcomeKind => {\"args\":[\"DEVICE-001\",{\"createdAt\":\"Date(2026-12-24T15:47:45.853Z)\",\"device); postStates(ChallengeService.expireChallenge: {\"challengeExpirationMinutes\":30,\"defaultRequiredFields\":[\"serial => {\"challengeExpirationMinutes\":30,\"defaultRequiredFields\":[\"serial)"
+        },
+        {
+          "file": "src/services/challenge.service.ts",
+          "line": 43,
+          "enclosingFn": "ChallengeService.generateChallenge",
+          "expr": "existingChallenge",
+          "forcedValue": true,
+          "channels": [
+            "boundaryCalls",
+            "exportReturns",
+            "postStates"
+          ],
+          "testName": "ChallengeService Unit Tests > generateChallenge > should generate a unique challenge with nonce - REQ-CHAL-001",
+          "diffDetail": "exportReturns(ChallengeService.generateNonce: \"[VOLATILE:string]\" => \"[VOLATILE:undefined]\"); boundaryCalls(ChallengeService.dep0.save: {\"args\":[\"DEVICE-001\",{\"createdAt\":\"[VOLATILE:string]\",\"deviceId\":\"device_D => {\"args\":[\"DEVICE-001\"],\"boundary\":\"ChallengeService.dep0.find\",\"outcomeKind); postStates(ChallengeService.generateNonce: {\"challengeExpirationMinutes\":30,\"defaultRequiredFields\":[\"serial => {\"challengeExpirationMinutes\":30,\"defaultRequiredFields\":[\"serial)"
+        },
+        {
+          "file": "src/services/challenge.service.ts",
+          "line": 132,
+          "enclosingFn": "ChallengeService.validateResponse",
+          "expr": "error instanceof Error",
+          "forcedValue": false,
+          "channels": [
+            "boundaryCalls"
+          ],
+          "testName": "ChallengeService Unit Tests > validateResponse > should handle validation errors gracefully - REQ-CHAL-003",
+          "diffDetail": "boundaryCalls(ChallengeService.dep0.save: {\"args\":[\"DEVICE-001\",{\"createdAt\":\"[VOLATILE:string]\",\"deviceId\":\"device_D => {\"args\":[\"DEVICE-001\",{\"createdAt\":\"[VOLATILE:string]\",\"deviceId\":\"device_D)"
+        }
+      ]
+    },
+    {
+      "id": "device-registry-service",
+      "category": "services",
+      "moduleRelPath": "src/services/device-registry.service.ts",
+      "testRelPath": "src/services/device-registry.service.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 48,
+      "originalPassingTests": 48,
+      "totalBranchSitesInModule": 12,
+      "reachableBranchSitesHit": 12,
+      "branchReachabilityRatio": 1,
+      "branchSitesSampled": 12,
+      "discoveredBoundaries": [
+        "DeviceRegistryService.dep0.findBySerialNumber",
+        "DeviceRegistryService.dep0.invalidateCache",
+        "DeviceRegistryService.dep0.refreshCache",
+        "DeviceRegistryService.dep1.findByStatus",
+        "DeviceRegistryService.dep1.updateLastSeen",
+        "DeviceRegistryService.dep1.updateStatus"
+      ],
+      "volatilePathsMaskedCount": 4,
+      "mutantsTested": 21,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 18,
+      "originalTestsSurvivedTotal": 3,
+      "twinCaughtTotal": 18,
+      "twinCaughtAmongSurvived": 0,
+      "originalTestsMutationScore": 0.8571,
+      "zeroAdapterTwinMutationScore": 0.8571,
+      "escapedMutantReductionAllSurvivors": 0,
+      "channelHitsAmongSurvived": {},
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 1,
+      "blindSpotsCaughtOnlyByTwin": []
+    },
+    {
+      "id": "provisioning-service",
+      "category": "services",
+      "moduleRelPath": "src/services/provisioning.service.ts",
+      "testRelPath": "src/services/provisioning.service.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 56,
+      "originalPassingTests": 49,
+      "totalBranchSitesInModule": 76,
+      "reachableBranchSitesHit": 58,
+      "branchReachabilityRatio": 0.7632,
+      "branchSitesSampled": 12,
+      "discoveredBoundaries": [
+        "ProvisioningService.dep0.deleteExpired",
+        "ProvisioningService.dep0.findById",
+        "ProvisioningService.dep0.purgeClosedBefore",
+        "ProvisioningService.dep0.reset",
+        "ProvisioningService.dep0.save",
+        "ProvisioningService.dep0.update",
+        "ProvisioningService.dep1.deleteById",
+        "ProvisioningService.dep1.find",
+        "ProvisioningService.dep1.save",
+        "ProvisioningService.dep2.withIssuanceTransaction",
+        "ProvisioningService.dep3.findBySerialNumber",
+        "ProvisioningService.dep4.releaseProvisioningLock",
+        "ProvisioningService.dep4.updateActiveCertificateId",
+        "ProvisioningService.dep5.logCertificateEvent",
+        "ProvisioningService.dep5.logProvisioningEvent",
+        "ProvisioningService.dep6.getCACertificatePem",
+        "ProvisioningService.dep6.signCertificateRequest",
+        "ProvisioningService.dep7.parseCSR",
+        "ProvisioningService.dep7.verifyCSR",
+        "ProvisioningService.dep8.validateDeviceIdentity"
+      ],
+      "volatilePathsMaskedCount": 220,
+      "mutantsTested": 22,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 18,
+      "originalTestsSurvivedTotal": 4,
+      "twinCaughtTotal": 21,
+      "twinCaughtAmongSurvived": 3,
+      "originalTestsMutationScore": 0.8182,
+      "zeroAdapterTwinMutationScore": 0.9545,
+      "escapedMutantReductionAllSurvivors": 0.75,
+      "channelHitsAmongSurvived": {
+        "boundaryCalls": 3
+      },
+      "harmlessRefactorsTested": 3,
+      "opaqueSnapshotFalseRejects": 3,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/services/provisioning.service.ts",
+          "line": 282,
+          "enclosingFn": "ProvisioningService.initiateProvisioning",
+          "expr": "broker",
+          "forcedValue": true,
+          "channels": [
+            "boundaryCalls"
+          ],
+          "testName": "ProvisioningService Unit Tests > initiateProvisioning > should initiate provisioning successfully - REQ-PROV-001",
+          "diffDetail": "boundaryCalls(ProvisioningService.dep5.logProvisioningEvent: {\"args\":[{\"actor\":\"pki-service\",\"deviceSerialNumber\":\"DEVICE-001\",\"eventTyp => {\"args\":[{\"actor\":\"pki-service\",\"deviceSerialNumber\":\"DEVICE-001\",\"eventTyp)"
+        },
+        {
+          "file": "src/services/provisioning.service.ts",
+          "line": 442,
+          "enclosingFn": "ProvisioningService.validateFactoryCertificate",
+          "expr": "deviceSerial",
+          "forcedValue": true,
+          "channels": [
+            "boundaryCalls"
+          ],
+          "testName": "ProvisioningService Unit Tests > validateFactoryCertificate > accepts only a valid leaf signed by the configured factory CA",
+          "diffDetail": "boundaryCalls(ProvisioningService.dep6.getCACertificatePem: {\"args\":[\"factory_ca\"],\"boundary\":\"ProvisioningService.dep6.getCACertificat => {\"args\":[{\"actor\":\"pki-service\",\"eventType\":\"factory_cert_validated\",\"metad)"
+        },
+        {
+          "file": "src/services/provisioning.service.ts",
+          "line": 469,
+          "enclosingFn": "ProvisioningService.commitChallengeTransition",
+          "expr": "!written",
+          "forcedValue": false,
+          "channels": [
+            "boundaryCalls"
+          ],
+          "testName": "ProvisioningService Unit Tests > issueChallenge > does not hold the serial on challenge cleanup after MQTT abort REQ-EXT-110",
+          "diffDetail": "boundaryCalls(len 2->3)"
+        }
+      ]
+    },
+    {
+      "id": "tenant-service",
+      "category": "services",
+      "moduleRelPath": "src/services/tenant.service.ts",
+      "testRelPath": "src/services/tenant-isolation.service.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 32,
+      "originalPassingTests": 32,
+      "totalBranchSitesInModule": 17,
+      "reachableBranchSitesHit": 17,
+      "branchReachabilityRatio": 1,
+      "branchSitesSampled": 12,
+      "discoveredBoundaries": [
+        "TenantIsolationService.dep0.findById",
+        "TenantIsolationService.dep0.update",
+        "TenantIsolationService.dep1.findById",
+        "TenantIsolationService.dep2.getCACertificate"
+      ],
+      "volatilePathsMaskedCount": 16,
+      "mutantsTested": 22,
+      "mutantsTimedOut": 0,
+      "originalTestsCaught": 19,
+      "originalTestsSurvivedTotal": 3,
+      "twinCaughtTotal": 19,
+      "twinCaughtAmongSurvived": 0,
+      "originalTestsMutationScore": 0.8636,
+      "zeroAdapterTwinMutationScore": 0.8636,
+      "escapedMutantReductionAllSurvivors": 0,
+      "channelHitsAmongSurvived": {},
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": []
+    },
+    {
+      "id": "pki-service-issuance",
+      "category": "protocol",
+      "moduleRelPath": "src/services/pki.service.ts",
+      "testRelPath": "src/protocol/certificate-issuance-response.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 66,
+      "originalPassingTests": 57,
+      "totalBranchSitesInModule": 127,
+      "reachableBranchSitesHit": 84,
+      "branchReachabilityRatio": 0.6614,
+      "branchSitesSampled": 12,
+      "discoveredBoundaries": [
+        "PKIService.deliverCertificate",
+        "PKIService.onReplyAck",
+        "PKIService.publishMessage",
+        "PKIService.publishPayload",
+        "PKIService.routeMessage",
+        "PKIService.sendError"
+      ],
+      "volatilePathsMaskedCount": 6483,
+      "mutantsTested": 19,
+      "mutantsTimedOut": 5,
+      "originalTestsCaught": 15,
+      "originalTestsSurvivedTotal": 4,
+      "twinCaughtTotal": 16,
+      "twinCaughtAmongSurvived": 1,
+      "originalTestsMutationScore": 0.7895,
+      "zeroAdapterTwinMutationScore": 0.8421,
+      "escapedMutantReductionAllSurvivors": 0.25,
+      "channelHitsAmongSurvived": {
+        "exportReturns": 1,
+        "postStates": 1
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/services/pki.service.ts",
+          "line": 416,
+          "enclosingFn": "PKIService.handleMessage",
+          "expr": "packet?.retain || JSON.parse(messageBuffer.toString())?.available !== false",
+          "forcedValue": false,
+          "channels": [
+            "exportReturns",
+            "postStates"
+          ],
+          "testName": "ignores retained, online and invalid status REQ-EXT-91",
+          "diffDetail": "exportReturns(PKIService.handleMessage: undefined => \"A\"); postStates(PKIService.handleMessage: {\"auditLog\":{},\"caService\":{},\"certificateValidationService\":{},\" => {\"auditLog\":{},\"caService\":{},\"certificateValidationService\":{},\")"
+        }
+      ]
+    },
+    {
+      "id": "pki-service-revocation",
+      "category": "protocol",
+      "moduleRelPath": "src/services/pki.service.ts",
+      "testRelPath": "src/protocol/revocation-broadcast.spec.ts",
+      "loadedCleanly": true,
+      "totalTestsInSpec": 11,
+      "originalPassingTests": 11,
+      "totalBranchSitesInModule": 127,
+      "reachableBranchSitesHit": 45,
+      "branchReachabilityRatio": 0.3543,
+      "branchSitesSampled": 12,
+      "discoveredBoundaries": [
+        "PKIService.dep5.getRecentRevocations",
+        "PKIService.dep5.getRevocationBySerial",
+        "PKIService.sendError"
+      ],
+      "volatilePathsMaskedCount": 46,
+      "mutantsTested": 17,
+      "mutantsTimedOut": 2,
+      "originalTestsCaught": 10,
+      "originalTestsSurvivedTotal": 7,
+      "twinCaughtTotal": 12,
+      "twinCaughtAmongSurvived": 2,
+      "originalTestsMutationScore": 0.5882,
+      "zeroAdapterTwinMutationScore": 0.7059,
+      "escapedMutantReductionAllSurvivors": 0.2857,
+      "channelHitsAmongSurvived": {
+        "postStates": 2
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "blindSpotsCaughtOnlyByTwin": [
+        {
+          "file": "src/services/pki.service.ts",
+          "line": 296,
+          "enclosingFn": "PKIService.start",
+          "expr": "packet.cmd === \"subscribe\"",
+          "forcedValue": true,
+          "channels": [
+            "postStates"
+          ],
+          "testName": "Persisted certificate revocation broadcast > waits for current grants and checks SQL without polling",
+          "diffDetail": "postStates(PKIService.getIsConnected: {\"caService\":{},\"certificateValidationService\":{},\"cleanups\":{\"__ => {\"caService\":{},\"certificateValidationService\":{},\"cleanups\":{\"__)"
+        },
+        {
+          "file": "src/services/pki.service.ts",
+          "line": 300,
+          "enclosingFn": "PKIService.start",
+          "expr": "packet.cmd === \"suback\" && packet.messageId === this.subscriptionId",
+          "forcedValue": true,
+          "channels": [
+            "postStates"
+          ],
+          "testName": "Persisted certificate revocation broadcast > waits for current grants and checks SQL without polling",
+          "diffDetail": "postStates(PKIService.getIsConnected: {\"caService\":{},\"certificateValidationService\":{},\"cleanups\":{\"__ => {\"caService\":{},\"certificateValidationService\":{},\"cleanups\":{\"__)"
+        }
+      ]
+    }
+  ],
+  "topBlindSpots": [
+    {
+      "file": "src/common/pki-fsm.ts",
+      "line": 184,
+      "enclosingFn": "PKIFSM.validateTransition",
+      "expr": "!event",
+      "forcedValue": false,
+      "channels": [
+        "exportReturns",
+        "postStates"
+      ],
+      "testName": "FSM Logon State Transitions > LOGGED_IN state rejects invalid messages > shall reject link_status from LOGGED_IN state (bypasses FSM) - FSM-LOGON-005",
+      "diffDetail": "exportReturns(PKIFSM.validateTransition: {\"error\":\"Invalid message type: link_status\",\"success\":false} => null); postStates(PKIFSM.validateTransition: {\"MAX_ATTEMPTS\":3} => {\"MAX_ATTEMPTS\":3})"
+    },
+    {
+      "file": "src/common/pki-fsm.ts",
+      "line": 325,
+      "enclosingFn": "PKIFSM.determineAction",
+      "expr": "messageType === \"challenge_response\"",
+      "forcedValue": false,
+      "channels": [
+        "exportReturns"
+      ],
+      "testName": "FSM Logon State Transitions > Existing FSM transitions are preserved > CHALLENGED -> CHALLENGE_VALIDATED on challenge_response - FSM-EXISTING-002",
+      "diffDetail": "exportReturns(PKIFSM.determineAction: {\"data\":{\"fields\":{\"serialNumber\":\"DEVICE-001\"},\"nonce\":\"nonce-abc\"},\"type\" => {\"data\":{\"fields\":{\"serialNumber\":\"DEVICE-001\"},\"nonce\":\"nonce-abc\"},\"type\")"
+    },
+    {
+      "file": "src/infrastructure/cache/cache.service.ts",
+      "line": 33,
+      "enclosingFn": "CacheService.set",
+      "expr": "ttl !== undefined",
+      "forcedValue": true,
+      "channels": [
+        "postStates"
+      ],
+      "testName": "CacheService > Basic Cache Operations > set and get > should store and retrieve a simple value",
+      "diffDetail": "postStates(CacheService.cleanupExpired: {\"cache\":{\"__map\":[[\"key1\",{\"value\":\"value1\"}]]}} => {\"cache\":{\"__map\":[[\"key1\",{\"expiresAt\":null,\"value\":\"value1\"}]]})"
+    },
+    {
+      "file": "src/infrastructure/adapters/mssql-adapter.ts",
+      "line": 63,
+      "enclosingFn": "parseSqlServerUrl",
+      "expr": "portStr",
+      "forcedValue": true,
+      "channels": [
+        "exportReturns"
+      ],
+      "testName": "parseSqlServerUrl > does not truncate a legacy password containing '?'",
+      "diffDetail": "exportReturns(parseSqlServerUrl: {\"config\":{\"connectionTimeout\":30000,\"database\":\"example-iot-prd-sql-db-0 => {\"config\":{\"connectionTimeout\":30000,\"database\":\"example-iot-prd-sql-db-0)"
+    },
+    {
+      "file": "src/infrastructure/adapters/openssl-crypto.adapter.ts",
+      "line": 344,
+      "enclosingFn": "OpenSSLCryptoAdapter.formatSubject",
+      "expr": "subject.country",
+      "forcedValue": false,
+      "channels": [
+        "exportReturns"
+      ],
+      "testName": "OpenSSLCryptoAdapter > Certificate Operations > creates a self-signed certificate",
+      "diffDetail": "exportReturns(OpenSSLCryptoAdapter.formatSubject: \"/C=US/O=Test Org/CN=test.device.local\" => \"/O=Test Org/CN=test.device.local\")"
+    },
+    {
+      "file": "src/infrastructure/adapters/openssl-crypto.adapter.ts",
+      "line": 345,
+      "enclosingFn": "OpenSSLCryptoAdapter.formatSubject",
+      "expr": "subject.state",
+      "forcedValue": true,
+      "channels": [
+        "exportReturns"
+      ],
+      "testName": "OpenSSLCryptoAdapter > Certificate Operations > creates a self-signed certificate",
+      "diffDetail": "exportReturns(OpenSSLCryptoAdapter.formatSubject: \"/C=US/O=Test Org/CN=test.device.local\" => \"/C=US/ST=undefined/O=Test Org/CN=test.device.local\")"
+    },
+    {
+      "file": "src/infrastructure/adapters/openssl-crypto.adapter.ts",
+      "line": 346,
+      "enclosingFn": "OpenSSLCryptoAdapter.formatSubject",
+      "expr": "subject.locality",
+      "forcedValue": true,
+      "channels": [
+        "exportReturns"
+      ],
+      "testName": "OpenSSLCryptoAdapter > Certificate Operations > creates a self-signed certificate",
+      "diffDetail": "exportReturns(OpenSSLCryptoAdapter.formatSubject: \"/C=US/O=Test Org/CN=test.device.local\" => \"/C=US/L=undefined/O=Test Org/CN=test.device.local\")"
+    },
+    {
+      "file": "src/infrastructure/adapters/openssl-crypto.adapter.ts",
+      "line": 347,
+      "enclosingFn": "OpenSSLCryptoAdapter.formatSubject",
+      "expr": "subject.organization",
+      "forcedValue": true,
+      "channels": [
+        "exportReturns"
+      ],
+      "testName": "OpenSSLCryptoAdapter > Certificate Utilities > calculates SHA256 fingerprint",
+      "diffDetail": "exportReturns(OpenSSLCryptoAdapter.formatSubject: \"/CN=util.test\" => \"/O=undefined/CN=util.test\")"
+    },
+    {
+      "file": "src/infrastructure/adapters/openssl-crypto.adapter.ts",
+      "line": 348,
+      "enclosingFn": "OpenSSLCryptoAdapter.formatSubject",
+      "expr": "subject.organizationalUnit",
+      "forcedValue": true,
+      "channels": [
+        "exportReturns"
+      ],
+      "testName": "OpenSSLCryptoAdapter > Certificate Operations > creates a self-signed certificate",
+      "diffDetail": "exportReturns(OpenSSLCryptoAdapter.formatSubject: \"/C=US/O=Test Org/CN=test.device.local\" => \"/C=US/O=Test Org/OU=undefined/CN=test.device.local\")"
+    },
+    {
+      "file": "src/repos/cert.repo.ts",
+      "line": 488,
+      "enclosingFn": "CertificateRepository.mapToCertificate",
+      "expr": "cert.revokedAt",
+      "forcedValue": false,
+      "channels": [
+        "exportReturns"
+      ],
+      "testName": "CertificateRepository Integration Tests > findRevoked > should query revoked certificates - REQ-CERT-006",
+      "diffDetail": "exportReturns(CertificateRepository.mapToCertificate: {\"certificateSerialNumber\":\"ABC123\",\"deviceId\":\"\",\"deviceSerialNumber\":\"\",\" => {\"certificateSerialNumber\":\"ABC123\",\"deviceId\":\"\",\"deviceSerialNumber\":\"\",\")"
+    },
+    {
+      "file": "src/repos/cert.repo.ts",
+      "line": 488,
+      "enclosingFn": "CertificateRepository.mapToCertificate",
+      "expr": "cert.revokedAt",
+      "forcedValue": true,
+      "channels": [
+        "exportReturns"
+      ],
+      "testName": "CertificateRepository Integration Tests > findById > should query database by ID - REQ-CERT-001",
+      "diffDetail": "exportReturns(CertificateRepository.mapToCertificate: {\"certificateSerialNumber\":\"ABC123\",\"deviceId\":\"\",\"deviceSerialNumber\":\"\",\" => {\"certificateSerialNumber\":\"ABC123\",\"deviceId\":\"\",\"deviceSerialNumber\":\"\",\")"
+    },
+    {
+      "file": "src/repos/challenge.repo.ts",
+      "line": 182,
+      "enclosingFn": "ChallengeRepository.toDomainModel",
+      "expr": "dbChallenge.responseNonce",
+      "forcedValue": true,
+      "channels": [
+        "exportReturns"
+      ],
+      "testName": "ChallengeRepository Integration Tests with Prisma Mock > find > should query database by device serial - REQ-CHAL-002",
+      "diffDetail": "exportReturns(ChallengeRepository.toDomainModel: {\"createdAt\":\"[VOLATILE:string]\",\"deviceId\":\"device-1\",\"expiresAt\":\"[VOLATI => {\"createdAt\":\"[VOLATILE:string]\",\"deviceId\":\"device-1\",\"expiresAt\":\"[VOLATI)"
+    },
+    {
+      "file": "src/repos/device.repo.ts",
+      "line": 54,
+      "enclosingFn": "DeviceRepository.findBySerialNumber",
+      "expr": "pendingRequest",
+      "forcedValue": false,
+      "channels": [
+        "boundaryCalls",
+        "exportReturns",
+        "postStates"
+      ],
+      "testName": "DeviceRepository Unit Tests > Data integrity > should properly handle concurrent cache operations",
+      "diffDetail": "exportReturns(DeviceRepository.findBySerialNumber: {\"cellModuleId\":\"CM-001\",\"cellModuleNumber\":\"CMN-001\",\"createdAt\":\"[VOLATIL => {\"remoteUpdateable\":false,\"slotId\":\"CERT_FACTORY\",\"state\":\"IDLE\",\"type\":\"ce); boundaryCalls(DeviceRepository.dep1.delete: {\"args\":[\"device-repo:TEST-001\"],\"boundary\":\"DeviceRepository.dep1.delete\", => {\"args\":[\"TEST-001\"],\"boundary\":\"DeviceRepository.dep0.getDevice\",\"outcomeK); postStates(DeviceRepository.findBySerialNumber: {\"cacheKeyPrefix\":\"device-repo:\",\"cacheKeys\":{\"__set\":[\"device-re => {\"cacheKeyPrefix\":\"device-repo:\",\"cacheKeys\":{\"__set\":[\"device-re)"
+    },
+    {
+      "file": "src/repos/device.repo.ts",
+      "line": 121,
+      "enclosingFn": "DeviceRepository.invalidateCache",
+      "expr": "serialNumber",
+      "forcedValue": false,
+      "channels": [
+        "exportReturns",
+        "postStates"
+      ],
+      "testName": "DeviceRepository Unit Tests > invalidateCache > should invalidate specific device cache - REQ-DEVICE-010",
+      "diffDetail": "exportReturns(DeviceRepository.cacheKey: \"device-repo:TEST-001\" => undefined); postStates(DeviceRepository.cacheKey: {\"cacheKeyPrefix\":\"device-repo:\",\"cacheKeys\":{\"__set\":[\"device-re => {\"cacheKeyPrefix\":\"device-repo:\",\"cacheKeys\":{\"__set\":[]},\"cacheT)"
+    },
+    {
+      "file": "src/repos/device.repo.ts",
+      "line": 142,
+      "enclosingFn": "DeviceRepository.refreshCache",
+      "expr": "deviceIdentity",
+      "forcedValue": false,
+      "channels": [
+        "boundaryCalls",
+        "exportReturns",
+        "postStates"
+      ],
+      "testName": "DeviceRepository Unit Tests > refreshCache > should force reload device from API - REQ-DEVICE-011",
+      "diffDetail": "exportReturns(DeviceRepository.createSlot: {\"remoteUpdateable\":false,\"slotId\":\"CERT_FACTORY\",\"state\":\"IDLE\",\"type\":\"ce => undefined); boundaryCalls(DeviceRepository.dep1.set: {\"args\":[\"device-repo:TEST-001\",{\"cellModuleId\":\"CM-001\",\"cellModuleNumber\" => {\"args\":[\"device-repo:TEST-001\"],\"boundary\":\"DeviceRepository.dep1.get\",\"ou); postStates(DeviceRepository.createSlot: {\"cacheKeyPrefix\":\"device-repo:\",\"cacheKeys\":{\"__set\":[]},\"cacheT => {\"cacheKeyPrefix\":\"device-repo:\",\"cacheKeys\":{\"__set\":[]},\"cacheT)"
+    },
+    {
+      "file": "src/repos/provisioning-session.repo.ts",
+      "line": 136,
+      "enclosingFn": "ProvisioningSessionRepository.resetDisconnected",
+      "expr": "!this.disconnectBatch",
+      "forcedValue": true,
+      "channels": [
+        "exportReturns",
+        "inputMutations",
+        "postStates"
+      ],
+      "testName": "rechecks every ID after a failed disconnect transaction REQ-EXT-110",
+      "diffDetail": "exportReturns(ProvisioningSessionRepository.closeFailedSession: false => undefined); postStates(ProvisioningSessionRepository.closeFailedSession: {\"prisma\":{}} => {\"prisma\":{}}); inputMutations(1->2)"
+    },
+    {
+      "file": "src/repos/provisioning-session.repo.ts",
+      "line": 150,
+      "enclosingFn": "ProvisioningSessionRepository.retireLogons",
+      "expr": "ids.size === 1",
+      "forcedValue": true,
+      "channels": [
+        "exportReturns",
+        "postStates"
+      ],
+      "testName": "rechecks every ID after a failed disconnect transaction REQ-EXT-110",
+      "diffDetail": "exportReturns(ProvisioningSessionRepository.closeFailedSession: false => undefined); postStates(ProvisioningSessionRepository.closeFailedSession: {\"prisma\":{}} => {\"prisma\":{}})"
+    },
+    {
+      "file": "src/services/ca.service.ts",
+      "line": 437,
+      "enclosingFn": "CAService.getCACertificatePem",
+      "expr": "!this.supportedRoles.includes(role)",
+      "forcedValue": false,
+      "channels": [
+        "boundaryCalls"
+      ],
+      "testName": "CAService > Legacy Methods > should throw error for non-existent CA role in getCACertificatePem",
+      "diffDetail": "boundaryCalls(len 15->16)"
+    },
+    {
+      "file": "src/services/certificate-validation.service.ts",
+      "line": 91,
+      "enclosingFn": "CertificateValidationService.checkRevocationStatus",
+      "expr": "certificate.id && (await this.revocationListRepository.isRevoked(certificate.id))",
+      "forcedValue": false,
+      "channels": [
+        "boundaryCalls"
+      ],
+      "testName": "CertificateValidationService > Revocation Status Checking > should detect revoked certificate by ID",
+      "diffDetail": "boundaryCalls(len 1->3)"
+    },
+    {
+      "file": "src/services/challenge.service.ts",
+      "line": 43,
+      "enclosingFn": "ChallengeService.generateChallenge",
+      "expr": "existingChallenge",
+      "forcedValue": false,
+      "channels": [
+        "boundaryCalls",
+        "exportReturns",
+        "postStates"
+      ],
+      "testName": "ChallengeService Unit Tests > generateChallenge > should expire existing challenge before creating new one - REQ-CHAL-009",
+      "diffDetail": "exportReturns(ChallengeService.expireChallenge: undefined => \"5c4bb3edd03456fac799c3d40339eae6\"); boundaryCalls(ChallengeService.dep0.find: {\"args\":[\"DEVICE-001\"],\"boundary\":\"ChallengeService.dep0.find\",\"outcomeKind => {\"args\":[\"DEVICE-001\",{\"createdAt\":\"Date(2026-12-24T15:47:45.853Z)\",\"device); postStates(ChallengeService.expireChallenge: {\"challengeExpirationMinutes\":30,\"defaultRequiredFields\":[\"serial => {\"challengeExpirationMinutes\":30,\"defaultRequiredFields\":[\"serial)"
+    },
+    {
+      "file": "src/services/challenge.service.ts",
+      "line": 43,
+      "enclosingFn": "ChallengeService.generateChallenge",
+      "expr": "existingChallenge",
+      "forcedValue": true,
+      "channels": [
+        "boundaryCalls",
+        "exportReturns",
+        "postStates"
+      ],
+      "testName": "ChallengeService Unit Tests > generateChallenge > should generate a unique challenge with nonce - REQ-CHAL-001",
+      "diffDetail": "exportReturns(ChallengeService.generateNonce: \"[VOLATILE:string]\" => \"[VOLATILE:undefined]\"); boundaryCalls(ChallengeService.dep0.save: {\"args\":[\"DEVICE-001\",{\"createdAt\":\"[VOLATILE:string]\",\"deviceId\":\"device_D => {\"args\":[\"DEVICE-001\"],\"boundary\":\"ChallengeService.dep0.find\",\"outcomeKind); postStates(ChallengeService.generateNonce: {\"challengeExpirationMinutes\":30,\"defaultRequiredFields\":[\"serial => {\"challengeExpirationMinutes\":30,\"defaultRequiredFields\":[\"serial)"
+    },
+    {
+      "file": "src/services/challenge.service.ts",
+      "line": 132,
+      "enclosingFn": "ChallengeService.validateResponse",
+      "expr": "error instanceof Error",
+      "forcedValue": false,
+      "channels": [
+        "boundaryCalls"
+      ],
+      "testName": "ChallengeService Unit Tests > validateResponse > should handle validation errors gracefully - REQ-CHAL-003",
+      "diffDetail": "boundaryCalls(ChallengeService.dep0.save: {\"args\":[\"DEVICE-001\",{\"createdAt\":\"[VOLATILE:string]\",\"deviceId\":\"device_D => {\"args\":[\"DEVICE-001\",{\"createdAt\":\"[VOLATILE:string]\",\"deviceId\":\"device_D)"
+    },
+    {
+      "file": "src/services/provisioning.service.ts",
+      "line": 282,
+      "enclosingFn": "ProvisioningService.initiateProvisioning",
+      "expr": "broker",
+      "forcedValue": true,
+      "channels": [
+        "boundaryCalls"
+      ],
+      "testName": "ProvisioningService Unit Tests > initiateProvisioning > should initiate provisioning successfully - REQ-PROV-001",
+      "diffDetail": "boundaryCalls(ProvisioningService.dep5.logProvisioningEvent: {\"args\":[{\"actor\":\"pki-service\",\"deviceSerialNumber\":\"DEVICE-001\",\"eventTyp => {\"args\":[{\"actor\":\"pki-service\",\"deviceSerialNumber\":\"DEVICE-001\",\"eventTyp)"
+    },
+    {
+      "file": "src/services/provisioning.service.ts",
+      "line": 442,
+      "enclosingFn": "ProvisioningService.validateFactoryCertificate",
+      "expr": "deviceSerial",
+      "forcedValue": true,
+      "channels": [
+        "boundaryCalls"
+      ],
+      "testName": "ProvisioningService Unit Tests > validateFactoryCertificate > accepts only a valid leaf signed by the configured factory CA",
+      "diffDetail": "boundaryCalls(ProvisioningService.dep6.getCACertificatePem: {\"args\":[\"factory_ca\"],\"boundary\":\"ProvisioningService.dep6.getCACertificat => {\"args\":[{\"actor\":\"pki-service\",\"eventType\":\"factory_cert_validated\",\"metad)"
+    },
+    {
+      "file": "src/services/provisioning.service.ts",
+      "line": 469,
+      "enclosingFn": "ProvisioningService.commitChallengeTransition",
+      "expr": "!written",
+      "forcedValue": false,
+      "channels": [
+        "boundaryCalls"
+      ],
+      "testName": "ProvisioningService Unit Tests > issueChallenge > does not hold the serial on challenge cleanup after MQTT abort REQ-EXT-110",
+      "diffDetail": "boundaryCalls(len 2->3)"
+    },
+    {
+      "file": "src/services/pki.service.ts",
+      "line": 416,
+      "enclosingFn": "PKIService.handleMessage",
+      "expr": "packet?.retain || JSON.parse(messageBuffer.toString())?.available !== false",
+      "forcedValue": false,
+      "channels": [
+        "exportReturns",
+        "postStates"
+      ],
+      "testName": "ignores retained, online and invalid status REQ-EXT-91",
+      "diffDetail": "exportReturns(PKIService.handleMessage: undefined => \"A\"); postStates(PKIService.handleMessage: {\"auditLog\":{},\"caService\":{},\"certificateValidationService\":{},\" => {\"auditLog\":{},\"caService\":{},\"certificateValidationService\":{},\")"
+    },
+    {
+      "file": "src/services/pki.service.ts",
+      "line": 296,
+      "enclosingFn": "PKIService.start",
+      "expr": "packet.cmd === \"subscribe\"",
+      "forcedValue": true,
+      "channels": [
+        "postStates"
+      ],
+      "testName": "Persisted certificate revocation broadcast > waits for current grants and checks SQL without polling",
+      "diffDetail": "postStates(PKIService.getIsConnected: {\"caService\":{},\"certificateValidationService\":{},\"cleanups\":{\"__ => {\"caService\":{},\"certificateValidationService\":{},\"cleanups\":{\"__)"
+    },
+    {
+      "file": "src/services/pki.service.ts",
+      "line": 300,
+      "enclosingFn": "PKIService.start",
+      "expr": "packet.cmd === \"suback\" && packet.messageId === this.subscriptionId",
+      "forcedValue": true,
+      "channels": [
+        "postStates"
+      ],
+      "testName": "Persisted certificate revocation broadcast > waits for current grants and checks SQL without polling",
+      "diffDetail": "postStates(PKIService.getIsConnected: {\"caService\":{},\"certificateValidationService\":{},\"cleanups\":{\"__ => {\"caService\":{},\"certificateValidationService\":{},\"cleanups\":{\"__)"
+    }
+  ]
+}

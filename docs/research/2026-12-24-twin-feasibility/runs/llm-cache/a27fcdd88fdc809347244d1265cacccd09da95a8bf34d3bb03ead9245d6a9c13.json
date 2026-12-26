@@ -1,0 +1,10 @@
+{
+  "tag": "h3_12905_twin2",
+  "text": "```ts\n<<<<<<< SEARCH\nconst documentUrl = new URL(getMcpOAuthClientMetadataUrl());\n=======\nconst documentUrl = new URL(config.mcpOAuthClientMetadataUrl || getMcpOAuthClientMetadataUrl());\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nif (documentUrl.protocol !== \"https:\" && !isLoopbackHost(documentUrl)) {\n=======\nif (config.mcpOAuthClientMetadataUrl && documentUrl.protocol !== \"https:\" && !isLoopbackHost(documentUrl)) {\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nreturn `its URL ${documentUrl.href} is not HTTPS. Set ARCHESTRA_FRONTEND_URL to this instance's public HTTPS URL`;\n=======\nreturn `its URL ${documentUrl.href} is not HTTPS. Set ARCHESTRA_FRONTEND_URL to the public HTTPS URL of the MCP OAuth Client Metadata Document`;\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nclient_id: getMcpOAuthClientMetadataUrl(),\n=======\nclient_id: config.mcpOAuthClientMetadataUrl || getMcpOAuthClientMetadataUrl(),\n>>>>>>> REPLACE\n```",
+  "promptHash": "44dcd865c62fa1af409116d6dd7bc7612ad9e105e7196aafd885ddfb5f3a9ccb",
+  "responseHash": "dfe31ff6166f5966e1c2824acf3efe9aa4c0e1e87a9913515c537296a897a72e",
+  "ms": 106909,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 5159
+}

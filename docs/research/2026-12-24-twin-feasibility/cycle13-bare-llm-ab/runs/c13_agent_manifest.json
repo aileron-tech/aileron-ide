@@ -1,0 +1,90 @@
+{
+  "benchmark": "cycle13-bare-llm-ab",
+  "model": "flash",
+  "runs": [
+    {
+      "taskId": "t1",
+      "arm": "armA",
+      "workspace": "/tmp/c13-workspaces/t1/armA",
+      "conversationId": "8fe0d35a-ce00-494a-b315-cd9b0e2dd1c1",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/8fe0d35a-ce00-494a-b315-cd9b0e2dd1c1/.system_generated/logs/transcript.jsonl"
+    },
+    {
+      "taskId": "t2",
+      "arm": "armA",
+      "workspace": "/tmp/c13-workspaces/t2/armA",
+      "conversationId": "de5f3833-9aa3-4b14-adc0-25f1ee05c9be",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/de5f3833-9aa3-4b14-adc0-25f1ee05c9be/.system_generated/logs/transcript.jsonl"
+    },
+    {
+      "taskId": "t3",
+      "arm": "armA",
+      "workspace": "/tmp/c13-workspaces/t3/armA",
+      "conversationId": "df412324-a869-4d07-add9-3b1471488e1b",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/df412324-a869-4d07-add9-3b1471488e1b/.system_generated/logs/transcript.jsonl"
+    },
+    {
+      "taskId": "t4",
+      "arm": "armA",
+      "workspace": "/tmp/c13-workspaces/t4/armA",
+      "conversationId": "4fd92997-68f4-456f-8ad1-39d1fec178e3",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/4fd92997-68f4-456f-8ad1-39d1fec178e3/.system_generated/logs/transcript.jsonl"
+    },
+    {
+      "taskId": "t5",
+      "arm": "armA",
+      "workspace": "/tmp/c13-workspaces/t5/armA",
+      "conversationId": "8c1d8412-7534-405d-b2b0-318c7e78011f",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/8c1d8412-7534-405d-b2b0-318c7e78011f/.system_generated/logs/transcript.jsonl"
+    },
+    {
+      "taskId": "t6",
+      "arm": "armA",
+      "workspace": "/tmp/c13-workspaces/t6/armA",
+      "conversationId": "8d012f90-6220-4506-bc0c-b82583ea3f2d",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/8d012f90-6220-4506-bc0c-b82583ea3f2d/.system_generated/logs/transcript.jsonl"
+    },
+    {
+      "taskId": "t1",
+      "arm": "armB",
+      "workspace": "/tmp/c13-workspaces/t1/armB",
+      "conversationId": "0cf1211c-c64c-4737-b6a8-9f4f67e8ff91",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/0cf1211c-c64c-4737-b6a8-9f4f67e8ff91/.system_generated/logs/transcript.jsonl"
+    },
+    {
+      "taskId": "t2",
+      "arm": "armB",
+      "workspace": "/tmp/c13-workspaces/t2/armB",
+      "conversationId": "e2212fde-e952-42a6-8455-627bdf8b6fc3",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/e2212fde-e952-42a6-8455-627bdf8b6fc3/.system_generated/logs/transcript.jsonl"
+    },
+    {
+      "taskId": "t3",
+      "arm": "armB",
+      "workspace": "/tmp/c13-workspaces/t3/armB",
+      "conversationId": "95edf2cc-d6cb-4750-89a1-6c30f32fe714",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/95edf2cc-d6cb-4750-89a1-6c30f32fe714/.system_generated/logs/transcript.jsonl"
+    },
+    {
+      "taskId": "t4",
+      "arm": "armB",
+      "workspace": "/tmp/c13-workspaces/t4/armB",
+      "conversationId": "55d0a022-637f-4753-a0b5-05d9f606e6fe",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/55d0a022-637f-4753-a0b5-05d9f606e6fe/.system_generated/logs/transcript.jsonl"
+    },
+    {
+      "taskId": "t5",
+      "arm": "armB",
+      "workspace": "/tmp/c13-workspaces/t5/armB",
+      "conversationId": "ff77825e-fbfa-40e3-913e-baf94950cbe6",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/ff77825e-fbfa-40e3-913e-baf94950cbe6/.system_generated/logs/transcript.jsonl"
+    },
+    {
+      "taskId": "t6",
+      "arm": "armB",
+      "workspace": "/tmp/c13-workspaces/t6/armB",
+      "conversationId": "f0596d5c-6d0b-41aa-bb58-07663e88e54b",
+      "transcriptPath": "<home>/.gemini/antigravity/brain/f0596d5c-6d0b-41aa-bb58-07663e88e54b/.system_generated/logs/transcript.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "workloadA_expectationEvolution": {
+    "requirementsEvaluated": 58,
+    "baselineExecutions": 58,
+    "twinExecutions": 0,
+    "twinCacheHits": 58,
+    "baselineMs": 9988.53,
+    "twinMs": 177.25,
+    "speedupFactor": 56.4,
+    "baselineCorrect": 58,
+    "twinCorrect": 58,
+    "twinStaleApprovals": 0
+  },
+  "workloadB_multiComponentEdits": {
+    "editsReplayed": 26,
+    "editBreakdown": {
+      "commentDoc": 12,
+      "siblingUnexercisedFn": 8,
+      "hotFnMutation": 6
+    },
+    "fullSuiteBaselineRuns": 156,
+    "fullSuiteBaselineMs": 29333.11,
+    "fileLevelBaselineRuns": 26,
+    "fileLevelBaselineMs": 4670.3,
+    "twinSandboxRuns": 6,
+    "twinMs": 1963.9,
+    "speedupVsFullSuite": 14.94,
+    "speedupVsFileLevelBaseline": 2.38,
+    "probesReused": 1025,
+    "probesRerun": 41,
+    "totalRealChanges": 33,
+    "twinMissedRegressions": 0
+  }
+}

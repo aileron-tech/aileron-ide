@@ -1,0 +1,380 @@
+{
+  "summary": {
+    "all": {
+      "baseline": {
+        "cases": 6,
+        "executableCandidates": 6,
+        "solved": 0,
+        "fixPassed": 0,
+        "fixTotal": 21,
+        "preservePassed": 15,
+        "preserveTotal": 20
+      },
+      "twin": {
+        "cases": 6,
+        "executableCandidates": 6,
+        "solved": 0,
+        "fixPassed": 0,
+        "fixTotal": 21,
+        "preservePassed": 15,
+        "preserveTotal": 20
+      }
+    },
+    "dev": {
+      "baseline": {
+        "cases": 3,
+        "executableCandidates": 3,
+        "solved": 0,
+        "fixPassed": 0,
+        "fixTotal": 15,
+        "preservePassed": 9,
+        "preserveTotal": 11
+      },
+      "twin": {
+        "cases": 3,
+        "executableCandidates": 3,
+        "solved": 0,
+        "fixPassed": 0,
+        "fixTotal": 15,
+        "preservePassed": 11,
+        "preserveTotal": 11
+      }
+    },
+    "blind": {
+      "baseline": {
+        "cases": 3,
+        "executableCandidates": 3,
+        "solved": 0,
+        "fixPassed": 0,
+        "fixTotal": 6,
+        "preservePassed": 6,
+        "preserveTotal": 9
+      },
+      "twin": {
+        "cases": 3,
+        "executableCandidates": 3,
+        "solved": 0,
+        "fixPassed": 0,
+        "fixTotal": 6,
+        "preservePassed": 4,
+        "preserveTotal": 9
+      }
+    }
+  },
+  "perCase": [
+    {
+      "id": 5433,
+      "split": "dev",
+      "title": "bug(drizzle-migration-linter): add-validating-constraint misses constraints without explicit CONSTRAINT keyword",
+      "baseline": {
+        "calls": 2,
+        "llmMs": 261974,
+        "call1Applied": true,
+        "finalApplied": true,
+        "grade": {
+          "applied": true,
+          "syntaxOk": true,
+          "fixPassed": 0,
+          "fixTotal": 4,
+          "preservePassed": 6,
+          "preserveTotal": 6,
+          "solved": false,
+          "failedLabels": [
+            "fix:inline fk",
+            "fix:inline check",
+            "fix:multiline lowercase",
+            "fix:multi statement"
+          ]
+        }
+      },
+      "twin": {
+        "calls": 2,
+        "llmMs": 159260,
+        "localizedFunctions": [
+          "lintMigrationSql",
+          "stripSqlComments",
+          "hasAllowBreakingMarker"
+        ],
+        "call1Applied": true,
+        "finalApplied": true,
+        "grade": {
+          "applied": true,
+          "syntaxOk": true,
+          "fixPassed": 0,
+          "fixTotal": 4,
+          "preservePassed": 6,
+          "preserveTotal": 6,
+          "solved": false,
+          "failedLabels": [
+            "fix:inline fk",
+            "fix:inline check",
+            "fix:multiline lowercase",
+            "fix:multi statement"
+          ]
+        }
+      }
+    },
+    {
+      "id": 6537,
+      "split": "dev",
+      "title": "Bug: Agent skills can't be run in Claude Code because of whitespaces in names",
+      "baseline": {
+        "calls": 2,
+        "llmMs": 185190,
+        "call1Applied": true,
+        "finalApplied": true,
+        "grade": {
+          "applied": true,
+          "syntaxOk": true,
+          "fixPassed": 0,
+          "fixTotal": 4,
+          "preservePassed": 3,
+          "preserveTotal": 3,
+          "solved": false,
+          "failedLabels": [
+            "fix:two words",
+            "fix:three words",
+            "fix:multiple spaces",
+            "fix:two independent skills"
+          ]
+        }
+      },
+      "twin": {
+        "calls": 2,
+        "llmMs": 260525,
+        "localizedFunctions": [
+          "computeLayout",
+          "buildSkillMarkdown",
+          "textFile"
+        ],
+        "call1Applied": true,
+        "finalApplied": true,
+        "grade": {
+          "applied": true,
+          "syntaxOk": true,
+          "fixPassed": 0,
+          "fixTotal": 4,
+          "preservePassed": 3,
+          "preserveTotal": 3,
+          "solved": false,
+          "failedLabels": [
+            "fix:two words",
+            "fix:three words",
+            "fix:multiple spaces",
+            "fix:two independent skills"
+          ]
+        }
+      }
+    },
+    {
+      "id": 12907,
+      "split": "dev",
+      "title": "The Notion connector drops tables, link URLs, bookmarks and database properties without a notice",
+      "baseline": {
+        "calls": 2,
+        "llmMs": 263592,
+        "call1Applied": true,
+        "finalApplied": true,
+        "grade": {
+          "applied": true,
+          "syntaxOk": true,
+          "fixPassed": 0,
+          "fixTotal": 7,
+          "preservePassed": 0,
+          "preserveTotal": 2,
+          "solved": false,
+          "failedLabels": [
+            "fix:table",
+            "fix:hyperlink",
+            "fix:bookmark",
+            "fix:caption",
+            "fix:status and date",
+            "fix:nested",
+            "fix:unsupported warns",
+            "preserve:ordinary text",
+            "preserve:unchanged checkpoint"
+          ]
+        }
+      },
+      "twin": {
+        "calls": 2,
+        "llmMs": 140423,
+        "localizedFunctions": [
+          "NotionConnector.syncSpecificPages",
+          "NotionConnector.fetchPageContent",
+          "NotionConnector.fetchPage"
+        ],
+        "call1Applied": true,
+        "finalApplied": true,
+        "grade": {
+          "applied": true,
+          "syntaxOk": true,
+          "fixPassed": 0,
+          "fixTotal": 7,
+          "preservePassed": 2,
+          "preserveTotal": 2,
+          "solved": false,
+          "failedLabels": [
+            "fix:table",
+            "fix:hyperlink",
+            "fix:bookmark",
+            "fix:caption",
+            "fix:status and date",
+            "fix:nested",
+            "fix:unsupported warns"
+          ]
+        }
+      }
+    },
+    {
+      "id": 12908,
+      "split": "blind",
+      "title": "OAuth sign-in fails for a remote MCP server whose URL has a query string",
+      "baseline": {
+        "calls": 2,
+        "llmMs": 134825,
+        "call1Applied": true,
+        "finalApplied": true,
+        "grade": {
+          "applied": true,
+          "syntaxOk": true,
+          "fixPassed": 0,
+          "fixTotal": 2,
+          "preservePassed": 3,
+          "preserveTotal": 4,
+          "solved": false,
+          "failedLabels": [
+            "fix:query string matches origin+path resource",
+            "fix:query string with trailing slash",
+            "preserve:preserve root fallback when path-aware returns 404"
+          ]
+        }
+      },
+      "twin": {
+        "calls": 2,
+        "llmMs": 217442,
+        "localizedFunctions": [
+          "discoverOAuthResourceMetadata"
+        ],
+        "call1Applied": true,
+        "finalApplied": true,
+        "grade": {
+          "applied": true,
+          "syntaxOk": true,
+          "fixPassed": 0,
+          "fixTotal": 2,
+          "preservePassed": 3,
+          "preserveTotal": 4,
+          "solved": false,
+          "failedLabels": [
+            "fix:query string matches origin+path resource",
+            "fix:query string with trailing slash",
+            "preserve:preserve root fallback when path-aware returns 404"
+          ]
+        }
+      }
+    },
+    {
+      "id": 12903,
+      "split": "blind",
+      "title": "The chat tool-result cap cuts the citation instruction and the lowest hits from a knowledge search",
+      "baseline": {
+        "calls": 2,
+        "llmMs": 248297,
+        "call1Applied": true,
+        "finalApplied": true,
+        "grade": {
+          "applied": true,
+          "syntaxOk": true,
+          "fixPassed": 0,
+          "fixTotal": 2,
+          "preservePassed": 0,
+          "preserveTotal": 2,
+          "solved": false,
+          "failedLabels": [
+            "fix:large KB result keeps citationInstruction and valid JSON within 32KiB",
+            "fix:large KB result with sandbox path and suffix",
+            "preserve:preserve plain non-JSON large text capping",
+            "preserve:preserve plain text without path"
+          ]
+        }
+      },
+      "twin": {
+        "calls": 2,
+        "llmMs": 278444,
+        "localizedFunctions": [
+          "capToolResultText",
+          "sliceUtf8",
+          "utf8Length"
+        ],
+        "call1Applied": true,
+        "finalApplied": true,
+        "grade": {
+          "applied": true,
+          "syntaxOk": true,
+          "fixPassed": 0,
+          "fixTotal": 2,
+          "preservePassed": 0,
+          "preserveTotal": 2,
+          "solved": false,
+          "failedLabels": [
+            "fix:large KB result keeps citationInstruction and valid JSON within 32KiB",
+            "fix:large KB result with sandbox path and suffix",
+            "preserve:preserve plain non-JSON large text capping",
+            "preserve:preserve plain text without path"
+          ]
+        }
+      }
+    },
+    {
+      "id": 12905,
+      "split": "blind",
+      "title": "An instance in a private network cannot point remote MCP sign-in at a public copy of its client metadata document",
+      "baseline": {
+        "calls": 1,
+        "llmMs": 92628,
+        "call1Applied": true,
+        "finalApplied": true,
+        "grade": {
+          "applied": true,
+          "syntaxOk": true,
+          "fixPassed": 0,
+          "fixTotal": 2,
+          "preservePassed": 3,
+          "preserveTotal": 3,
+          "solved": false,
+          "failedLabels": [
+            "fix:public override enables CIMD on private HTTP frontend",
+            "fix:non-HTTPS override still rejected"
+          ]
+        }
+      },
+      "twin": {
+        "calls": 2,
+        "llmMs": 241982,
+        "localizedFunctions": [
+          "getMcpOAuthClientMetadataUnavailableReason",
+          "resolveInstanceBrandName",
+          "buildMcpOAuthClientMetadataDocument"
+        ],
+        "call1Applied": true,
+        "finalApplied": true,
+        "grade": {
+          "applied": true,
+          "syntaxOk": true,
+          "fixPassed": 0,
+          "fixTotal": 2,
+          "preservePassed": 1,
+          "preserveTotal": 3,
+          "solved": false,
+          "failedLabels": [
+            "fix:public override enables CIMD on private HTTP frontend",
+            "fix:non-HTTPS override still rejected",
+            "preserve:preserve default behavior when override unset (HTTPS)",
+            "preserve:preserve default localhost loopback allowance when override unset"
+          ]
+        }
+      }
+    }
+  ]
+}

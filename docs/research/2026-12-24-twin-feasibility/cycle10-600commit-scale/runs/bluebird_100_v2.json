@@ -1,0 +1,2424 @@
+{
+  "repo": "bluebird",
+  "repoPath": "<home>/src/bluebird",
+  "headSha": "f05a11ad08f6de585a7912f1155132deb2334ec7",
+  "language": "js",
+  "filter": {
+    "nonMergeOnly": true,
+    "minFiles": 1,
+    "maxFiles": 10,
+    "limitRequested": 100,
+    "commitsSelected": 100,
+    "nonMergeCommitsScanned": 284,
+    "perCommitTimeoutMs": 15000,
+    "concurrency": 4
+  },
+  "summary": {
+    "totalCommits": 100,
+    "totalDiverged": 32,
+    "totalDivergedPct": 32,
+    "totalErrors": 0,
+    "errorRatePct": 0,
+    "totalProcsCompared": 3995,
+    "totalDivergedProcs": 144,
+    "auditResolvedTotal": 0,
+    "auditAddedTotal": 0,
+    "latencyMs": {
+      "p50": 2020.95,
+      "p95": 4483.47,
+      "max": 5801.7,
+      "totalWallMs": 91380.72
+    },
+    "byClass": {
+      "bugfix": {
+        "total": 46,
+        "diverged": 17,
+        "divergedPct": 36.96,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 0
+      },
+      "refactor_chore": {
+        "total": 0,
+        "diverged": 0,
+        "divergedPct": 0,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 0
+      },
+      "feature": {
+        "total": 12,
+        "diverged": 2,
+        "divergedPct": 16.67,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 0
+      },
+      "other": {
+        "total": 42,
+        "diverged": 13,
+        "divergedPct": 30.95,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 0
+      }
+    }
+  },
+  "commits": [
+    {
+      "sha": "053d02ef3538708f3679705588d8319ca56c6b88",
+      "date": "2017-03-03",
+      "subject": "add tapCatch (#1220)",
+      "commitClass": "feature",
+      "filesChanged": 2,
+      "changedFiles": [
+        "src/finally.js",
+        "src/promise.js"
+      ],
+      "addedLines": 38,
+      "deletedLines": 3,
+      "procsCompared": 67,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1542.53,
+      "error": null
+    },
+    {
+      "sha": "6bdc24368bb5496ff43e456b1f26baf647adc89c",
+      "date": "2017-03-03",
+      "subject": "fixes #1320",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/promise.js"
+      ],
+      "addedLines": 9,
+      "deletedLines": 7,
+      "procsCompared": 57,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "postState"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1379.68,
+      "error": null
+    },
+    {
+      "sha": "c5b3ef3c74c36d0d1fe80c236849e6df3e887efa",
+      "date": "2017-03-03",
+      "subject": "fixes #1338",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "src/constants.js",
+        "src/promise_array.js",
+        "src/props.js"
+      ],
+      "addedLines": 3,
+      "deletedLines": 1,
+      "procsCompared": 23,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1145.82,
+      "error": null
+    },
+    {
+      "sha": "901a56361444ab761031be020040770698048bf6",
+      "date": "2017-03-03",
+      "subject": "Reword the catch predicate TypeError message for clarity (#1350)",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/promise.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 2,
+      "procsCompared": 57,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1376.46,
+      "error": null
+    },
+    {
+      "sha": "0566325cf1001ea4d4de4554a952a93eeef4c447",
+      "date": "2017-01-27",
+      "subject": "Fixed #1314:  yielding a function should not call the function (#1315)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/generators.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 13,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1102.32,
+      "error": null
+    },
+    {
+      "sha": "51aabb4e5412c82ded0d92692cc899e02e0f334d",
+      "date": "2017-01-02",
+      "subject": "Fix bad indentation in mutation observer scheduler (#1282)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/schedule.js"
+      ],
+      "addedLines": 4,
+      "deletedLines": 4,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 843.72,
+      "error": null
+    },
+    {
+      "sha": "c4b2a6e9de029690bb48b4cc1d4c7b84a92c36ab",
+      "date": "2016-12-29",
+      "subject": "fixed streamline benchmarks (#1233)",
+      "commitClass": "bugfix",
+      "filesChanged": 6,
+      "changedFiles": [
+        "benchmark/doxbee-sequential-errors/streamline-callbacks.js",
+        "benchmark/doxbee-sequential-errors/streamline-generators.js",
+        "benchmark/doxbee-sequential/streamline-callbacks.js",
+        "benchmark/doxbee-sequential/streamline-generators.js",
+        "benchmark/madeup-parallel/streamline-callbacks.js",
+        "benchmark/madeup-parallel/streamline-generators.js"
+      ],
+      "addedLines": 362,
+      "deletedLines": 185,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1178.09,
+      "error": null
+    },
+    {
+      "sha": "ac381051cd26a6d1b735d9f8a239710f68a899c4",
+      "date": "2016-12-21",
+      "subject": "fix getting env variables (#1296)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/util.js"
+      ],
+      "addedLines": 6,
+      "deletedLines": 2,
+      "procsCompared": 26,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1022.76,
+      "error": null
+    },
+    {
+      "sha": "d7a75febd48cac4495adf443cb857c8b4aea4660",
+      "date": "2016-10-31",
+      "subject": "Use var",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "tools/job-runner/job-runner.js",
+        "tools/mocha_runner.js"
+      ],
+      "addedLines": 3,
+      "deletedLines": 3,
+      "procsCompared": 26,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 1,
+      "auditAfterCount": 1,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1562.81,
+      "error": null
+    },
+    {
+      "sha": "92a84fa2e3f7003a3fbb9d023ad93b26497a71d2",
+      "date": "2016-10-31",
+      "subject": "Remove more dead code",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "tools/utils.js"
+      ],
+      "addedLines": 0,
+      "deletedLines": 2,
+      "procsCompared": 8,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1153,
+      "error": null
+    },
+    {
+      "sha": "e91d18bcb751c85481732b2b410569e6814d27cf",
+      "date": "2016-10-31",
+      "subject": "Remove dead code",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "src/async.js",
+        "src/queue.js"
+      ],
+      "addedLines": 0,
+      "deletedLines": 23,
+      "procsCompared": 24,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1461.28,
+      "error": null
+    },
+    {
+      "sha": "fdd44ee3af6d4fc2570a0f877ca82805a477c6b8",
+      "date": "2016-12-05",
+      "subject": "Don't drop SyntaxError context for longStackTraces",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 2,
+      "procsCompared": 57,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2092.44,
+      "error": null
+    },
+    {
+      "sha": "53dda7ba1ac9fd646f7d094f93a911cdb1f72b46",
+      "date": "2016-09-29",
+      "subject": "Fix Lie and Davy in doxbee-errors (#1248)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "benchmark/doxbee-sequential-errors/promises-calvinmetcalf-lie.js",
+        "benchmark/doxbee-sequential-errors/promises-lvivski-davy.js"
+      ],
+      "addedLines": 3,
+      "deletedLines": 4,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1584.59,
+      "error": null
+    },
+    {
+      "sha": "b080bb98fb920186b32ec29cfc48e61c40466897",
+      "date": "2016-09-20",
+      "subject": "relax directory check (#1240)",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "tools/build.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 2,
+      "procsCompared": 8,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1981.72,
+      "error": null
+    },
+    {
+      "sha": "a89fc9f5b5a6f4ea6ef9f5768735b66b25608f26",
+      "date": "2016-09-02",
+      "subject": "Added 'Bluebird library' return value to Promise.config",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 57,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3077.74,
+      "error": null
+    },
+    {
+      "sha": "3a39c11ab77299a163e9504e77f498118d0c3263",
+      "date": "2016-08-31",
+      "subject": "`.map` callback called async (closes #1148)",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/map.js"
+      ],
+      "addedLines": 6,
+      "deletedLines": 1,
+      "procsCompared": 8,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2142.8,
+      "error": null
+    },
+    {
+      "sha": "5cdab2c634d41d9807e9e02b90c3c1e2051204ac",
+      "date": "2016-08-31",
+      "subject": "Fixes #1217",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/util.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 21,
+      "procsCompared": 26,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2739.18,
+      "error": null
+    },
+    {
+      "sha": "d571cc9c546d0cf8fa806b9996587cd2a58c567b",
+      "date": "2016-08-29",
+      "subject": "Fix benchmark parallel in Node 6",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "benchmark/lib/dummy.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 2,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2420.24,
+      "error": null
+    },
+    {
+      "sha": "6daea95c9b04755246bb103e39cb5446634737b2",
+      "date": "2016-08-29",
+      "subject": "Update reduce.js",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/reduce.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 14,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3103.8,
+      "error": null
+    },
+    {
+      "sha": "b26b205f1551e4c89651b279aeb54c6e5ae3e86c",
+      "date": "2016-08-29",
+      "subject": "Don't allocate an additional array in Promise.each",
+      "commitClass": "other",
+      "filesChanged": 3,
+      "changedFiles": [
+        "src/each.js",
+        "src/map.js",
+        "src/reduce.js"
+      ],
+      "addedLines": 19,
+      "deletedLines": 9,
+      "procsCompared": 26,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3776.84,
+      "error": null
+    },
+    {
+      "sha": "5a381ab3948ff55eb3b82c377d8ee997c5a70566",
+      "date": "2016-08-29",
+      "subject": "Support cordova apps in scheduler code",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/schedule.js"
+      ],
+      "addedLines": 3,
+      "deletedLines": 2,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2568.43,
+      "error": null
+    },
+    {
+      "sha": "1e3502f3195ea4243f9c4f8ac200eb68e97fb515",
+      "date": "2016-08-27",
+      "subject": "FF < 48 does not have CustomEvent in workers.",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 12,
+      "deletedLines": 0,
+      "procsCompared": 57,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3588.06,
+      "error": null
+    },
+    {
+      "sha": "0e261ebb0cbf118d2c030c997f92f53693d44e28",
+      "date": "2016-08-27",
+      "subject": "Add a test for global events in a worker.",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "tools/browser_test_generator.js"
+      ],
+      "addedLines": 10,
+      "deletedLines": 3,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1888.89,
+      "error": null
+    },
+    {
+      "sha": "dd2f3dda1c1e1f154ae544242fdd3eb4d798b71e",
+      "date": "2016-08-27",
+      "subject": "Set cancelable property on CustomEvent.",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 1,
+      "procsCompared": 57,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2846.31,
+      "error": null
+    },
+    {
+      "sha": "18aed02950ae42bee92063a9c437658d69158d26",
+      "date": "2016-08-26",
+      "subject": "remove pointless assignment",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/util.js"
+      ],
+      "addedLines": 0,
+      "deletedLines": 1,
+      "procsCompared": 27,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2050.83,
+      "error": null
+    },
+    {
+      "sha": "40ed56c31922e558ea2f129996ab15d5cf507b84",
+      "date": "2016-08-26",
+      "subject": "Fixes #1125",
+      "commitClass": "bugfix",
+      "filesChanged": 6,
+      "changedFiles": [
+        "src/debuggability.js",
+        "src/join.js",
+        "src/map.js",
+        "src/promise.js",
+        "src/reduce.js",
+        "src/util.js"
+      ],
+      "addedLines": 40,
+      "deletedLines": 11,
+      "procsCompared": 162,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 5801.7,
+      "error": null
+    },
+    {
+      "sha": "e20acac5efdb0be954b20ee93eb99723445b6ce2",
+      "date": "2016-08-26",
+      "subject": "Fixes #1153",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "src/join.js",
+        "src/promise.js"
+      ],
+      "addedLines": 32,
+      "deletedLines": 13,
+      "procsCompared": 58,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3262.03,
+      "error": null
+    },
+    {
+      "sha": "57e53bbb55ce3be1bc06309f19cd599cbe725c85",
+      "date": "2016-08-26",
+      "subject": "remove unused function reference",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "src/direct_resolve.js",
+        "src/promise.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 2,
+      "procsCompared": 61,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3276.72,
+      "error": null
+    },
+    {
+      "sha": "288aa285fe61d4a9c360253eb5cbb66d04a81c62",
+      "date": "2016-08-26",
+      "subject": "Fixes #1209",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 3,
+      "deletedLines": 1,
+      "procsCompared": 57,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2641.9,
+      "error": null
+    },
+    {
+      "sha": "11ec01fa60254a5284d9163743d3e21c883dfe2a",
+      "date": "2016-08-26",
+      "subject": "Fixes #1210",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/direct_resolve.js"
+      ],
+      "addedLines": 0,
+      "deletedLines": 3,
+      "procsCompared": 4,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1392.04,
+      "error": null
+    },
+    {
+      "sha": "c644ac40de91c34b50fda8d66e2a83ff1e18d63d",
+      "date": "2016-08-25",
+      "subject": "Fixes #1205",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 36,
+      "deletedLines": 1,
+      "procsCompared": 57,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2423.39,
+      "error": null
+    },
+    {
+      "sha": "397704853325b84cbe8ac4b779b354cc421f45b9",
+      "date": "2016-08-24",
+      "subject": "update version dynamically",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "src/promise.js",
+        "tools/build.js"
+      ],
+      "addedLines": 7,
+      "deletedLines": 4,
+      "procsCompared": 65,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3103.27,
+      "error": null
+    },
+    {
+      "sha": "a191fb17f7ac95fcae211ed03e746e5a6944f7b0",
+      "date": "2016-08-24",
+      "subject": "Add link to unhandled warning docs",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 57,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2292.32,
+      "error": null
+    },
+    {
+      "sha": "e9406d915d88ab5bc912b06bc98da894240bc618",
+      "date": "2016-08-05",
+      "subject": "fixed Promise.delay() not capturing long stack trace",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/timers.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 6,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1448.82,
+      "error": null
+    },
+    {
+      "sha": "0b0509d19989b600c87575c55142a5788e1c1cad",
+      "date": "2016-08-24",
+      "subject": "Fixes #1186",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "src/direct_resolve.js",
+        "src/promise.js"
+      ],
+      "addedLines": 5,
+      "deletedLines": 2,
+      "procsCompared": 61,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2834.2,
+      "error": null
+    },
+    {
+      "sha": "530443c451cb3f89aa4d37a493e11f2396217505",
+      "date": "2016-08-24",
+      "subject": "Fixes #1192",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/schedule.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 1,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1365.34,
+      "error": null
+    },
+    {
+      "sha": "e820d8a7a592179519323ca533280f011a43d27b",
+      "date": "2016-08-08",
+      "subject": "Fixes #1190",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 18,
+      "deletedLines": 8,
+      "procsCompared": 57,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2282.09,
+      "error": null
+    },
+    {
+      "sha": "77f77116c16893d7326a51ec5b9bb7b800716ea7",
+      "date": "2016-08-24",
+      "subject": "fixes #1187",
+      "commitClass": "bugfix",
+      "filesChanged": 7,
+      "changedFiles": [
+        "src/cancel.js",
+        "src/constants.js",
+        "src/debuggability.js",
+        "src/finally.js",
+        "src/promise.js",
+        "src/promise_array.js",
+        "src/synchronous_inspection.js"
+      ],
+      "addedLines": 32,
+      "deletedLines": 16,
+      "procsCompared": 162,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 4947.7,
+      "error": null
+    },
+    {
+      "sha": "5e597e03021f7d2e8ef34d18d0b480ceea594f31",
+      "date": "2016-07-28",
+      "subject": "Ensure Promise.coroutine always handles yielded Promises asynchronously",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/generators.js"
+      ],
+      "addedLines": 6,
+      "deletedLines": 2,
+      "procsCompared": 13,
+      "divergedProcs": 4,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1764.08,
+      "error": null
+    },
+    {
+      "sha": "297a8f6bfc803100eb7d44b253037369cba2506e",
+      "date": "2016-07-05",
+      "subject": "wrote error prefix on a new line",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/promise.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 1,
+      "procsCompared": 56,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2650.35,
+      "error": null
+    },
+    {
+      "sha": "c07e00f151346d041dddf521d7369dd6b1362604",
+      "date": "2016-07-05",
+      "subject": "added an origin of error to the catch statement",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/promise.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 56,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2620.08,
+      "error": null
+    },
+    {
+      "sha": "e073a2da1ad3c27efcd612044948cf713b6c46fe",
+      "date": "2016-06-24",
+      "subject": "Repeated subexpression in ast_passes.js",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "tools/ast_passes.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 2,
+      "procsCompared": 27,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1891.12,
+      "error": null
+    },
+    {
+      "sha": "317cb5152f0ccec63327368f6b13c94f1677c256",
+      "date": "2016-06-17",
+      "subject": "run long stack traces and newLibraryCopy in separate processes",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "tools/test.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 8,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1643.37,
+      "error": null
+    },
+    {
+      "sha": "40e4e6e11a98645be00eff424685812e978d3adf",
+      "date": "2016-06-17",
+      "subject": "getNewLibraryCopy method",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/promise.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 0,
+      "procsCompared": 56,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2671.39,
+      "error": null
+    },
+    {
+      "sha": "5767bf692ad4924ad04f1f94962c0a14306342b6",
+      "date": "2016-05-17",
+      "subject": "fixes #1042",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/promise.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 56,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2742.7,
+      "error": null
+    },
+    {
+      "sha": "789eb82c3367e1e8130f56b33c638b9ad3fe42f9",
+      "date": "2016-05-17",
+      "subject": "fixes #1099",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/using.js"
+      ],
+      "addedLines": 3,
+      "deletedLines": 2,
+      "procsCompared": 21,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1622.6,
+      "error": null
+    },
+    {
+      "sha": "08be9786950461dad04d3cb6e3a7a7912e393ed5",
+      "date": "2016-05-17",
+      "subject": "fixes #1104",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/thenables.js"
+      ],
+      "addedLines": 5,
+      "deletedLines": 1,
+      "procsCompared": 7,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1566.31,
+      "error": null
+    },
+    {
+      "sha": "55086fa67095f2b6eb1dc19136c49e2404c56aa8",
+      "date": "2016-05-17",
+      "subject": "fixes #1097",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/map.js"
+      ],
+      "addedLines": 16,
+      "deletedLines": 3,
+      "procsCompared": 8,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1569.22,
+      "error": null
+    },
+    {
+      "sha": "6076101cd0d72999db4e6ac47ca95163fb1a09c4",
+      "date": "2016-05-16",
+      "subject": "remove unused variables",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "benchmark/performance.js"
+      ],
+      "addedLines": 0,
+      "deletedLines": 4,
+      "procsCompared": 3,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1412.35,
+      "error": null
+    },
+    {
+      "sha": "b8e580c52504457f618018c5e434abb72548a3b8",
+      "date": "2016-04-12",
+      "subject": "Fixes #1022",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "src/schedule.js",
+        "src/util.js"
+      ],
+      "addedLines": 30,
+      "deletedLines": 12,
+      "procsCompared": 25,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1745.6,
+      "error": null
+    },
+    {
+      "sha": "f2a58f89c5145e7a2a8d34301e6d50ea55eb7333",
+      "date": "2016-04-12",
+      "subject": "Fixes #1023",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "src/async.js",
+        "src/promise.js"
+      ],
+      "addedLines": 14,
+      "deletedLines": 3,
+      "procsCompared": 70,
+      "divergedProcs": 70,
+      "diverged": true,
+      "divergenceKinds": [
+        "postState",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3086.02,
+      "error": null
+    },
+    {
+      "sha": "7d00cde1cae8d1816909d9ccfce1bcca51617d85",
+      "date": "2016-04-12",
+      "subject": "fixes #1063",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "tools/ast_passes.js"
+      ],
+      "addedLines": 4,
+      "deletedLines": 4,
+      "procsCompared": 27,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1893.78,
+      "error": null
+    },
+    {
+      "sha": "8e2e62a73e20c549efabc3d29f1fc8230046f5b2",
+      "date": "2016-03-29",
+      "subject": "Comparator used by getOptionalRequireCode() should be consistent.",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "tools/build.js"
+      ],
+      "addedLines": 3,
+      "deletedLines": 9,
+      "procsCompared": 8,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1634.78,
+      "error": null
+    },
+    {
+      "sha": "712e526da130a7da4c0b8b6e4dea91dcef7ee9e5",
+      "date": "2016-03-08",
+      "subject": "jshint",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 2,
+      "procsCompared": 57,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2275.69,
+      "error": null
+    },
+    {
+      "sha": "8a6a4f066db0ccb223c004d0365d6be5d7bd3736",
+      "date": "2016-03-07",
+      "subject": "do not warn if the promise is not chained",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 0,
+      "procsCompared": 57,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2218.22,
+      "error": null
+    },
+    {
+      "sha": "5ef463605b85dd490889456714ef99e24bee5cac",
+      "date": "2016-02-28",
+      "subject": "Continue coroutine execution of finally blocks when cancelled",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/generators.js"
+      ],
+      "addedLines": 30,
+      "deletedLines": 16,
+      "procsCompared": 13,
+      "divergedProcs": 10,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1865.88,
+      "error": null
+    },
+    {
+      "sha": "9f7e7f76684785a740580aad5c7ba24ec8767988",
+      "date": "2016-02-27",
+      "subject": "Cancel generator immediately when yielded promise is cancelled",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/generators.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 13,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1732.71,
+      "error": null
+    },
+    {
+      "sha": "f85cf33368abd7407c2e744c6ff6f85b16be3c8b",
+      "date": "2016-02-26",
+      "subject": "Fix stack overflow when a long promise chain rejects at its root",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/promise.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 5,
+      "procsCompared": 56,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2700.72,
+      "error": null
+    },
+    {
+      "sha": "10f1b8f1f901f2335a385fbb3de3270421f4e240",
+      "date": "2016-02-25",
+      "subject": "Fixes #1020",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/async.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 1,
+      "procsCompared": 14,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1471.63,
+      "error": null
+    },
+    {
+      "sha": "7094e1677d79de99ba5f268785f49e9d99508e2f",
+      "date": "2016-02-25",
+      "subject": "detect circular resolution chains",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/promise.js"
+      ],
+      "addedLines": 8,
+      "deletedLines": 3,
+      "procsCompared": 56,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2700.76,
+      "error": null
+    },
+    {
+      "sha": "ffcad469e196f6747df914c9688eefe5c971e88f",
+      "date": "2016-02-13",
+      "subject": "Fixes #1006",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "src/finally.js",
+        "src/promise.js"
+      ],
+      "addedLines": 7,
+      "deletedLines": 2,
+      "procsCompared": 65,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3043.56,
+      "error": null
+    },
+    {
+      "sha": "d1bd56fe4ecfcfd436de97495cb65b7a25ec8142",
+      "date": "2016-02-12",
+      "subject": "reduce allocations further in .timeout",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/timers.js"
+      ],
+      "addedLines": 42,
+      "deletedLines": 38,
+      "procsCompared": 4,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1412.03,
+      "error": null
+    },
+    {
+      "sha": "88df4b5b737d764f980049577babed13a6f7930f",
+      "date": "2016-02-12",
+      "subject": "Reduce allocations",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/timers.js"
+      ],
+      "addedLines": 10,
+      "deletedLines": 10,
+      "procsCompared": 4,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1400.05,
+      "error": null
+    },
+    {
+      "sha": "0cd64b94f7525b0002eba563244b5ffcfdd6461d",
+      "date": "2016-02-11",
+      "subject": "added cancel link between delay and inner peomise, added some more tests for cancelling delay",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/timers.js"
+      ],
+      "addedLines": 3,
+      "deletedLines": 0,
+      "procsCompared": 4,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1373.59,
+      "error": null
+    },
+    {
+      "sha": "5b8a59ae5830fc34bb1bfe347e7b549543f87a9b",
+      "date": "2016-02-10",
+      "subject": "FIXES #1000",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/timers.js"
+      ],
+      "addedLines": 9,
+      "deletedLines": 1,
+      "procsCompared": 4,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1298.69,
+      "error": null
+    },
+    {
+      "sha": "d8907d15f0a1997a5d3c0526cd4da5ba1b135cfa",
+      "date": "2016-02-11",
+      "subject": "Monitoring",
+      "commitClass": "other",
+      "filesChanged": 4,
+      "changedFiles": [
+        "src/debuggability.js",
+        "src/promise.js",
+        "src/util.js",
+        "tools/test.js"
+      ],
+      "addedLines": 123,
+      "deletedLines": 81,
+      "procsCompared": 143,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 4308.65,
+      "error": null
+    },
+    {
+      "sha": "e77224c191dc8942eb27c6ea95dce8e3fec8a570",
+      "date": "2016-02-11",
+      "subject": "Fix #990",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/util.js"
+      ],
+      "addedLines": 9,
+      "deletedLines": 1,
+      "procsCompared": 23,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1573.73,
+      "error": null
+    },
+    {
+      "sha": "f6a58f450e982b4cd0b1250065f58163d2ca5a84",
+      "date": "2016-02-11",
+      "subject": "add DontDelete and ReadOnly",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/errors.js"
+      ],
+      "addedLines": 6,
+      "deletedLines": 1,
+      "procsCompared": 4,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1424.05,
+      "error": null
+    },
+    {
+      "sha": "d3962afecffb6b814a513b33923d7083df4783d3",
+      "date": "2016-02-04",
+      "subject": "make tests work when run in a child_process",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "tools/test.js",
+        "tools/utils.js"
+      ],
+      "addedLines": 18,
+      "deletedLines": 7,
+      "procsCompared": 14,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1819.72,
+      "error": null
+    },
+    {
+      "sha": "9399eebc4c4d0c550c2701f138f154a10c47379d",
+      "date": "2016-02-01",
+      "subject": "Revert \"Promise lifecycle event subscriptions\"",
+      "commitClass": "bugfix",
+      "filesChanged": 6,
+      "changedFiles": [
+        "src/debuggability.js",
+        "src/promise.js",
+        "src/promise_array.js",
+        "src/util.js",
+        "tools/test.js",
+        "tools/utils.js"
+      ],
+      "addedLines": 93,
+      "deletedLines": 140,
+      "procsCompared": 164,
+      "divergedProcs": 13,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 5226.89,
+      "error": null
+    },
+    {
+      "sha": "40102c0a10db3393eac8def52b56c23c5f00832e",
+      "date": "2015-12-22",
+      "subject": "Promise lifecycle event subscriptions",
+      "commitClass": "other",
+      "filesChanged": 6,
+      "changedFiles": [
+        "src/debuggability.js",
+        "src/promise.js",
+        "src/promise_array.js",
+        "src/util.js",
+        "tools/test.js",
+        "tools/utils.js"
+      ],
+      "addedLines": 140,
+      "deletedLines": 93,
+      "procsCompared": 164,
+      "divergedProcs": 13,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 5199.23,
+      "error": null
+    },
+    {
+      "sha": "6955bf045bcf88d1a0db314b3147dbbcfb299a01",
+      "date": "2016-01-25",
+      "subject": "add all browser files in a build",
+      "commitClass": "feature",
+      "filesChanged": 2,
+      "changedFiles": [
+        "tools/build.js",
+        "tools/test.js"
+      ],
+      "addedLines": 12,
+      "deletedLines": 8,
+      "procsCompared": 16,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2103.28,
+      "error": null
+    },
+    {
+      "sha": "a701a0c7e6a2f443c9956c9b727a22800655acc3",
+      "date": "2016-01-25",
+      "subject": "Revert \"override generator coroutine function length property\"",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/generators.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 13,
+      "procsCompared": 13,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2018.08,
+      "error": null
+    },
+    {
+      "sha": "af57c331eefcfe786f7330b0ad485940fb557b6f",
+      "date": "2016-01-24",
+      "subject": "Fixes #971",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/promise.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 56,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2779.63,
+      "error": null
+    },
+    {
+      "sha": "b7a4bf9f2abb7698b7abe65db7ee52334e175335",
+      "date": "2016-01-24",
+      "subject": "Fixes #926",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/timers.js"
+      ],
+      "addedLines": 8,
+      "deletedLines": 0,
+      "procsCompared": 4,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1444.81,
+      "error": null
+    },
+    {
+      "sha": "c66c2ca0a73471a2d41700e2a8fd5540fb68cd05",
+      "date": "2016-01-23",
+      "subject": "Fixes #970",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "src/timers.js",
+        "tools/test.js"
+      ],
+      "addedLines": 5,
+      "deletedLines": 3,
+      "procsCompared": 12,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1863.98,
+      "error": null
+    },
+    {
+      "sha": "0bc9bcd38ef08a0896c17c3ccf000d7a5efe2a16",
+      "date": "2016-01-23",
+      "subject": "Fixes #963",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "src/finally.js",
+        "src/promise.js"
+      ],
+      "addedLines": 17,
+      "deletedLines": 10,
+      "procsCompared": 64,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3271.2,
+      "error": null
+    },
+    {
+      "sha": "6bd757e8595c9d58191d0d22d66100f1dee3b234",
+      "date": "2016-01-23",
+      "subject": "override generator coroutine function length property",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/generators.js"
+      ],
+      "addedLines": 13,
+      "deletedLines": 2,
+      "procsCompared": 13,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2020.95,
+      "error": null
+    },
+    {
+      "sha": "d00f4f486d71059922556e40894ee1ad103e2f95",
+      "date": "2015-12-16",
+      "subject": "disable wForgottenWarning when all warnings are disabled",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 55,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2677.25,
+      "error": null
+    },
+    {
+      "sha": "8b6834f3a0ce1ff32e3d2058cebf2cc10bf570c0",
+      "date": "2015-12-16",
+      "subject": "Allow configuring wForgottenReturn separately",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 15,
+      "deletedLines": 5,
+      "procsCompared": 55,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2755.12,
+      "error": null
+    },
+    {
+      "sha": "b83123f47c142a1eac3760ffbd9f477e2a09d359",
+      "date": "2015-12-16",
+      "subject": "Fixes #846",
+      "commitClass": "bugfix",
+      "filesChanged": 4,
+      "changedFiles": [
+        "src/constants.js",
+        "src/debuggability.js",
+        "src/finally.js",
+        "src/promise.js"
+      ],
+      "addedLines": 20,
+      "deletedLines": 5,
+      "procsCompared": 117,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 4785.42,
+      "error": null
+    },
+    {
+      "sha": "68cca198d08087651886c75659e67e150dd7996f",
+      "date": "2015-12-16",
+      "subject": "Fixes #915",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "src/async.js",
+        "src/debuggability.js",
+        "src/schedule.js"
+      ],
+      "addedLines": 48,
+      "deletedLines": 45,
+      "procsCompared": 68,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2964.37,
+      "error": null
+    },
+    {
+      "sha": "b7a01be77f53feb589ad409ba1770554482e00b2",
+      "date": "2015-12-16",
+      "subject": "Revert \"Only warn about immediately forgotten return\"",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "src/context.js",
+        "src/debuggability.js"
+      ],
+      "addedLines": 8,
+      "deletedLines": 55,
+      "procsCompared": 63,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2921.56,
+      "error": null
+    },
+    {
+      "sha": "df5be73a6315fdfde1048a74c9eb52dcff8865cb",
+      "date": "2015-12-15",
+      "subject": "Fixes #870",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/generators.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 13,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2343.46,
+      "error": null
+    },
+    {
+      "sha": "9ee0741b42884307b5b66d99d744ebccdb7e7891",
+      "date": "2015-12-15",
+      "subject": "Fixes #841",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/constants.js"
+      ],
+      "addedLines": 3,
+      "deletedLines": 3,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1618.21,
+      "error": null
+    },
+    {
+      "sha": "e1d119da689ec015d156fa9b3a6d0d66050a709c",
+      "date": "2015-12-15",
+      "subject": "Only warn about immediately forgotten return",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "src/context.js",
+        "src/debuggability.js"
+      ],
+      "addedLines": 55,
+      "deletedLines": 8,
+      "procsCompared": 63,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2759.3,
+      "error": null
+    },
+    {
+      "sha": "23d35167cb08aac94b1ad879ab793778be8de898",
+      "date": "2015-12-01",
+      "subject": "Fixes #861",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/promise.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 56,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2962.75,
+      "error": null
+    },
+    {
+      "sha": "aefda6abbda2e7f146b51c18daaa45dc0f17d89b",
+      "date": "2015-12-01",
+      "subject": "Allow disabling long stack traces",
+      "commitClass": "feature",
+      "filesChanged": 4,
+      "changedFiles": [
+        "src/async.js",
+        "src/context.js",
+        "src/debuggability.js",
+        "tools/mocha_runner.js"
+      ],
+      "addedLines": 39,
+      "deletedLines": 2,
+      "procsCompared": 79,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3034.66,
+      "error": null
+    },
+    {
+      "sha": "c2d44d41a6accfedb850cfe738102321e63e5ecb",
+      "date": "2015-11-30",
+      "subject": "Ensure timeout cancels parent (fixes #891)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/timers.js"
+      ],
+      "addedLines": 5,
+      "deletedLines": 3,
+      "procsCompared": 4,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1481.26,
+      "error": null
+    },
+    {
+      "sha": "d6f2f871e475e3a2da21279f013fbf4a6f5cdaca",
+      "date": "2015-11-28",
+      "subject": "remove extra requirement code",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "benchmark/performance.js"
+      ],
+      "addedLines": 0,
+      "deletedLines": 2,
+      "procsCompared": 3,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1409.98,
+      "error": null
+    },
+    {
+      "sha": "c8b04c0cf46e50421ddef962962c541e3f2bb2fd",
+      "date": "2015-11-23",
+      "subject": "Document unreachable code purpose",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/util.js"
+      ],
+      "addedLines": 3,
+      "deletedLines": 0,
+      "procsCompared": 23,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1428.02,
+      "error": null
+    },
+    {
+      "sha": "15a4cd3a27830167a322b5b564e2c60728dd5b35",
+      "date": "2015-11-18",
+      "subject": "Update utils.js",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "tools/utils.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 3,
+      "procsCompared": 6,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1262.82,
+      "error": null
+    },
+    {
+      "sha": "ffc198c9faa06768c93dfd84c9adf007e498b432",
+      "date": "2015-11-17",
+      "subject": "Fixed build on windows, os specific line separator was used",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "tools/utils.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 1,
+      "procsCompared": 6,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1221.09,
+      "error": null
+    },
+    {
+      "sha": "e8be5ff9cefb2be428830269bdcdf88b493dea3d",
+      "date": "2015-11-01",
+      "subject": "Check for forgotten returns when using Promise.try or Promise.method",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/method.js"
+      ],
+      "addedLines": 6,
+      "deletedLines": 2,
+      "procsCompared": 2,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1197.16,
+      "error": null
+    },
+    {
+      "sha": "fad6a03857cacfb3fb3cfe074d268101b1bfbe43",
+      "date": "2015-11-01",
+      "subject": "remove code duplication",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/promise.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 9,
+      "procsCompared": 56,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2380.1,
+      "error": null
+    },
+    {
+      "sha": "b82c3b74e05e507e6743f3f2346d6c9ebd7e1838",
+      "date": "2015-11-01",
+      "subject": "Make forgotten return stack trace more useful",
+      "commitClass": "other",
+      "filesChanged": 6,
+      "changedFiles": [
+        "src/context.js",
+        "src/debuggability.js",
+        "src/map.js",
+        "src/promise.js",
+        "src/reduce.js",
+        "src/using.js"
+      ],
+      "addedLines": 21,
+      "deletedLines": 20,
+      "procsCompared": 161,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 4483.47,
+      "error": null
+    },
+    {
+      "sha": "2d69f88fc744ae26130c9b7de63e8571e27ab07c",
+      "date": "2015-11-01",
+      "subject": "console.warn instead of stderr.write",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 53,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1982.09,
+      "error": null
+    },
+    {
+      "sha": "afd4494f11555d159eff438fe64b19562452269f",
+      "date": "2015-11-01",
+      "subject": "Don't warn about non-error rejections from 3rd party apis",
+      "commitClass": "other",
+      "filesChanged": 3,
+      "changedFiles": [
+        "src/promise.js",
+        "src/promisify.js",
+        "src/thenables.js"
+      ],
+      "addedLines": 7,
+      "deletedLines": 6,
+      "procsCompared": 74,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3081.82,
+      "error": null
+    },
+    {
+      "sha": "5b2277579a8de3dc6f1418be4452ccd97a0f0daa",
+      "date": "2015-10-29",
+      "subject": "allow BLUEBIRD_DEBUG=0 to force debugging to be set to false",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/debuggability.js"
+      ],
+      "addedLines": 4,
+      "deletedLines": 2,
+      "procsCompared": 53,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1787.08,
+      "error": null
+    },
+    {
+      "sha": "a3130e16b232db632058296a5546cb0e17a2a09a",
+      "date": "2015-10-29",
+      "subject": "Fixes #829",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "src/promise.js"
+      ],
+      "addedLines": 2,
+      "deletedLines": 1,
+      "procsCompared": 56,
+      "divergedProcs": 4,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2095.69,
+      "error": null
+    }
+  ]
+}

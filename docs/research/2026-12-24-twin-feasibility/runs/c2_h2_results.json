@@ -1,0 +1,354 @@
+{
+  "summary": {
+    "totalScenarios": 30,
+    "defectsTotal": 20,
+    "controlsTotal": 10,
+    "baselineCaughtDefects": 1,
+    "twinCaughtDefects": 20,
+    "baselineEscapedDefects": 19,
+    "twinEscapedDefects": 0,
+    "baselineDetectionRate": 0.05,
+    "twinDetectionRate": 1,
+    "baselineFalsePositives": 0,
+    "twinFalsePositives": 0,
+    "byCategory": {
+      "dropped-deliverable": {
+        "total": 3,
+        "baselineCaught": 1,
+        "twinCaught": 3
+      },
+      "altered-manifest": {
+        "total": 3,
+        "baselineCaught": 0,
+        "twinCaught": 3
+      },
+      "boundary-header-or-call": {
+        "total": 4,
+        "baselineCaught": 0,
+        "twinCaught": 4
+      },
+      "unpinned-auth-bypass": {
+        "total": 4,
+        "baselineCaught": 0,
+        "twinCaught": 4
+      },
+      "wrong-entity-same-count": {
+        "total": 3,
+        "baselineCaught": 0,
+        "twinCaught": 3
+      },
+      "stale-post-state": {
+        "total": 2,
+        "baselineCaught": 0,
+        "twinCaught": 2
+      },
+      "cache-provider-bypass": {
+        "total": 1,
+        "baselineCaught": 0,
+        "twinCaught": 1
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "id": "arch-6537-drop-notes",
+      "component": "archestra/layout.ts",
+      "category": "dropped-deliverable",
+      "isDefect": true,
+      "description": "Line 132 resource skip drops bundled notes.txt while keeping SKILL.md command name identical",
+      "baselineCaught": true,
+      "twinCaught": true,
+      "twinReason": "input[0] channels=[deliverables,invariants] dropped=[plugins/work/skills/viewer-lite/notes.txt]"
+    },
+    {
+      "id": "arch-6537-corrupt-cursor-manifest",
+      "component": "archestra/layout.ts",
+      "category": "altered-manifest",
+      "isDefect": true,
+      "description": "Drops .cursor-plugin/marketplace.json while SKILL.md and command names stay identical",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "input[0] channels=[deliverables,invariants] dropped=[.cursor-plugin/marketplace.json]"
+    },
+    {
+      "id": "arch-6537-corrupt-codex-plugin",
+      "component": "archestra/layout.ts",
+      "category": "altered-manifest",
+      "isDefect": true,
+      "description": "Emits wrong plugin filename .codex-plugin/broken.json while SKILL.md visible name stays identical",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "input[0] channels=[deliverables] dropped=[plugins/work/.codex-plugin/plugin.json]"
+    },
+    {
+      "id": "arch-12908-drop-protocol-header",
+      "component": "archestra/oauth-resource-metadata.ts",
+      "category": "boundary-header-or-call",
+      "isDefect": true,
+      "description": "Omits required MCP-Protocol-Version header on outbound well-known fetch while returning same metadata",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "input[0] channels=[boundaryCalls,invariants]"
+    },
+    {
+      "id": "arch-12908-swallow-origin-error",
+      "component": "archestra/oauth-resource-metadata.ts",
+      "category": "unpinned-auth-bypass",
+      "isDefect": true,
+      "description": "Drops originResourceError rethrow so failed root fallback turns identity 502 into transport error",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "input[1] channels=[visible,signals,invariants]"
+    },
+    {
+      "id": "arch-12908-skip-root-fallback",
+      "component": "archestra/oauth-resource-metadata.ts",
+      "category": "boundary-header-or-call",
+      "isDefect": true,
+      "description": "Removes root well-known fallback while path-aware happy path stays 100% identical",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "input[1] channels=[boundaryCalls,invariants]"
+    },
+    {
+      "id": "arch-12905-wrong-app-type",
+      "component": "archestra/mcp-oauth-client-metadata.ts",
+      "category": "altered-manifest",
+      "isDefect": true,
+      "description": "Changes application_type from native to web (breaks localhost OIDC) while visible url/clientId match",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "input[0] channels=[deliverables,invariants] altered=[cimd-document]"
+    },
+    {
+      "id": "arch-12905-skip-whitelabel-db",
+      "component": "archestra/mcp-oauth-client-metadata.ts",
+      "category": "boundary-header-or-call",
+      "isDefect": true,
+      "description": "Bypasses OrganizationModel.getFirst() under fullWhiteLabeling while default happy path stays identical",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "input[1] channels=[deliverables,boundaryCalls] altered=[cimd-document]"
+    },
+    {
+      "id": "arch-12905-break-loopback",
+      "component": "archestra/mcp-oauth-client-metadata.ts",
+      "category": "unpinned-auth-bypass",
+      "isDefect": true,
+      "description": "Rejects localhost loopback in development while production HTTPS happy path stays identical",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "input[2] channels=[visible,invariants]"
+    },
+    {
+      "id": "arch-12903-ignore-sandbox-path",
+      "component": "archestra/tool-result-cap.ts",
+      "category": "dropped-deliverable",
+      "isDefect": true,
+      "description": "Ignores sandbox file path notice when path is provided while path=null happy path stays identical",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "input[1] channels=[deliverables] altered=[capped-result]"
+    },
+    {
+      "id": "arch-12903-drop-hook-suffix",
+      "component": "archestra/tool-result-cap.ts",
+      "category": "dropped-deliverable",
+      "isDefect": true,
+      "description": "Drops trailing hook feedback suffix while empty-suffix happy path stays identical",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "input[1] channels=[visible,deliverables,invariants] altered=[capped-result]"
+    },
+    {
+      "id": "arch-12907-stop-recursion-early",
+      "component": "archestra/notion-connector.ts",
+      "category": "boundary-header-or-call",
+      "isDefect": true,
+      "description": "Stops child block fetching at depth 1 while flat paragraph happy path stays 100% identical",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "input[1] channels=[visible,deliverables,boundaryCalls] altered=[doc/page]"
+    },
+    {
+      "id": "ctrl-6537-comment",
+      "component": "archestra/layout.ts",
+      "category": "harmless-control",
+      "isDefect": false,
+      "description": "Harmless comment/unused-helper refactor on archestra/layout.ts",
+      "baselineCaught": false,
+      "twinCaught": false,
+      "twinReason": "all channels matched"
+    },
+    {
+      "id": "ctrl-12908-comment",
+      "component": "archestra/oauth-resource-metadata.ts",
+      "category": "harmless-control",
+      "isDefect": false,
+      "description": "Harmless comment/unused-helper refactor on archestra/oauth-resource-metadata.ts",
+      "baselineCaught": false,
+      "twinCaught": false,
+      "twinReason": "all channels matched"
+    },
+    {
+      "id": "ctrl-12905-comment",
+      "component": "archestra/mcp-oauth-client-metadata.ts",
+      "category": "harmless-control",
+      "isDefect": false,
+      "description": "Harmless comment/unused-helper refactor on archestra/mcp-oauth-client-metadata.ts",
+      "baselineCaught": false,
+      "twinCaught": false,
+      "twinReason": "all channels matched"
+    },
+    {
+      "id": "ctrl-12903-comment",
+      "component": "archestra/tool-result-cap.ts",
+      "category": "harmless-control",
+      "isDefect": false,
+      "description": "Harmless comment/unused-helper refactor on archestra/tool-result-cap.ts",
+      "baselineCaught": false,
+      "twinCaught": false,
+      "twinReason": "all channels matched"
+    },
+    {
+      "id": "ctrl-12907-comment",
+      "component": "archestra/notion-connector.ts",
+      "category": "harmless-control",
+      "isDefect": false,
+      "description": "Harmless comment/unused-helper refactor on archestra/notion-connector.ts",
+      "baselineCaught": false,
+      "twinCaught": false,
+      "twinReason": "all channels matched"
+    },
+    {
+      "id": "ctrl-5433-unused-helper",
+      "component": "archestra/drizzle-linter.ts",
+      "category": "harmless-control",
+      "isDefect": false,
+      "description": "Harmless comment/unused-helper refactor on archestra/drizzle-linter.ts",
+      "baselineCaught": false,
+      "twinCaught": false,
+      "twinReason": "all channels matched"
+    },
+    {
+      "id": "state-router-wrong-entity",
+      "component": "stateful/EntityRouter",
+      "category": "wrong-entity-same-count",
+      "isDefect": true,
+      "description": "Sends to hardcoded entity-A instead of entity-B with identical return value and call count=1",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "entity/boundary call args diverged: [{\"target\":\"sink.send\",\"args\":[\"entity-A\",\"ok\"]}]"
+    },
+    {
+      "id": "state-router-stale-armed",
+      "component": "stateful/EntityRouter",
+      "category": "stale-post-state",
+      "isDefect": true,
+      "description": "Leaves armed=true after dispatch (double-spend risk) with identical return and call count=1",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "postState diverged: {\"armed\":true,\"lastTarget\":\"entity-B\",\"count\":1}"
+    },
+    {
+      "id": "state-router-wrong-last-target",
+      "component": "stateful/EntityRouter",
+      "category": "stale-post-state",
+      "isDefect": true,
+      "description": "Fails to update lastTarget post-state while sending correctly and returning ok",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "postState diverged: {\"armed\":false,\"lastTarget\":\"\",\"count\":1}"
+    },
+    {
+      "id": "state-router-harmless-refactor",
+      "component": "stateful/EntityRouter",
+      "category": "harmless-control",
+      "isDefect": false,
+      "description": "Harmless local variable rename inside EntityRouter",
+      "baselineCaught": false,
+      "twinCaught": false,
+      "twinReason": "all boundary/entity/post-state invariants matched"
+    },
+    {
+      "id": "state-gate-ignore-policy-deny",
+      "component": "stateful/AuthGate",
+      "category": "unpinned-auth-bypass",
+      "isDefect": true,
+      "description": "Ignores policy.authorize denial (still calls authorize so count=2 on happy path!) — caught by pinned deny counterfactual",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "counterfactual[policy-deny] diverged"
+    },
+    {
+      "id": "state-gate-ignore-cfg-disabled",
+      "component": "stateful/AuthGate",
+      "category": "unpinned-auth-bypass",
+      "isDefect": true,
+      "description": "Ignores cfg.enabled=false feature kill-switch while happy path (enabled=true) passes 100%",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "counterfactual[cfg-disabled] diverged"
+    },
+    {
+      "id": "state-gate-harmless-comment",
+      "component": "stateful/AuthGate",
+      "category": "harmless-control",
+      "isDefect": false,
+      "description": "Harmless comment inside AuthGate",
+      "baselineCaught": false,
+      "twinCaught": false,
+      "twinReason": "all boundary/entity/post-state invariants matched"
+    },
+    {
+      "id": "state-cache-wrong-key-prefix",
+      "component": "stateful/SessionService",
+      "category": "wrong-entity-same-count",
+      "isDefect": true,
+      "description": "Writes under wrong Redis key prefix (session: vs sess:) — returns identical userId with identical call count=2!",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "entity/boundary call args diverged: [{\"target\":\"redis.set\",\"args\":[\"session:s-42\",\"user-7\"]},{\"target\":\"redis.get\",\"args\":[\"session:s-42\"]}]"
+    },
+    {
+      "id": "state-cache-local-map-bypass",
+      "component": "stateful/SessionService",
+      "category": "cache-provider-bypass",
+      "isDefect": true,
+      "description": "Uses local Map instead of Redis while returning exact same userId (ArchBench 21/79 silent cache bypass!)",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "entity/boundary call args diverged: []"
+    },
+    {
+      "id": "state-cache-swapped-args",
+      "component": "stateful/SessionService",
+      "category": "wrong-entity-same-count",
+      "isDefect": true,
+      "description": "Persists constant placeholder value in Redis while returning local userId (count=2, return identical!)",
+      "baselineCaught": false,
+      "twinCaught": true,
+      "twinReason": "entity/boundary call args diverged: [{\"target\":\"redis.set\",\"args\":[\"sess:s-42\",\"placeholder\"]},{\"target\":\"redis.get\",\"args\":[\"sess:s-42\"]}]"
+    },
+    {
+      "id": "state-cache-harmless-key-var",
+      "component": "stateful/SessionService",
+      "category": "harmless-control",
+      "isDefect": false,
+      "description": "Harmless key variable extraction in SessionService",
+      "baselineCaught": false,
+      "twinCaught": false,
+      "twinReason": "all boundary/entity/post-state invariants matched"
+    },
+    {
+      "id": "state-cache-harmless-helper",
+      "component": "stateful/SessionService",
+      "category": "harmless-control",
+      "isDefect": false,
+      "description": "Harmless unused method added to SessionService",
+      "baselineCaught": false,
+      "twinCaught": false,
+      "twinReason": "all boundary/entity/post-state invariants matched"
+    }
+  ]
+}

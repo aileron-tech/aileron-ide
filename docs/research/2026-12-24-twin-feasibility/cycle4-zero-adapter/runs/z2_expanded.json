@@ -1,0 +1,599 @@
+{
+  "summary": {
+    "totalComponents": 6,
+    "boundaryKindsCovered": [
+      "injected-callback",
+      "global-fetch",
+      "instance-method"
+    ],
+    "chaosModes": [
+      "http_500",
+      "http_404",
+      "network_throw",
+      "empty_response",
+      "flip_bool"
+    ],
+    "totalScenarios": 36,
+    "defectsTotal": 24,
+    "controlsTotal": 12,
+    "happyBaselineCaught": 0,
+    "happyBaselineCatchRatePct": 0,
+    "happyBaselineEscaped": 24,
+    "autoChaosCaught": 23,
+    "autoChaosCatchRatePct": 95.83,
+    "autoChaosEscaped": 1,
+    "escapedDefectReductionPct": 95.83,
+    "autoChaosFalsePositives": 0,
+    "falsePositiveRatePct": 0,
+    "medianChaosMatrixMs": 360.73,
+    "p95ChaosMatrixMs": 4585.91,
+    "meanChaosMatrixMs": 1036.39
+  },
+  "perComponent": [
+    {
+      "targetId": "archestra-12908-oauth-metadata",
+      "boundaryKind": "injected-callback",
+      "usesOriginalRepoTests": false,
+      "happyTestsCount": 1,
+      "discoveredBoundaries": [
+        {
+          "boundary": "discoverOAuthResourceMetadata.arg1.fetchFn",
+          "callIndices": [
+            0
+          ]
+        }
+      ],
+      "defectsTotal": 4,
+      "happyBaselineCaught": 0,
+      "autoChaosCaught": 4,
+      "controlsTotal": 2,
+      "falsePositives": 0,
+      "medianChaosMatrixMs": 601.71
+    },
+    {
+      "targetId": "archestra-12907-notion-connector",
+      "boundaryKind": "instance-method",
+      "usesOriginalRepoTests": true,
+      "happyTestsCount": 3,
+      "discoveredBoundaries": [
+        {
+          "boundary": "NotionConnector.fetchWithRetry",
+          "callIndices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "defectsTotal": 3,
+      "happyBaselineCaught": 0,
+      "autoChaosCaught": 3,
+      "controlsTotal": 2,
+      "falsePositives": 0,
+      "medianChaosMatrixMs": 4561.32
+    },
+    {
+      "targetId": "archestra-12907-base-connector",
+      "boundaryKind": "global-fetch",
+      "usesOriginalRepoTests": false,
+      "happyTestsCount": 1,
+      "discoveredBoundaries": [
+        {
+          "boundary": "global.fetch",
+          "callIndices": [
+            0
+          ]
+        }
+      ],
+      "defectsTotal": 4,
+      "happyBaselineCaught": 0,
+      "autoChaosCaught": 4,
+      "controlsTotal": 2,
+      "falsePositives": 0,
+      "medianChaosMatrixMs": 1207.6
+    },
+    {
+      "targetId": "archestra-12907-outline-connector",
+      "boundaryKind": "instance-method",
+      "usesOriginalRepoTests": false,
+      "happyTestsCount": 2,
+      "discoveredBoundaries": [
+        {
+          "boundary": "OutlineConnector.fetchWithRetry",
+          "callIndices": [
+            0
+          ]
+        }
+      ],
+      "defectsTotal": 4,
+      "happyBaselineCaught": 0,
+      "autoChaosCaught": 4,
+      "controlsTotal": 2,
+      "falsePositives": 0,
+      "medianChaosMatrixMs": 298.94
+    },
+    {
+      "targetId": "archestra-12907-servicenow-connector",
+      "boundaryKind": "instance-method",
+      "usesOriginalRepoTests": false,
+      "happyTestsCount": 2,
+      "discoveredBoundaries": [
+        {
+          "boundary": "ServiceNowConnector.fetchWithRetry",
+          "callIndices": [
+            0
+          ]
+        }
+      ],
+      "defectsTotal": 4,
+      "happyBaselineCaught": 0,
+      "autoChaosCaught": 4,
+      "controlsTotal": 2,
+      "falsePositives": 0,
+      "medianChaosMatrixMs": 23.74
+    },
+    {
+      "targetId": "archestra-12907-zendesk-connector",
+      "boundaryKind": "instance-method",
+      "usesOriginalRepoTests": false,
+      "happyTestsCount": 1,
+      "discoveredBoundaries": [
+        {
+          "boundary": "ZendeskConnector.fetchWithRetry",
+          "callIndices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "defectsTotal": 5,
+      "happyBaselineCaught": 0,
+      "autoChaosCaught": 4,
+      "controlsTotal": 2,
+      "falsePositives": 0,
+      "medianChaosMatrixMs": 37.2
+    }
+  ],
+  "honestLimitations": [
+    {
+      "id": "zendesk-drop-401-token-refresh",
+      "targetId": "archestra-12907-zendesk-connector",
+      "description": "Removes HTTP 401 token-renewal branch in Zendesk getJson (honest limitation: requires http_401 chaos mode)",
+      "reason": "Default 5-mode generic chaos matrix (http_500/404/network_throw/empty_response/flip_bool) does not synthesize HTTP 401."
+    }
+  ],
+  "results": [
+    {
+      "id": "oauth-ignore-non-ok-http",
+      "targetId": "archestra-12908-oauth-metadata",
+      "boundaryKind": "injected-callback",
+      "isDefect": true,
+      "category": "http-error",
+      "description": "Skips `if (!response.ok)` check on well-known discovery response",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 633.88,
+      "divergenceSample": "discoverOAuthResourceMetadata.arg1.fetchFn#0[http_500]: base(pass=false,calls=2,sigs=0,err=Error,ret=) vs mut(pass=false,calls=1,sigs=0,err=Error,ret=)"
+    },
+    {
+      "id": "oauth-drop-root-fallback",
+      "targetId": "archestra-12908-oauth-metadata",
+      "boundaryKind": "injected-callback",
+      "isDefect": true,
+      "category": "retry-logic",
+      "description": "Removes RFC 9728 root well-known fallback URL",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 601.71,
+      "divergenceSample": "discoverOAuthResourceMetadata.arg1.fetchFn#0[http_500]: base(pass=false,calls=2,sigs=0,err=Error,ret=) vs mut(pass=false,calls=1,sigs=0,err=Error,ret=)"
+    },
+    {
+      "id": "oauth-swallow-validation-error",
+      "targetId": "archestra-12908-oauth-metadata",
+      "boundaryKind": "injected-callback",
+      "isDefect": true,
+      "category": "security-guard",
+      "description": "Swallows OAuthMetadataValidationError instead of rethrowing immediately",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 597.38,
+      "divergenceSample": "discoverOAuthResourceMetadata.arg1.fetchFn#0[empty_response]: base(pass=false,calls=1,sigs=0,err=Error,ret=) vs mut(pass=false,calls=2,sigs=0,err=Error,ret=)"
+    },
+    {
+      "id": "oauth-skip-resource-match-check",
+      "targetId": "archestra-12908-oauth-metadata",
+      "boundaryKind": "injected-callback",
+      "isDefect": true,
+      "category": "security-guard",
+      "description": "Disables `metadata?.resource !== expectedResource` anti-spoofing guard",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 595.13,
+      "divergenceSample": "discoverOAuthResourceMetadata.arg1.fetchFn#0[http_500]: base(pass=false,calls=2,sigs=0,err=Error,ret=) vs mut(pass=true,calls=2,sigs=0,err=none,ret=b0333bcb36da75d7)"
+    },
+    {
+      "id": "oauth-ctrl-comment-helper",
+      "targetId": "archestra-12908-oauth-metadata",
+      "boundaryKind": "injected-callback",
+      "isDefect": false,
+      "category": "clean-control",
+      "description": "Clean control: header comment + unused helper",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 592.39,
+      "divergenceSample": "none"
+    },
+    {
+      "id": "oauth-ctrl-local-extract",
+      "targetId": "archestra-12908-oauth-metadata",
+      "boundaryKind": "injected-callback",
+      "isDefect": false,
+      "category": "clean-control",
+      "description": "Clean control: extract local constant for Accept header value",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 654.33,
+      "divergenceSample": "none"
+    },
+    {
+      "id": "notion-ignore-search-http-error",
+      "targetId": "archestra-12907-notion-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "http-error",
+      "description": "Ignores HTTP 500/404 error in Notion search response",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 5073.85,
+      "divergenceSample": "NotionConnector.fetchWithRetry#0[http_500]: base(pass=false,calls=1,sigs=1,err=Error,ret=eb045d78d2731073) vs mut(pass=false,calls=1,sigs=1,err=TypeError,ret=eb045d78d2731073)"
+    },
+    {
+      "id": "notion-swallow-search-catch-error",
+      "targetId": "archestra-12907-notion-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "error-swallow",
+      "description": "Returns silently instead of rethrowing on Notion search batch failure",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 4561.32,
+      "divergenceSample": "NotionConnector.fetchWithRetry#0[http_500]: base(pass=false,calls=1,sigs=1,err=Error,ret=eb045d78d2731073) vs mut(pass=false,calls=1,sigs=1,err=Error,ret=eb045d78d2731073,4f53cda18c2baa0c,4f53cda18c2baa0c)"
+    },
+    {
+      "id": "notion-drop-search-error-log",
+      "targetId": "archestra-12907-notion-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "error-telemetry",
+      "description": "Suppresses `this.log.error` telemetry on Notion search batch failure",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 4552.11,
+      "divergenceSample": "NotionConnector.fetchWithRetry#0[http_500]: base(pass=false,calls=1,sigs=1,err=Error,ret=eb045d78d2731073) vs mut(pass=false,calls=1,sigs=0,err=Error,ret=eb045d78d2731073)"
+    },
+    {
+      "id": "notion-ctrl-comment-helper",
+      "targetId": "archestra-12907-notion-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": false,
+      "category": "clean-control",
+      "description": "Clean control: comment + unused helper in notion-connector.ts",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 4585.91,
+      "divergenceSample": "none"
+    },
+    {
+      "id": "notion-ctrl-local-noop",
+      "targetId": "archestra-12907-notion-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": false,
+      "category": "clean-control",
+      "description": "Clean control: local immutable variable binding in notion-connector.ts",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 4554.64,
+      "divergenceSample": "none"
+    },
+    {
+      "id": "base-drop-retry-on-5xx",
+      "targetId": "archestra-12907-base-connector",
+      "boundaryKind": "global-fetch",
+      "isDefect": true,
+      "category": "retry-logic",
+      "description": "Stops retrying retryable 5xx responses in BaseConnector.fetchWithRetry",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 2.66,
+      "divergenceSample": "global.fetch#0[http_500]: base(pass=true,calls=2,sigs=1,err=none,ret=f775a4a9f8a72a20,f775a4a9f8a72a20) vs mut(pass=false,calls=1,sigs=0,err=Error,ret=e0bc6ec6f69305a0,e0bc6ec6f69305a0)"
+    },
+    {
+      "id": "base-retry-on-404",
+      "targetId": "archestra-12907-base-connector",
+      "boundaryKind": "global-fetch",
+      "isDefect": true,
+      "category": "retry-logic",
+      "description": "Erroneously retries non-retryable HTTP 404 responses",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 3366.9,
+      "divergenceSample": "global.fetch#0[http_404]: base(pass=false,calls=1,sigs=0,err=Error,ret=af8c293c2991a719,af8c293c2991a719) vs mut(pass=true,calls=2,sigs=1,err=none,ret=f775a4a9f8a72a20,f775a4a9f8a72a20)"
+    },
+    {
+      "id": "base-drop-retry-warn-log",
+      "targetId": "archestra-12907-base-connector",
+      "boundaryKind": "global-fetch",
+      "isDefect": true,
+      "category": "error-telemetry",
+      "description": "Drops `this.log.warn` on retryable HTTP error",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 1207.6,
+      "divergenceSample": "global.fetch#0[http_500]: base(pass=true,calls=2,sigs=1,err=none,ret=f775a4a9f8a72a20,f775a4a9f8a72a20) vs mut(pass=true,calls=2,sigs=0,err=none,ret=f775a4a9f8a72a20,f775a4a9f8a72a20)"
+    },
+    {
+      "id": "base-swallow-network-error",
+      "targetId": "archestra-12907-base-connector",
+      "boundaryKind": "global-fetch",
+      "isDefect": true,
+      "category": "error-swallow",
+      "description": "Swallows network exception and returns synthetic empty 200 Response",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 1223.44,
+      "divergenceSample": "global.fetch#0[network_throw]: base(pass=false,calls=1,sigs=0,err=Error,ret=) vs mut(pass=true,calls=1,sigs=0,err=none,ret=44136fa355b3678a,44136fa355b3678a)"
+    },
+    {
+      "id": "base-ctrl-comment-helper",
+      "targetId": "archestra-12907-base-connector",
+      "boundaryKind": "global-fetch",
+      "isDefect": false,
+      "category": "clean-control",
+      "description": "Clean control: comment + unused helper in base-connector.ts",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 1145.59,
+      "divergenceSample": "none"
+    },
+    {
+      "id": "base-ctrl-local-extract",
+      "targetId": "archestra-12907-base-connector",
+      "boundaryKind": "global-fetch",
+      "isDefect": false,
+      "category": "clean-control",
+      "description": "Clean control: equivalent constant decomposition in base-connector.ts",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 1059.74,
+      "divergenceSample": "none"
+    },
+    {
+      "id": "outline-testconn-ignore-http-error",
+      "targetId": "archestra-12907-outline-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "http-error",
+      "description": "Ignores `!response.ok || !body.ok` in Outline testConnection (reports success on 500/404)",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 276.89,
+      "divergenceSample": "OutlineConnector.fetchWithRetry#0[http_500]: base(pass=false,calls=1,sigs=0,err=Error,ret=130babecc1b41bbb) vs mut(pass=true,calls=1,sigs=0,err=none,ret=c955e57777ec0d73)"
+    },
+    {
+      "id": "outline-testconn-drop-error-log",
+      "targetId": "archestra-12907-outline-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "error-telemetry",
+      "description": "Drops `this.log.error` when Outline connection test throws",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 290.19,
+      "divergenceSample": "OutlineConnector.fetchWithRetry#0[network_throw]: base(pass=false,calls=1,sigs=1,err=Error,ret=f11570cc836b10d6) vs mut(pass=false,calls=1,sigs=0,err=Error,ret=f11570cc836b10d6)"
+    },
+    {
+      "id": "outline-sync-ignore-non-ok-http",
+      "targetId": "archestra-12907-outline-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "http-error",
+      "description": "Skips `if (!response.ok)` check during Outline documents.list sync",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 296.61,
+      "divergenceSample": "OutlineConnector.fetchWithRetry#0[flip_bool]: base(pass=false,calls=1,sigs=0,err=Error,ret=eb045d78d2731073) vs mut(pass=true,calls=1,sigs=0,err=none,ret=eb045d78d2731073,4f53cda18c2baa0c,1c495eef50f5a6fb,f7dc9b96c7e92841)"
+    },
+    {
+      "id": "outline-sync-skip-schema-validation",
+      "targetId": "archestra-12907-outline-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "http-error",
+      "description": "Skips `if (!data.ok || !Array.isArray(data.data))` payload check on sync",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 298.94,
+      "divergenceSample": "OutlineConnector.fetchWithRetry#0[empty_response]: base(pass=false,calls=1,sigs=0,err=Error,ret=eb045d78d2731073) vs mut(pass=false,calls=1,sigs=0,err=TypeError,ret=eb045d78d2731073)"
+    },
+    {
+      "id": "outline-ctrl-comment-helper",
+      "targetId": "archestra-12907-outline-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": false,
+      "category": "clean-control",
+      "description": "Clean control: comment + unused helper in outline-connector.ts",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 360.73,
+      "divergenceSample": "none"
+    },
+    {
+      "id": "outline-ctrl-local-extract",
+      "targetId": "archestra-12907-outline-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": false,
+      "category": "clean-control",
+      "description": "Clean control: equivalent constant decomposition in outline-connector.ts",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 376.01,
+      "divergenceSample": "none"
+    },
+    {
+      "id": "servicenow-testconn-ignore-http-error",
+      "targetId": "archestra-12907-servicenow-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "http-error",
+      "description": "Skips `if (!response.ok)` in ServiceNow testConnection (reports success on 500/404)",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 24.17,
+      "divergenceSample": "ServiceNowConnector.fetchWithRetry#0[http_500]: base(pass=false,calls=1,sigs=0,err=Error,ret=1446dac70bf2b895,2acd29c526d7203a) vs mut(pass=true,calls=1,sigs=0,err=none,ret=1446dac70bf2b895,c955e57777ec0d73)"
+    },
+    {
+      "id": "servicenow-testconn-drop-error-log",
+      "targetId": "archestra-12907-servicenow-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "error-telemetry",
+      "description": "Drops `this.log.error` in ServiceNow testConnection catch block",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 21.88,
+      "divergenceSample": "ServiceNowConnector.fetchWithRetry#0[network_throw]: base(pass=false,calls=1,sigs=1,err=Error,ret=1446dac70bf2b895,f11570cc836b10d6) vs mut(pass=false,calls=1,sigs=0,err=Error,ret=1446dac70bf2b895,f11570cc836b10d6)"
+    },
+    {
+      "id": "servicenow-sync-ignore-non-ok-http",
+      "targetId": "archestra-12907-servicenow-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "http-error",
+      "description": "Skips `if (!response.ok)` in ServiceNow syncTable (silently treats HTTP 500 as 0 records!)",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 20.28,
+      "divergenceSample": "ServiceNowConnector.fetchWithRetry#0[http_500]: base(pass=false,calls=1,sigs=1,err=Error,ret=eb045d78d2731073,0c8b4791bdedfc0b) vs mut(pass=true,calls=1,sigs=0,err=none,ret=eb045d78d2731073,0c8b4791bdedfc0b,4f53cda18c2baa0c,813ddebdc69abe68,4f53cda18c2baa0c,4f53cda18c2baa0c,6ad0f7b1d02e0ab9)"
+    },
+    {
+      "id": "servicenow-sync-swallow-batch-error",
+      "targetId": "archestra-12907-servicenow-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "error-swallow",
+      "description": "Swallows ServiceNow batch fetch exception and returns empty page instead of rethrowing",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 23.74,
+      "divergenceSample": "ServiceNowConnector.fetchWithRetry#0[http_500]: base(pass=false,calls=1,sigs=1,err=Error,ret=eb045d78d2731073,0c8b4791bdedfc0b) vs mut(pass=true,calls=1,sigs=1,err=none,ret=eb045d78d2731073,0c8b4791bdedfc0b,4f53cda18c2baa0c,813ddebdc69abe68,4f53cda18c2baa0c,4f53cda18c2baa0c,6ad0f7b1d02e0ab9)"
+    },
+    {
+      "id": "servicenow-ctrl-comment-helper",
+      "targetId": "archestra-12907-servicenow-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": false,
+      "category": "clean-control",
+      "description": "Clean control: comment + unused helper in servicenow-connector.ts",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 23.42,
+      "divergenceSample": "none"
+    },
+    {
+      "id": "servicenow-ctrl-local-extract",
+      "targetId": "archestra-12907-servicenow-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": false,
+      "category": "clean-control",
+      "description": "Clean control: equivalent constant decomposition in servicenow-connector.ts",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 24.67,
+      "divergenceSample": "none"
+    },
+    {
+      "id": "zendesk-oauth-ignore-http-error",
+      "targetId": "archestra-12907-zendesk-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "http-error",
+      "description": "Skips `if (!response.ok)` on Zendesk OAuth client-credentials token request (callIndex=0)",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 36.51,
+      "divergenceSample": "ZendeskConnector.fetchWithRetry#0[http_500]: base(pass=false,calls=1,sigs=1,err=Error,ret=32fc280dcac15222,eb045d78d2731073,336f334d1d026f34,8ef7fbe790b62f6b,8ef7fbe790b62f6b) vs mut(pass=false,calls=1,sigs=1,err=Error,ret=32fc280dcac15222,eb045d78d2731073,336f334d1d026f34,a923bbe9a82da53f,a923bbe9a82da53f)"
+    },
+    {
+      "id": "zendesk-oauth-skip-empty-token-check",
+      "targetId": "archestra-12907-zendesk-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "security-guard",
+      "description": "Skips `if (!data.access_token)` check so missing OAuth token is cached as undefined",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 37.2,
+      "divergenceSample": "ZendeskConnector.fetchWithRetry#0[empty_response]: base(pass=false,calls=1,sigs=1,err=Error,ret=32fc280dcac15222,eb045d78d2731073,336f334d1d026f34,a923bbe9a82da53f,a923bbe9a82da53f) vs mut(pass=true,calls=2,sigs=0,err=none,ret=32fc280dcac15222,eb045d78d2731073,336f334d1d026f34,eb045d78d2731073,d9f85eeaf14f6eca,c955e57777ec0d73,c955e57777ec0d73)"
+    },
+    {
+      "id": "zendesk-getjson-ignore-non-ok-http",
+      "targetId": "archestra-12907-zendesk-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "http-error",
+      "description": "Skips `if (!response.ok)` in Zendesk getJson on `/api/v2/users/me.json` (callIndex=1)",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 33.13,
+      "divergenceSample": "ZendeskConnector.fetchWithRetry#1[http_500]: base(pass=false,calls=2,sigs=1,err=Error,ret=32fc280dcac15222,eb045d78d2731073,336f334d1d026f34,ebf23cb007fb4fe0,7ff928185c6b4e51,7ff928185c6b4e51) vs mut(pass=false,calls=2,sigs=1,err=Error,ret=32fc280dcac15222,eb045d78d2731073,336f334d1d026f34,ebf23cb007fb4fe0,fd85a93bf07905ab,fc71b265139f17f1,fc71b265139f17f1)"
+    },
+    {
+      "id": "zendesk-bypass-anon-user-check",
+      "targetId": "archestra-12907-zendesk-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "security-guard",
+      "description": "Removes `if (!data.user?.id)` anonymous-user guard on `/api/v2/users/me.json` (callIndex=1)",
+      "happyTestCaught": false,
+      "autoChaosCaught": true,
+      "chaosMs": 40.76,
+      "divergenceSample": "ZendeskConnector.fetchWithRetry#1[empty_response]: base(pass=false,calls=2,sigs=1,err=Error,ret=32fc280dcac15222,eb045d78d2731073,336f334d1d026f34,ebf23cb007fb4fe0,f4e5486fdd1cedf8,fc71b265139f17f1,fc71b265139f17f1) vs mut(pass=false,calls=2,sigs=1,err=Error,ret=32fc280dcac15222,eb045d78d2731073,336f334d1d026f34,ebf23cb007fb4fe0,f4e5486fdd1cedf8,6e77a6469d58200a,6e77a6469d58200a)"
+    },
+    {
+      "id": "zendesk-drop-401-token-refresh",
+      "targetId": "archestra-12907-zendesk-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": true,
+      "category": "retry-logic",
+      "description": "Removes HTTP 401 token-renewal branch in Zendesk getJson (honest limitation: requires http_401 chaos mode)",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 39.58,
+      "divergenceSample": "none",
+      "expectedLimitation": "Default 5-mode generic chaos matrix (http_500/404/network_throw/empty_response/flip_bool) does not synthesize HTTP 401."
+    },
+    {
+      "id": "zendesk-ctrl-comment-helper",
+      "targetId": "archestra-12907-zendesk-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": false,
+      "category": "clean-control",
+      "description": "Clean control: comment + unused helper in zendesk-connector.ts",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 42.86,
+      "divergenceSample": "none"
+    },
+    {
+      "id": "zendesk-ctrl-local-extract",
+      "targetId": "archestra-12907-zendesk-connector",
+      "boundaryKind": "instance-method",
+      "isDefect": false,
+      "category": "clean-control",
+      "description": "Clean control: equivalent constant decomposition in zendesk-connector.ts",
+      "happyTestCaught": false,
+      "autoChaosCaught": false,
+      "chaosMs": 34.06,
+      "divergenceSample": "none"
+    }
+  ]
+}

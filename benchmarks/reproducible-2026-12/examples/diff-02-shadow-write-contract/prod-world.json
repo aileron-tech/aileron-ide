@@ -1,0 +1,50 @@
+{
+  "version": "prod-world-v1",
+  "totalLines": 500,
+  "parsedEvents": 500,
+  "eventCounts": {
+    "http.get": 300,
+    "db.select": 200
+  },
+  "procFrequencies": {
+    "CatalogReader.getOrder": 200
+  },
+  "observedFieldValues": {},
+  "observedKeyFormats": {},
+  "observedFaultBoundaries": {},
+  "observedTransitions": {},
+  "tableOpCounts": {
+    "Orders.SELECT": 200
+  },
+  "observedBoundaryOutcomes": {
+    "httpClient.get": {
+      "okValues": ["ok", "cached_hit"],
+      "errorCount": 0,
+      "p95Ms": 420
+    }
+  },
+  "tailLatenciesUs": {
+    "ext:http": {
+      "p50": 150000,
+      "p95": 420000,
+      "p99": 850000,
+      "max": 1200000,
+      "samples": 300
+    },
+    "acquire": {
+      "p50": 12000,
+      "p95": 45000,
+      "p99": 90000,
+      "max": 120000,
+      "samples": 200
+    }
+  },
+  "observedCallEdges": [
+    {
+      "caller": "CatalogReader",
+      "callee": "ordersRepo.select",
+      "count": 200,
+      "p95Ms": 45
+    }
+  ]
+}

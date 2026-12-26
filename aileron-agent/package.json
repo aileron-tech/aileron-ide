@@ -1,0 +1,28 @@
+{
+  "name": "aileron-agent",
+  "version": "2.70.0",
+  "private": true,
+  "type": "module",
+  "description": "Fast, lightweight TypeScript/Bun coding agent powered by pi-agent-core + pi-ai with in-process IdeBus.",
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsgo --noEmit",
+    "typecheck:tsc": "tsc --noEmit",
+    "build": "bun build src/cli.ts --target=node --external=typescript --outfile=dist/aileron-agent.mjs",
+    "build:standalone": "bun run scripts/build-standalone.ts",
+    "cli": "bun run src/cli.ts"
+  },
+  "dependencies": {
+    "@jitl/quickjs-singlefile-cjs-release-sync": "0.32.0",
+    "@mariozechner/pi-agent-core": "latest",
+    "@mariozechner/pi-ai": "latest",
+    "@opentelemetry/api": "^1.10.0",
+    "quickjs-emscripten-core": "0.32.0",
+    "typescript": "^5.7.3"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "latest",
+    "@typescript/native-preview": "^7.0.0-dev.20260707.2"
+  }
+}

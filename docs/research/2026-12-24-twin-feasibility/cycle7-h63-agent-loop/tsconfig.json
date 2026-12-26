@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": true,
+    "typeRoots": ["<archive>/research/aileron-ide/aileron-ide/node_modules/@types"]
+  },
+  "include": ["./*.ts"]
+}

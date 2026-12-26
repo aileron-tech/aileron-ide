@@ -1,0 +1,10 @@
+{
+  "tag": "h1_6537_baseline_call2",
+  "text": "```json\n[\n  {\n    \"kind\": \"bug\",\n    \"input\": \"Build App\",\n    \"op\": \"lacks\",\n    \"value\": \"BuildApp\"\n  },\n  {\n    \"kind\": \"bug\",\n    \"input\": \"Archestra Platform Operations\",\n    \"op\": \"lacks\",\n    \"value\": \"ArchestraPlatformOperations\"\n  },\n  {\n    \"kind\": \"control\",\n    \"input\": \"BuildApp\",\n    \"op\": \"has\",\n    \"value\": \"BuildApp\"\n  },\n  {\n    \"kind\": \"control\",\n    \"input\": \"ArchestraPlatformOperations\",\n    \"op\": \"has\",\n    \"value\": \"ArchestraPlatformOperations\"\n  }\n]\n```",
+  "promptHash": "e3f620d45494d06769bea6f372ae618a666714326e1b313b303fc589b131f207",
+  "responseHash": "c2ee0ced6eb61c7eb004b39a04e958d0c5410fe4166065700a565d8e3b029c60",
+  "ms": 103838,
+  "cached": false,
+  "maxTokens": 380,
+  "promptChars": 1758
+}

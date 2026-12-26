@@ -1,0 +1,352 @@
+{
+  "experiment": "cycle15-track-15d-real-repo-zero-config-ide-core",
+  "generatedAt": "2026-12-24T23:29:37.309Z",
+  "zeroManualPortBindings": true,
+  "reproductionCommand": "cd <archive>/docs/2026-12-24-twin-feasibility/cycle15-ide-core && bun --no-install exp_c15_zero_config_ide.ts",
+  "totalWallMs": 13257.41,
+  "proof1ZeroConfigInit": {
+    "dwgBackend": {
+      "repo": "dwg-mcp-web/backend",
+      "zeroManualConfig": true,
+      "filesScanned": 22,
+      "filesSkipped": 0,
+      "portsCount": 19,
+      "portsByKind": {
+        "db": 15,
+        "http": 2,
+        "fs": 1,
+        "mq": 0,
+        "cache": 0,
+        "process": 1,
+        "ext": 0
+      },
+      "entitiesCount": 63,
+      "channelEdgeCount": 10,
+      "unresolvedChannelsCount": 38,
+      "mockOnlySpecFilesCount": 0,
+      "autoExtractDurationMs": 119.28,
+      "initWorkspaceDurationMs": 106.01,
+      "initialInvariantsCount": 15,
+      "casTxCount": 2
+    },
+    "aileronIdeSrc": {
+      "repo": "aileron-ide/src",
+      "zeroManualConfig": true,
+      "filesScanned": 97,
+      "filesSkipped": 0,
+      "portsCount": 17,
+      "portsByKind": {
+        "db": 5,
+        "http": 2,
+        "fs": 1,
+        "mq": 0,
+        "cache": 2,
+        "process": 5,
+        "ext": 2
+      },
+      "entitiesCount": 865,
+      "channelEdgeCount": 0,
+      "unresolvedChannelsCount": 10,
+      "mockOnlySpecFilesCount": 0,
+      "autoExtractDurationMs": 554.06,
+      "initWorkspaceDurationMs": 867.06,
+      "initialInvariantsCount": 68,
+      "casTxCount": 2
+    }
+  },
+  "proof2LiveWatcherSpeedup": {
+    "dwgBackend": {
+      "repo": "dwg-mcp-web/backend",
+      "coldInitMs": 97.89,
+      "savesMeasured": 10,
+      "watcherRecomputeSamplesMs": [
+        7.92,
+        3.08,
+        2.84,
+        2.53,
+        2.53,
+        2.84,
+        2.5,
+        2.02,
+        2.04,
+        4.26
+      ],
+      "warmP50Ms": 2.53,
+      "warmP95Ms": 7.92,
+      "warmMaxMs": 7.92,
+      "speedupColdOverWarmP50": 38.69,
+      "merkleColdParseMs": 2.45,
+      "merkleCacheHitMs": 0.34,
+      "merkleCacheHitVerified": true,
+      "merkleZeroExtraParses": true
+    },
+    "aileronIdeSrc": {
+      "repo": "aileron-ide/src",
+      "coldInitMs": 828.46,
+      "savesMeasured": 10,
+      "watcherRecomputeSamplesMs": [
+        803.25,
+        762.68,
+        797.49,
+        799.59,
+        824.87,
+        779.64,
+        744.86,
+        735.56,
+        757.75,
+        892.86
+      ],
+      "warmP50Ms": 779.64,
+      "warmP95Ms": 892.86,
+      "warmMaxMs": 892.86,
+      "speedupColdOverWarmP50": 1.06,
+      "merkleColdParseMs": 749.18,
+      "merkleCacheHitMs": 1.7,
+      "merkleCacheHitVerified": true,
+      "merkleZeroExtraParses": true
+    }
+  },
+  "proof3ParVsSeqMatrix": {
+    "totalCases": 10,
+    "parallelCasesTotal": 5,
+    "parallelFalsePositives": 0,
+    "parallelFpRatePct": 0,
+    "sequentialCasesTotal": 5,
+    "sequentialCaught": 5,
+    "sequentialRecallPct": 100,
+    "precisionPct": 100,
+    "f1Pct": 100,
+    "cases": [
+      {
+        "id": "dwg-par-1-prisma-map",
+        "repo": "dwg-mcp-web",
+        "expectedKind": "parallel",
+        "parallelGroupCount": 1,
+        "sequentialLoopCount": 0,
+        "flaggedAsSequentialNPlusOne": false,
+        "correct": true,
+        "durationMs": 0.48
+      },
+      {
+        "id": "dwg-par-2-allsettled-parse",
+        "repo": "dwg-mcp-web",
+        "expectedKind": "parallel",
+        "parallelGroupCount": 1,
+        "sequentialLoopCount": 0,
+        "flaggedAsSequentialNPlusOne": false,
+        "correct": true,
+        "durationMs": 0.19
+      },
+      {
+        "id": "dwg-par-3-github-dual-fetch",
+        "repo": "dwg-mcp-web",
+        "expectedKind": "parallel",
+        "parallelGroupCount": 1,
+        "sequentialLoopCount": 0,
+        "flaggedAsSequentialNPlusOne": false,
+        "correct": true,
+        "durationMs": 0.4
+      },
+      {
+        "id": "ide-par-4-fs-read-map",
+        "repo": "aileron-ide",
+        "expectedKind": "parallel",
+        "parallelGroupCount": 1,
+        "sequentialLoopCount": 0,
+        "flaggedAsSequentialNPlusOne": false,
+        "correct": true,
+        "durationMs": 0.14
+      },
+      {
+        "id": "ide-par-5-promise-race",
+        "repo": "aileron-ide",
+        "expectedKind": "parallel",
+        "parallelGroupCount": 1,
+        "sequentialLoopCount": 0,
+        "flaggedAsSequentialNPlusOne": false,
+        "correct": true,
+        "durationMs": 0.11
+      },
+      {
+        "id": "dwg-seq-1-for-of-prisma",
+        "repo": "dwg-mcp-web",
+        "expectedKind": "sequential_n_plus_one",
+        "parallelGroupCount": 0,
+        "sequentialLoopCount": 1,
+        "flaggedAsSequentialNPlusOne": true,
+        "correct": true,
+        "durationMs": 0.16
+      },
+      {
+        "id": "dwg-seq-2-for-index-prisma",
+        "repo": "dwg-mcp-web",
+        "expectedKind": "sequential_n_plus_one",
+        "parallelGroupCount": 0,
+        "sequentialLoopCount": 1,
+        "flaggedAsSequentialNPlusOne": true,
+        "correct": true,
+        "durationMs": 0.25
+      },
+      {
+        "id": "dwg-seq-3-while-fetch",
+        "repo": "dwg-mcp-web",
+        "expectedKind": "sequential_n_plus_one",
+        "parallelGroupCount": 0,
+        "sequentialLoopCount": 1,
+        "flaggedAsSequentialNPlusOne": true,
+        "correct": true,
+        "durationMs": 0.13
+      },
+      {
+        "id": "ide-seq-4-for-of-writefile",
+        "repo": "aileron-ide",
+        "expectedKind": "sequential_n_plus_one",
+        "parallelGroupCount": 0,
+        "sequentialLoopCount": 1,
+        "flaggedAsSequentialNPlusOne": true,
+        "correct": true,
+        "durationMs": 0.13
+      },
+      {
+        "id": "ide-seq-5-reduce-async-redis",
+        "repo": "aileron-ide",
+        "expectedKind": "sequential_n_plus_one",
+        "parallelGroupCount": 0,
+        "sequentialLoopCount": 1,
+        "flaggedAsSequentialNPlusOne": true,
+        "correct": true,
+        "durationMs": 0.28
+      }
+    ]
+  },
+  "proof4MultiStepInvariantLock": {
+    "promotedVersion": "State_1",
+    "lockedRulesCount": 17,
+    "regressionsTotal": 6,
+    "regressionsCaught": 6,
+    "regressionCatchRatePct": 100,
+    "cleanRefactorsTotal": 4,
+    "cleanRefactorsFalsePositives": 1,
+    "cleanRefactorFpRatePct": 25,
+    "checkLatencyP50Ms": 2.02,
+    "checkLatencyP95Ms": 7.53,
+    "casRollbackIntegrity": {
+      "txRolledBack": true,
+      "diskSha256MatchesOriginal": true,
+      "zeroDirtyWrites": true
+    },
+    "cases": [
+      {
+        "id": "reg-1-unauth-redis-accounts",
+        "kind": "silent_regression",
+        "filePath": "src/accounts.ts",
+        "expectedViolationKind": "UNAUTHORIZED_PORT_CALL",
+        "passed": false,
+        "violationKinds": [
+          "UNAUTHORIZED_PORT_CALL"
+        ],
+        "correct": true,
+        "durationMs": 2.39
+      },
+      {
+        "id": "reg-2-unauth-fs-accounts",
+        "kind": "silent_regression",
+        "filePath": "src/accounts.ts",
+        "expectedViolationKind": "UNAUTHORIZED_PORT_CALL",
+        "passed": false,
+        "violationKinds": [
+          "UNAUTHORIZED_PORT_CALL"
+        ],
+        "correct": true,
+        "durationMs": 2.15
+      },
+      {
+        "id": "reg-3-par-to-seq-n1-batch",
+        "kind": "silent_regression",
+        "filePath": "src/batch-sync.ts",
+        "expectedViolationKind": "SEQUENTIAL_N_PLUS_ONE",
+        "passed": false,
+        "violationKinds": [
+          "SEQUENTIAL_N_PLUS_ONE"
+        ],
+        "correct": true,
+        "durationMs": 1.01
+      },
+      {
+        "id": "reg-4-dropped-db-accounts",
+        "kind": "silent_regression",
+        "filePath": "src/accounts.ts",
+        "expectedViolationKind": "MISSING_REQUIRED_EFFECT",
+        "passed": false,
+        "violationKinds": [
+          "MISSING_REQUIRED_EFFECT"
+        ],
+        "correct": true,
+        "durationMs": 0.89
+      },
+      {
+        "id": "reg-5-dropped-webhook-batch",
+        "kind": "silent_regression",
+        "filePath": "src/batch-sync.ts",
+        "expectedViolationKind": "MISSING_REQUIRED_EFFECT",
+        "passed": false,
+        "violationKinds": [
+          "MISSING_REQUIRED_EFFECT"
+        ],
+        "correct": true,
+        "durationMs": 0.94
+      },
+      {
+        "id": "reg-6-leaky-http-usage",
+        "kind": "silent_regression",
+        "filePath": "src/usage.ts",
+        "expectedViolationKind": "UNAUTHORIZED_PORT_CALL",
+        "passed": false,
+        "violationKinds": [
+          "UNAUTHORIZED_PORT_CALL",
+          "SEQUENTIAL_N_PLUS_ONE"
+        ],
+        "correct": true,
+        "durationMs": 2.56
+      },
+      {
+        "id": "clean-1-comment-rename-accounts",
+        "kind": "clean_refactor",
+        "filePath": "src/accounts.ts",
+        "passed": true,
+        "violationKinds": [],
+        "correct": true,
+        "durationMs": 2.02
+      },
+      {
+        "id": "clean-2-helper-github",
+        "kind": "clean_refactor",
+        "filePath": "src/wingbox-public-github.ts",
+        "passed": true,
+        "violationKinds": [],
+        "correct": true,
+        "durationMs": 7.53
+      },
+      {
+        "id": "clean-3-par-preserved-batch",
+        "kind": "clean_refactor",
+        "filePath": "src/batch-sync.ts",
+        "passed": true,
+        "violationKinds": [],
+        "correct": true,
+        "durationMs": 1
+      },
+      {
+        "id": "clean-4-guard-comment-usage",
+        "kind": "clean_refactor",
+        "filePath": "src/usage.ts",
+        "passed": false,
+        "violationKinds": [
+          "SEQUENTIAL_N_PLUS_ONE"
+        ],
+        "correct": false,
+        "durationMs": 2.22
+      }
+    ]
+  }
+}

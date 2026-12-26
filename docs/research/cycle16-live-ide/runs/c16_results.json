@@ -1,0 +1,485 @@
+{
+  "benchmark": "cycle16-live-ide",
+  "timestamp": "2026-12-24T23:55:37.560Z",
+  "manualPortBindingsConfigured": 0,
+  "originalReposMutated": 0,
+  "proof1": [
+    {
+      "repoLabel": "dwg-mcp-web/backend",
+      "sourcePath": "<workspace>/dwg-mcp-web/backend",
+      "watchedFiles": [
+        "src/accounts.ts"
+      ],
+      "filesScanned": 22,
+      "portsCount": 74,
+      "entitiesCount": 70,
+      "invariantsCount": 20,
+      "coldInitMs": 204.8,
+      "cycle15WarmP50Ms": 2.85,
+      "cycle15AnchorFile": "src/accounts.ts",
+      "cycle16AnchorFileMs": 2.262,
+      "saveSamplesMs": [
+        2.907,
+        2.421,
+        2.322,
+        2.262,
+        1.679,
+        2.33,
+        2.262,
+        2.5,
+        1.727,
+        1.419
+      ],
+      "warmSaveP50Ms": 2.262,
+      "warmSaveP95Ms": 2.907,
+      "warmSaveMaxMs": 2.907,
+      "coldVsWarmSpeedup": 90.54,
+      "cycle15VsCycle16Speedup": 1.26,
+      "merkleHitSamplesMs": [
+        0.151,
+        0.111,
+        0.1,
+        0.109,
+        0.109
+      ],
+      "merkleHitP50Ms": 0.109,
+      "merkleHitAllCached": true,
+      "sub10msTargetMet": true
+    },
+    {
+      "repoLabel": "aileron-ide/src",
+      "sourcePath": "aileron-ide/src",
+      "watchedFiles": [
+        "wrapper-equivalence.ts",
+        "v2-state-serializer.ts",
+        "workspace-delta-designer.ts",
+        "auto-port-binder.ts",
+        "log-world-calibrator.ts",
+        "behavioral-pre-write-gate.ts",
+        "ast-merkle-cache.ts",
+        "hybrid-twin-engine.ts",
+        "static-cf-filter.ts",
+        "channel-graph.ts"
+      ],
+      "filesScanned": 100,
+      "portsCount": 220,
+      "entitiesCount": 1056,
+      "invariantsCount": 58,
+      "coldInitMs": 1199.13,
+      "cycle15WarmP50Ms": 848.56,
+      "cycle15AnchorFile": "wrapper-equivalence.ts",
+      "cycle16AnchorFileMs": 9.848,
+      "saveSamplesMs": [
+        9.848,
+        6.978,
+        10.878,
+        10.008,
+        12.057,
+        8.174,
+        5.626,
+        13.663,
+        5.04,
+        8.905
+      ],
+      "warmSaveP50Ms": 8.905,
+      "warmSaveP95Ms": 13.663,
+      "warmSaveMaxMs": 13.663,
+      "coldVsWarmSpeedup": 134.66,
+      "cycle15VsCycle16Speedup": 95.29,
+      "merkleHitSamplesMs": [
+        0.659,
+        0.432,
+        0.4,
+        0.339,
+        0.375
+      ],
+      "merkleHitP50Ms": 0.4,
+      "merkleHitAllCached": true,
+      "sub10msTargetMet": true
+    }
+  ],
+  "proof2": {
+    "tasks": [
+      {
+        "taskId": "t1-dwg-accounts-parallel-no-http",
+        "repoLabel": "dwg-mcp-web/backend",
+        "taskPrompt": "Refactor accounts.ts to run DB lookups in parallel with Promise.all, no sequential N+1, must keep db:api_key, and forbid http calls",
+        "expectedTargetFile": "src/accounts.ts",
+        "autoTargetedFiles": [
+          "src/accounts.ts"
+        ],
+        "autoTargetMatched": true,
+        "blastRadiusCount": 13,
+        "designDurationMs": 8.26,
+        "deltaId": "delta-a0999edf1c",
+        "proposedAllowedPorts": [
+          "db:api_key"
+        ],
+        "proposedForbiddenPorts": [
+          "http:app",
+          "http:apply_subscription_event",
+          "http:assert_account_active",
+          "http:authenticate_account",
+          "http:authorize_credential",
+          "http:fetch",
+          "http:handle_mcp",
+          "http:has_paid_credential_rate_access",
+          "http:mcp_metadata_headers",
+          "http:paid_coverage",
+          "http:read_processing_body",
+          "http:register_oauth",
+          "http:resource_for",
+          "http:scope",
+          "http:subscription_checkout",
+          "http:subscription_portal"
+        ],
+        "proposedRequiredPorts": [
+          "db:api_key"
+        ],
+        "forbidSequentialLoopPorts": [
+          "db:api_key"
+        ],
+        "checks": [
+          {
+            "caseId": "t1-viol-unauth-http",
+            "kind": "violating",
+            "expectedPass": false,
+            "expectedViolationKind": "UNAUTHORIZED_PORT_CALL",
+            "actualPass": false,
+            "violations": [
+              "INVARIANT_REGRESSION",
+              "UNAUTHORIZED_PORT_CALL"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 0.902,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t1-viol-seq-n1-db",
+            "kind": "violating",
+            "expectedPass": false,
+            "expectedViolationKind": "SEQUENTIAL_N_PLUS_ONE",
+            "actualPass": false,
+            "violations": [
+              "SEQUENTIAL_N_PLUS_ONE"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 0.745,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t1-viol-missing-db-effect",
+            "kind": "violating",
+            "expectedPass": false,
+            "expectedViolationKind": "MISSING_REQUIRED_EFFECT",
+            "actualPass": false,
+            "violations": [
+              "INVARIANT_REGRESSION",
+              "MISSING_REQUIRED_EFFECT"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 0.148,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t1-compliant-parallel-db",
+            "kind": "compliant",
+            "expectedPass": true,
+            "actualPass": true,
+            "violations": [],
+            "activeDeltaId": null,
+            "durationMs": 0.945,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t1-post-promote-seq-n1",
+            "kind": "post_promote_violating",
+            "expectedPass": false,
+            "expectedViolationKind": "SEQUENTIAL_N_PLUS_ONE",
+            "actualPass": false,
+            "violations": [
+              "SEQUENTIAL_N_PLUS_ONE"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 0.859,
+            "verdictOk": true
+          }
+        ],
+        "promotedToVersion": "State_1",
+        "promotedTotalRules": 20,
+        "activeDeltaClearedAfterPromote": true
+      },
+      {
+        "taskId": "t2-dwg-oauth-add-cache-no-fs",
+        "repoLabel": "dwg-mcp-web/backend",
+        "taskPrompt": "Update oauth.ts to allow cache redis lookup, must keep http:fetch, and forbid fs writes",
+        "expectedTargetFile": "src/oauth.ts",
+        "autoTargetedFiles": [
+          "src/oauth.ts"
+        ],
+        "autoTargetMatched": true,
+        "blastRadiusCount": 3,
+        "designDurationMs": 2.95,
+        "deltaId": "delta-28ef836647",
+        "proposedAllowedPorts": [
+          "cache:redis",
+          "db:o_auth_administrator_grant",
+          "ext:response",
+          "http:app",
+          "http:fetch"
+        ],
+        "proposedForbiddenPorts": [
+          "fs:clean_wingbox_processing_runs",
+          "fs:fs",
+          "fs:handle",
+          "fs:handle_wingbox_mcp"
+        ],
+        "proposedRequiredPorts": [
+          "http:fetch"
+        ],
+        "forbidSequentialLoopPorts": [],
+        "checks": [
+          {
+            "caseId": "t2-viol-unauth-fs-write",
+            "kind": "violating",
+            "expectedPass": false,
+            "expectedViolationKind": "UNAUTHORIZED_PORT_CALL",
+            "actualPass": false,
+            "violations": [
+              "UNAUTHORIZED_PORT_CALL"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 2.953,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t2-viol-missing-fetch",
+            "kind": "violating",
+            "expectedPass": false,
+            "expectedViolationKind": "MISSING_REQUIRED_EFFECT",
+            "actualPass": false,
+            "violations": [
+              "MISSING_REQUIRED_EFFECT"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 0.137,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t2-compliant-cache-lookup",
+            "kind": "compliant",
+            "expectedPass": true,
+            "actualPass": true,
+            "violations": [],
+            "activeDeltaId": null,
+            "durationMs": 2.791,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t2-post-promote-unauth-fs",
+            "kind": "post_promote_violating",
+            "expectedPass": false,
+            "expectedViolationKind": "UNAUTHORIZED_PORT_CALL",
+            "actualPass": false,
+            "violations": [
+              "UNAUTHORIZED_PORT_CALL"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 3.369,
+            "verdictOk": true
+          }
+        ],
+        "promotedToVersion": "State_2",
+        "promotedTotalRules": 20,
+        "activeDeltaClearedAfterPromote": true
+      },
+      {
+        "taskId": "t3-ide-auto-binder-local-only",
+        "repoLabel": "aileron-ide/src",
+        "taskPrompt": "Refactor auto-port-binder.ts: must keep fs:fs reads, forbid http calls, and forbid process spawn",
+        "expectedTargetFile": "auto-port-binder.ts",
+        "autoTargetedFiles": [
+          "auto-port-binder.ts"
+        ],
+        "autoTargetMatched": true,
+        "blastRadiusCount": 10,
+        "designDurationMs": 38.9,
+        "deltaId": "delta-a8720f39c2",
+        "proposedAllowedPorts": [
+          "fs:fs"
+        ],
+        "proposedForbiddenPorts": [
+          "http:create_server",
+          "http:http",
+          "process:bun_spawn",
+          "process:process"
+        ],
+        "proposedRequiredPorts": [
+          "fs:fs"
+        ],
+        "forbidSequentialLoopPorts": [],
+        "checks": [
+          {
+            "caseId": "t3-viol-network-leak",
+            "kind": "violating",
+            "expectedPass": false,
+            "expectedViolationKind": "UNAUTHORIZED_PORT_CALL",
+            "actualPass": false,
+            "violations": [
+              "UNAUTHORIZED_PORT_CALL"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 7.69,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t3-viol-process-spawn",
+            "kind": "violating",
+            "expectedPass": false,
+            "expectedViolationKind": "UNAUTHORIZED_PORT_CALL",
+            "actualPass": false,
+            "violations": [
+              "UNAUTHORIZED_PORT_CALL"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 6.105,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t3-viol-missing-fs",
+            "kind": "violating",
+            "expectedPass": false,
+            "expectedViolationKind": "MISSING_REQUIRED_EFFECT",
+            "actualPass": false,
+            "violations": [
+              "MISSING_REQUIRED_EFFECT"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 0.16,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t3-compliant-pure-helper",
+            "kind": "compliant",
+            "expectedPass": true,
+            "actualPass": true,
+            "violations": [],
+            "activeDeltaId": null,
+            "durationMs": 5.983,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t3-post-promote-network-leak",
+            "kind": "post_promote_violating",
+            "expectedPass": false,
+            "expectedViolationKind": "UNAUTHORIZED_PORT_CALL",
+            "actualPass": false,
+            "violations": [
+              "UNAUTHORIZED_PORT_CALL"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 7.14,
+            "verdictOk": true
+          }
+        ],
+        "promotedToVersion": "State_1",
+        "promotedTotalRules": 58,
+        "activeDeltaClearedAfterPromote": true
+      },
+      {
+        "taskId": "t4-ide-calibrator-parallel-fs-no-http",
+        "repoLabel": "aileron-ide/src",
+        "taskPrompt": "Optimize log-world-calibrator.ts: parallelize file reads with Promise.all, no sequential N+1, must keep fs:fs, and forbid http calls",
+        "expectedTargetFile": "log-world-calibrator.ts",
+        "autoTargetedFiles": [
+          "log-world-calibrator.ts"
+        ],
+        "autoTargetMatched": true,
+        "blastRadiusCount": 11,
+        "designDurationMs": 45.14,
+        "deltaId": "delta-4b179de101",
+        "proposedAllowedPorts": [
+          "fs:fs"
+        ],
+        "proposedForbiddenPorts": [
+          "http:create_server",
+          "http:http"
+        ],
+        "proposedRequiredPorts": [
+          "fs:fs"
+        ],
+        "forbidSequentialLoopPorts": [
+          "fs:fs"
+        ],
+        "checks": [
+          {
+            "caseId": "t4-viol-seq-n1-fs",
+            "kind": "violating",
+            "expectedPass": false,
+            "expectedViolationKind": "SEQUENTIAL_N_PLUS_ONE",
+            "actualPass": false,
+            "violations": [
+              "SEQUENTIAL_N_PLUS_ONE"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 7.746,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t4-viol-unauth-http",
+            "kind": "violating",
+            "expectedPass": false,
+            "expectedViolationKind": "UNAUTHORIZED_PORT_CALL",
+            "actualPass": false,
+            "violations": [
+              "INVARIANT_REGRESSION",
+              "UNAUTHORIZED_PORT_CALL"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 8.221,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t4-compliant-parallel-fs",
+            "kind": "compliant",
+            "expectedPass": true,
+            "actualPass": true,
+            "violations": [],
+            "activeDeltaId": null,
+            "durationMs": 8.722,
+            "verdictOk": true
+          },
+          {
+            "caseId": "t4-post-promote-unauth-http",
+            "kind": "post_promote_violating",
+            "expectedPass": false,
+            "expectedViolationKind": "UNAUTHORIZED_PORT_CALL",
+            "actualPass": false,
+            "violations": [
+              "INVARIANT_REGRESSION",
+              "UNAUTHORIZED_PORT_CALL"
+            ],
+            "activeDeltaId": null,
+            "durationMs": 8.285,
+            "verdictOk": true
+          }
+        ],
+        "promotedToVersion": "State_2",
+        "promotedTotalRules": 58,
+        "activeDeltaClearedAfterPromote": true
+      }
+    ],
+    "autoTargetAccuracyPct": 100,
+    "violatingTotal": 10,
+    "violatingRejected": 10,
+    "violatingRejectRatePct": 100,
+    "compliantTotal": 4,
+    "compliantAccepted": 4,
+    "compliantAcceptRatePct": 100,
+    "postPromoteTotal": 4,
+    "postPromoteRejected": 4,
+    "checkLatencyP50Ms": 2.953,
+    "checkLatencyP95Ms": 8.722,
+    "allPromotionsLockedAndCleared": true
+  }
+}

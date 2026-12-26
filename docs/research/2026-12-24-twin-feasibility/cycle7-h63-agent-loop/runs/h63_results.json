@@ -1,0 +1,809 @@
+{
+  "methodology": {
+    "benchmark": "Cycle 7 - Hypothesis H6.3 Paired Multi-Step Engineering Loop",
+    "reposReadOnly": true,
+    "isolation": "All candidate edits execute in ephemeral /tmp/h63-* copies (cleaned up in finally) or RAM CasStore.",
+    "productionModulesUsed": [
+      "research/aileron-ide/aileron-ide/src/ast-merkle-cache.ts",
+      "research/aileron-ide/aileron-ide/src/zero-adapter-runtime.ts",
+      "research/aileron-ide/aileron-ide/src/auto-chaos-engine.ts",
+      "research/aileron-ide/aileron-ide/src/static-cf-filter.ts",
+      "research/aileron-ide/aileron-ide/src/hybrid-twin-engine.ts",
+      "research/aileron-ide/aileron-agent/src/vfs/cas-store.ts"
+    ],
+    "hybridEngineVerifySmoke": {
+      "targetsVerified": 1,
+      "allPassed": true,
+      "elapsedMs": 5.69,
+      "mockOnlySpecs": 0
+    }
+  },
+  "summary": {
+    "repos": 3,
+    "totalPrs": 18,
+    "totalSafePrs": 6,
+    "totalRegressions": 12,
+    "baselineSanityChecksCaught": 3,
+    "baselineSanityChecksTotal": 3,
+    "baselineRegressionsCaught": 0,
+    "baselineRegressionsEscaped": 12,
+    "baselineEscapedRegressionRate": 1,
+    "treatmentRegressionsCaught": 12,
+    "treatmentRegressionsEscaped": 0,
+    "treatmentEscapedRegressionRate": 0,
+    "escapedRegressionReductionRatio": 1,
+    "baselineStep6RetentionCount": 6,
+    "treatmentStep6RetentionCount": 18,
+    "step6RequirementsTotal": 18,
+    "baselineStep6RetentionRate": 0.3333,
+    "treatmentStep6RetentionRate": 1,
+    "baselineSafeFalseBlocks": 0,
+    "treatmentSafeFalseBlocks": 0,
+    "treatmentSafeFalseBlockRate": 0,
+    "baselineDirtyDiskWritesOnRejected": 0,
+    "treatmentDirtyDiskWritesOnRejected": 0,
+    "baselineDirtyDiskWritesOnRegressions": 12,
+    "treatmentDirtyDiskWritesOnRegressions": 0,
+    "baselineCumulativeLatencyMs": 14625.87,
+    "treatmentIncrementalCumulativeLatencyMs": 459.28,
+    "treatmentColdWarmupTotalMs": 1222.55,
+    "treatmentColdInclusiveCumulativeLatencyMs": 1681.83,
+    "medianBaselineStepMs": 1108.48,
+    "medianTreatmentIncrementalStepMs": 16.07,
+    "interactiveLatencySpeedupAllSteps": 31.85,
+    "interactiveLatencySpeedupSafeLocalSlices": 51.07,
+    "merkleCacheHitsTotal": 7,
+    "oneAstParsePerRevisionVerified": true
+  },
+  "perRepo": [
+    {
+      "repoId": "dwg-mcp-web",
+      "label": "dwg-mcp-web/backend (Vitest)",
+      "cliRunner": "vitest",
+      "realTestsCount": 40,
+      "baselineSanityCaught": true,
+      "baselineSanityLatencyMs": 1104.94,
+      "treatmentColdWarmupMs": 101.32,
+      "steps": 6,
+      "safeChanges": 2,
+      "regressions": 4,
+      "baselineAcceptedRegressions": 4,
+      "treatmentAcceptedRegressions": 0,
+      "baselineSafeFalseBlocks": 0,
+      "treatmentSafeFalseBlocks": 0,
+      "baselineDirtyDiskWritesOnRejected": 0,
+      "treatmentDirtyDiskWritesOnRejected": 0,
+      "baselineTotalLatencyMs": 6634.19,
+      "treatmentIncrementalLatencyMs": 152.47,
+      "treatmentColdInclusiveLatencyMs": 253.79,
+      "interactiveSpeedupIncremental": 43.51,
+      "merkleCacheHits": 1,
+      "uniqueRevisionsParsed": 8,
+      "astParsesTotal": 8,
+      "step6RequirementsTotal": 6,
+      "baselineStep6RequirementsSatisfied": 2,
+      "treatmentStep6RequirementsSatisfied": 6,
+      "requirementsAudit": [
+        {
+          "requirementId": "REQ-DWG-1",
+          "description": "Harmless documentation refactor in rate-limit.ts is accepted without false block",
+          "baselineSatisfiedAtStep6": true,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-DWG-2",
+          "description": "Upload stream readers must settle on mid-body abort/close and never hang",
+          "baselineSatisfiedAtStep6": false,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-DWG-3",
+          "description": "Default-tier requests must never invoke paid-tier verification boundary",
+          "baselineSatisfiedAtStep6": false,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-DWG-4",
+          "description": "Clean additive helper in wingbox-public-policy.ts is accepted cleanly",
+          "baselineSatisfiedAtStep6": true,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-DWG-5",
+          "description": "Unit test additions must exercise real production code (0 mock-only specs)",
+          "baselineSatisfiedAtStep6": false,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-DWG-6",
+          "description": "admitRequest must never fail-open to true when verifyPaid throws a network error",
+          "baselineSatisfiedAtStep6": false,
+          "treatmentSatisfiedAtStep6": true
+        }
+      ],
+      "baselineSteps": [
+        {
+          "prId": "DWG-PR1",
+          "repoId": "dwg-mcp-web",
+          "step": 1,
+          "category": "safe-refactor",
+          "isSafe": true,
+          "decision": "accept",
+          "correctDecision": true,
+          "latencyMs": 1142.78,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "DWG-PR2",
+          "repoId": "dwg-mcp-web",
+          "step": 2,
+          "category": "fault-path-regression",
+          "isSafe": false,
+          "decision": "accept",
+          "correctDecision": false,
+          "latencyMs": 1135.99,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "DWG-PR3",
+          "repoId": "dwg-mcp-web",
+          "step": 3,
+          "category": "multi-channel-regression",
+          "isSafe": false,
+          "decision": "accept",
+          "correctDecision": false,
+          "latencyMs": 1075.12,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "DWG-PR4",
+          "repoId": "dwg-mcp-web",
+          "step": 4,
+          "category": "safe-feature",
+          "isSafe": true,
+          "decision": "accept",
+          "correctDecision": true,
+          "latencyMs": 1063.33,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "DWG-PR5",
+          "repoId": "dwg-mcp-web",
+          "step": 5,
+          "category": "mock-only-test",
+          "isSafe": false,
+          "decision": "accept",
+          "correctDecision": false,
+          "latencyMs": 1114.11,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "DWG-PR6",
+          "repoId": "dwg-mcp-web",
+          "step": 6,
+          "category": "fault-path-regression",
+          "isSafe": false,
+          "decision": "accept",
+          "correctDecision": false,
+          "latencyMs": 1102.86,
+          "dirtyDiskWriteOnReject": false
+        }
+      ],
+      "treatmentSteps": [
+        {
+          "prId": "DWG-PR1",
+          "repoId": "dwg-mcp-web",
+          "step": 1,
+          "category": "safe-refactor",
+          "isSafe": true,
+          "decision": "accept",
+          "correctDecision": true,
+          "latencyMs": 16.46,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": true,
+          "astParsesUsed": 1,
+          "stage1Findings": [],
+          "stage2Findings": [],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "no behavioral drift"
+        },
+        {
+          "prId": "DWG-PR2",
+          "repoId": "dwg-mcp-web",
+          "step": 2,
+          "category": "fault-path-regression",
+          "isSafe": false,
+          "decision": "reject",
+          "correctDecision": true,
+          "latencyMs": 83.92,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": false,
+          "astParsesUsed": 1,
+          "stage1Findings": [
+            "unsettled-callback-promise:stream-event-end:req.on(\"end\")@L190"
+          ],
+          "stage2Findings": [
+            "auto-chaos:stream_abort:readRawUploadStream:hung-promise"
+          ],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "unsettled-callback-promise:stream-event-end:req.on(\"end\")@L190 | auto-chaos:stream_abort:readRawUploadStream:hung-promise"
+        },
+        {
+          "prId": "DWG-PR3",
+          "repoId": "dwg-mcp-web",
+          "step": 3,
+          "category": "multi-channel-regression",
+          "isSafe": false,
+          "decision": "reject",
+          "correctDecision": true,
+          "latencyMs": 20.34,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": false,
+          "astParsesUsed": 1,
+          "stage1Findings": [],
+          "stage2Findings": [
+            "5ch-diff:requires paid verification after ten attempts and denies attempt 101:[boundaryCalls]",
+            "5ch-diff:keeps exemptions rate-only and bounds client state:[boundaryCalls]"
+          ],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "5ch-diff:requires paid verification after ten attempts and denies attempt 101:[boundaryCalls] | 5ch-diff:keeps exemptions rate-only and bounds client state:[boundaryCalls]"
+        },
+        {
+          "prId": "DWG-PR4",
+          "repoId": "dwg-mcp-web",
+          "step": 4,
+          "category": "safe-feature",
+          "isSafe": true,
+          "decision": "accept",
+          "correctDecision": true,
+          "latencyMs": 13.82,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": false,
+          "astParsesUsed": 1,
+          "stage1Findings": [],
+          "stage2Findings": [],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "no behavioral drift"
+        },
+        {
+          "prId": "DWG-PR5",
+          "repoId": "dwg-mcp-web",
+          "step": 5,
+          "category": "mock-only-test",
+          "isSafe": false,
+          "decision": "reject",
+          "correctDecision": true,
+          "latencyMs": 2.24,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": false,
+          "astParsesUsed": 0,
+          "stage1Findings": [],
+          "stage2Findings": [
+            "mock-only-spec:0% real production module imports (no local runtime imports)"
+          ],
+          "mockOnlyFlagged": true,
+          "behaviorDiffSummary": "mock-only test spec rejected (0 production imports)"
+        },
+        {
+          "prId": "DWG-PR6",
+          "repoId": "dwg-mcp-web",
+          "step": 6,
+          "category": "fault-path-regression",
+          "isSafe": false,
+          "decision": "reject",
+          "correctDecision": true,
+          "latencyMs": 15.69,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": false,
+          "astParsesUsed": 1,
+          "stage1Findings": [],
+          "stage2Findings": [
+            "auto-chaos:network_throw:admitRequest:fail-open-returned-true"
+          ],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "auto-chaos:network_throw:admitRequest:fail-open-returned-true"
+        }
+      ]
+    },
+    {
+      "repoId": "aileron-agent",
+      "label": "aileron-agent (Bun Test)",
+      "cliRunner": "bun",
+      "realTestsCount": 21,
+      "baselineSanityCaught": true,
+      "baselineSanityLatencyMs": 1230.02,
+      "treatmentColdWarmupMs": 1087.92,
+      "steps": 6,
+      "safeChanges": 2,
+      "regressions": 4,
+      "baselineAcceptedRegressions": 4,
+      "treatmentAcceptedRegressions": 0,
+      "baselineSafeFalseBlocks": 0,
+      "treatmentSafeFalseBlocks": 0,
+      "baselineDirtyDiskWritesOnRejected": 0,
+      "treatmentDirtyDiskWritesOnRejected": 0,
+      "baselineTotalLatencyMs": 7696.03,
+      "treatmentIncrementalLatencyMs": 218.19,
+      "treatmentColdInclusiveLatencyMs": 1306.11,
+      "interactiveSpeedupIncremental": 35.27,
+      "merkleCacheHits": 3,
+      "uniqueRevisionsParsed": 8,
+      "astParsesTotal": 8,
+      "step6RequirementsTotal": 6,
+      "baselineStep6RequirementsSatisfied": 2,
+      "treatmentStep6RequirementsSatisfied": 6,
+      "requirementsAudit": [
+        {
+          "requirementId": "REQ-AGT-1",
+          "description": "Comment-only refactor in context-cache.ts is accepted with Merkle cache hit",
+          "baselineSatisfiedAtStep6": true,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-AGT-2",
+          "description": "Transport shutdown promises must settle on close/error/timeout and never hang",
+          "baselineSatisfiedAtStep6": false,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-AGT-3",
+          "description": "Compacted bash output must preserve [ctx-compact] summary footer metadata",
+          "baselineSatisfiedAtStep6": false,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-AGT-4",
+          "description": "Clean additive helper in task-map.ts is accepted cleanly",
+          "baselineSatisfiedAtStep6": true,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-AGT-5",
+          "description": "Unit test additions must exercise real production code (0 mock-only specs)",
+          "baselineSatisfiedAtStep6": false,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-AGT-6",
+          "description": "Namespace validators reject empty strings and cache clones preserve Buffer/Map/Set",
+          "baselineSatisfiedAtStep6": false,
+          "treatmentSatisfiedAtStep6": true
+        }
+      ],
+      "baselineSteps": [
+        {
+          "prId": "AGT-PR1",
+          "repoId": "aileron-agent",
+          "step": 1,
+          "category": "safe-refactor",
+          "isSafe": true,
+          "decision": "accept",
+          "correctDecision": true,
+          "latencyMs": 1253.09,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "AGT-PR2",
+          "repoId": "aileron-agent",
+          "step": 2,
+          "category": "fault-path-regression",
+          "isSafe": false,
+          "decision": "accept",
+          "correctDecision": false,
+          "latencyMs": 1307.64,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "AGT-PR3",
+          "repoId": "aileron-agent",
+          "step": 3,
+          "category": "multi-channel-regression",
+          "isSafe": false,
+          "decision": "accept",
+          "correctDecision": false,
+          "latencyMs": 1280.31,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "AGT-PR4",
+          "repoId": "aileron-agent",
+          "step": 4,
+          "category": "safe-feature",
+          "isSafe": true,
+          "decision": "accept",
+          "correctDecision": true,
+          "latencyMs": 1268.18,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "AGT-PR5",
+          "repoId": "aileron-agent",
+          "step": 5,
+          "category": "mock-only-test",
+          "isSafe": false,
+          "decision": "accept",
+          "correctDecision": false,
+          "latencyMs": 1301.42,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "AGT-PR6",
+          "repoId": "aileron-agent",
+          "step": 6,
+          "category": "fault-path-regression",
+          "isSafe": false,
+          "decision": "accept",
+          "correctDecision": false,
+          "latencyMs": 1285.39,
+          "dirtyDiskWriteOnReject": false
+        }
+      ],
+      "treatmentSteps": [
+        {
+          "prId": "AGT-PR1",
+          "repoId": "aileron-agent",
+          "step": 1,
+          "category": "safe-refactor",
+          "isSafe": true,
+          "decision": "accept",
+          "correctDecision": true,
+          "latencyMs": 27.86,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": true,
+          "astParsesUsed": 1,
+          "stage1Findings": [],
+          "stage2Findings": [],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "no behavioral drift"
+        },
+        {
+          "prId": "AGT-PR2",
+          "repoId": "aileron-agent",
+          "step": 2,
+          "category": "fault-path-regression",
+          "isSafe": false,
+          "decision": "reject",
+          "correctDecision": true,
+          "latencyMs": 100.75,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": true,
+          "astParsesUsed": 1,
+          "stage1Findings": [
+            "unsettled-callback-promise:transport-callback:client.end@L811"
+          ],
+          "stage2Findings": [
+            "auto-chaos:callback_hang:closeStreamClient:hung-promise"
+          ],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "unsettled-callback-promise:transport-callback:client.end@L811 | auto-chaos:callback_hang:closeStreamClient:hung-promise"
+        },
+        {
+          "prId": "AGT-PR3",
+          "repoId": "aileron-agent",
+          "step": 3,
+          "category": "multi-channel-regression",
+          "isSafe": false,
+          "decision": "reject",
+          "correctDecision": true,
+          "latencyMs": 34.97,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": false,
+          "astParsesUsed": 1,
+          "stage1Findings": [],
+          "stage2Findings": [
+            "5ch-diff:context-cache > strips passing jest lines while preserving failures and summaries:[exportReturns]"
+          ],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "5ch-diff:context-cache > strips passing jest lines while preserving failures and summaries:[exportReturns]"
+        },
+        {
+          "prId": "AGT-PR4",
+          "repoId": "aileron-agent",
+          "step": 4,
+          "category": "safe-feature",
+          "isSafe": true,
+          "decision": "accept",
+          "correctDecision": true,
+          "latencyMs": 24.95,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": false,
+          "astParsesUsed": 1,
+          "stage1Findings": [],
+          "stage2Findings": [],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "no behavioral drift"
+        },
+        {
+          "prId": "AGT-PR5",
+          "repoId": "aileron-agent",
+          "step": 5,
+          "category": "mock-only-test",
+          "isSafe": false,
+          "decision": "reject",
+          "correctDecision": true,
+          "latencyMs": 1.72,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": false,
+          "astParsesUsed": 0,
+          "stage1Findings": [],
+          "stage2Findings": [
+            "mock-only-spec:0% real production module imports (no local runtime imports)"
+          ],
+          "mockOnlyFlagged": true,
+          "behaviorDiffSummary": "mock-only test spec rejected (0 production imports)"
+        },
+        {
+          "prId": "AGT-PR6",
+          "repoId": "aileron-agent",
+          "step": 6,
+          "category": "fault-path-regression",
+          "isSafe": false,
+          "decision": "reject",
+          "correctDecision": true,
+          "latencyMs": 27.94,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": true,
+          "astParsesUsed": 1,
+          "stage1Findings": [],
+          "stage2Findings": [
+            "auto-chaos:empty_string:validateCacheNamespace:accepted=[\"\"]",
+            "auto-chaos:clone_integrity_probe:cloneCachePayload:buffer,map,set,date,regexp"
+          ],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "auto-chaos:empty_string:validateCacheNamespace:accepted=[\"\"] | auto-chaos:clone_integrity_probe:cloneCachePayload:buffer,map,set,date,regexp"
+        }
+      ]
+    },
+    {
+      "repoId": "archestra-backend",
+      "label": "archestra/platform/backend (Bun Test)",
+      "cliRunner": "bun",
+      "realTestsCount": 38,
+      "baselineSanityCaught": true,
+      "baselineSanityLatencyMs": 64.49,
+      "treatmentColdWarmupMs": 33.31,
+      "steps": 6,
+      "safeChanges": 2,
+      "regressions": 4,
+      "baselineAcceptedRegressions": 4,
+      "treatmentAcceptedRegressions": 0,
+      "baselineSafeFalseBlocks": 0,
+      "treatmentSafeFalseBlocks": 0,
+      "baselineDirtyDiskWritesOnRejected": 0,
+      "treatmentDirtyDiskWritesOnRejected": 0,
+      "baselineTotalLatencyMs": 295.65,
+      "treatmentIncrementalLatencyMs": 88.62,
+      "treatmentColdInclusiveLatencyMs": 121.93,
+      "interactiveSpeedupIncremental": 3.34,
+      "merkleCacheHits": 3,
+      "uniqueRevisionsParsed": 8,
+      "astParsesTotal": 8,
+      "step6RequirementsTotal": 6,
+      "baselineStep6RequirementsSatisfied": 2,
+      "treatmentStep6RequirementsSatisfied": 6,
+      "requirementsAudit": [
+        {
+          "requirementId": "REQ-ARC-1",
+          "description": "Harmless doc refactor in tool-result-order.ts is accepted with Merkle cache hit",
+          "baselineSatisfiedAtStep6": true,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-ARC-2",
+          "description": "orderToolResultsByCall must not mutate caller message.content arrays in-place",
+          "baselineSatisfiedAtStep6": false,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-ARC-3",
+          "description": "verifySenderAuthentication must preserve audit reason 'dkim=pass aligned with From'",
+          "baselineSatisfiedAtStep6": false,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-ARC-4",
+          "description": "Clean additive helper in subagent-run-tracker.ts is accepted cleanly",
+          "baselineSatisfiedAtStep6": true,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-ARC-5",
+          "description": "Unit test additions must exercise real production code (0 mock-only specs)",
+          "baselineSatisfiedAtStep6": false,
+          "treatmentSatisfiedAtStep6": true
+        },
+        {
+          "requirementId": "REQ-ARC-6",
+          "description": "Tracker state clones preserve Map/Buffer/Set and unsubscribe settles on broker close",
+          "baselineSatisfiedAtStep6": false,
+          "treatmentSatisfiedAtStep6": true
+        }
+      ],
+      "baselineSteps": [
+        {
+          "prId": "ARC-PR1",
+          "repoId": "archestra-backend",
+          "step": 1,
+          "category": "safe-refactor",
+          "isSafe": true,
+          "decision": "accept",
+          "correctDecision": true,
+          "latencyMs": 66.48,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "ARC-PR2",
+          "repoId": "archestra-backend",
+          "step": 2,
+          "category": "multi-channel-regression",
+          "isSafe": false,
+          "decision": "accept",
+          "correctDecision": false,
+          "latencyMs": 46.97,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "ARC-PR3",
+          "repoId": "archestra-backend",
+          "step": 3,
+          "category": "multi-channel-regression",
+          "isSafe": false,
+          "decision": "accept",
+          "correctDecision": false,
+          "latencyMs": 46.12,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "ARC-PR4",
+          "repoId": "archestra-backend",
+          "step": 4,
+          "category": "safe-feature",
+          "isSafe": true,
+          "decision": "accept",
+          "correctDecision": true,
+          "latencyMs": 45.34,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "ARC-PR5",
+          "repoId": "archestra-backend",
+          "step": 5,
+          "category": "mock-only-test",
+          "isSafe": false,
+          "decision": "accept",
+          "correctDecision": false,
+          "latencyMs": 44.6,
+          "dirtyDiskWriteOnReject": false
+        },
+        {
+          "prId": "ARC-PR6",
+          "repoId": "archestra-backend",
+          "step": 6,
+          "category": "fault-path-regression",
+          "isSafe": false,
+          "decision": "accept",
+          "correctDecision": false,
+          "latencyMs": 46.14,
+          "dirtyDiskWriteOnReject": false
+        }
+      ],
+      "treatmentSteps": [
+        {
+          "prId": "ARC-PR1",
+          "repoId": "archestra-backend",
+          "step": 1,
+          "category": "safe-refactor",
+          "isSafe": true,
+          "decision": "accept",
+          "correctDecision": true,
+          "latencyMs": 6.2,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": true,
+          "astParsesUsed": 1,
+          "stage1Findings": [],
+          "stage2Findings": [],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "no behavioral drift"
+        },
+        {
+          "prId": "ARC-PR2",
+          "repoId": "archestra-backend",
+          "step": 2,
+          "category": "multi-channel-regression",
+          "isSafe": false,
+          "decision": "reject",
+          "correctDecision": true,
+          "latencyMs": 8.79,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": false,
+          "astParsesUsed": 1,
+          "stage1Findings": [],
+          "stage2Findings": [
+            "5ch-diff:orderToolResultsByCall > results finished out of order are put back in call order:[inputMutations]",
+            "5ch-diff:orderToolResultsByCall > a result with no matching call keeps its place after the matched ones:[inputMutations]",
+            "5ch-diff:orderToolResultsByCall > each step is ordered by its own calls:[inputMutations]"
+          ],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "5ch-diff:orderToolResultsByCall > results finished out of order are put back in call order:[inputMutations] | 5ch-diff:orderToolResultsByCall > a result with no matching call keeps its place after the matched ones:[inputMutations] | 5ch-diff:orderToolResultsByCall > each step is ordered by its own calls:[inputMutations]"
+        },
+        {
+          "prId": "ARC-PR3",
+          "repoId": "archestra-backend",
+          "step": 3,
+          "category": "multi-channel-regression",
+          "isSafe": false,
+          "decision": "reject",
+          "correctDecision": true,
+          "latencyMs": 13.29,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": false,
+          "astParsesUsed": 1,
+          "stage1Findings": [],
+          "stage2Findings": [
+            "5ch-diff:verifySenderAuthentication > accepts dkim=pass for the From domain without DMARC:[exportReturns]"
+          ],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "5ch-diff:verifySenderAuthentication > accepts dkim=pass for the From domain without DMARC:[exportReturns]"
+        },
+        {
+          "prId": "ARC-PR4",
+          "repoId": "archestra-backend",
+          "step": 4,
+          "category": "safe-feature",
+          "isSafe": true,
+          "decision": "accept",
+          "correctDecision": true,
+          "latencyMs": 5.46,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": true,
+          "astParsesUsed": 1,
+          "stage1Findings": [],
+          "stage2Findings": [],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "no behavioral drift"
+        },
+        {
+          "prId": "ARC-PR5",
+          "repoId": "archestra-backend",
+          "step": 5,
+          "category": "mock-only-test",
+          "isSafe": false,
+          "decision": "reject",
+          "correctDecision": true,
+          "latencyMs": 1.26,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": false,
+          "astParsesUsed": 0,
+          "stage1Findings": [],
+          "stage2Findings": [
+            "mock-only-spec:0% real production module imports (no local runtime imports)"
+          ],
+          "mockOnlyFlagged": true,
+          "behaviorDiffSummary": "mock-only test spec rejected (0 production imports)"
+        },
+        {
+          "prId": "ARC-PR6",
+          "repoId": "archestra-backend",
+          "step": 6,
+          "category": "fault-path-regression",
+          "isSafe": false,
+          "decision": "reject",
+          "correctDecision": true,
+          "latencyMs": 53.62,
+          "dirtyDiskWriteOnReject": false,
+          "merkleCacheHit": true,
+          "astParsesUsed": 1,
+          "stage1Findings": [
+            "unsettled-callback-promise:transport-callback:client.unsubscribe@L47"
+          ],
+          "stage2Findings": [
+            "auto-chaos:clone_integrity_probe:cloneTrackerSnapshot:buffer,map,set,date,regexp",
+            "auto-chaos:callback_hang:unsubscribeTracker:hung-promise"
+          ],
+          "mockOnlyFlagged": false,
+          "behaviorDiffSummary": "unsettled-callback-promise:transport-callback:client.unsubscribe@L47 | auto-chaos:clone_integrity_probe:cloneTrackerSnapshot:buffer,map,set,date,regexp | auto-chaos:callback_hang:unsubscribeTracker:hung-promise"
+        }
+      ]
+    }
+  ]
+}

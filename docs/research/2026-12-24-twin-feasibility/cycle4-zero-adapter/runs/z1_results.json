@@ -1,0 +1,349 @@
+{
+  "methodology": {
+    "adapterCodeLines": 0,
+    "maxReachableBranchSitesPerModule": 18,
+    "timeoutPolicy": "Each mutant executes in an isolated Bun Worker with a calibrated wall-clock timeout (4x uninstrumented baseline, clamped 3.5s-18s). Non-terminating mutants (infinite loops) are terminated and credited as KILLED by BOTH original unit tests and the Twin.",
+    "denominatorNote": "Primary non-tautological metrics use totalMechanicalMutantsTested (all compiled reachable flipped branch mutants) and originalTestsSurvivedTotal (all mutants passing original unit tests, including silent/equivalent mutants). Observable-diff counts are reported separately for transparency."
+  },
+  "summary": {
+    "modules": 6,
+    "totalOriginalPassingTests": 57,
+    "totalMechanicalMutantsTested": 150,
+    "totalMutantsTimedOut": 3,
+    "mutantsWithActualBehavioralChange": 142,
+    "originalTestsCaught": 128,
+    "originalTestsSurvivedTotal": 22,
+    "originalTestsSurvivedEscaped": 14,
+    "originalTestsMutationScore": 0.8533,
+    "zeroAdapterTwinMutationScore": 0.9467,
+    "originalTestsCatchRateOverObservableDiffs": 0.9014,
+    "zeroAdapterTwinCaught": 142,
+    "zeroAdapterTwinEscapedTotal": 8,
+    "zeroAdapterTwinEscapedObservable": 0,
+    "escapedMutantReductionOverAllSurvivors": 0.6364,
+    "escapedMutantReductionOverObservableDiffs": 1,
+    "caughtExclusivelyByZeroAdapterTwin": 14,
+    "channelHitsAmongSurvived": {
+      "boundaryCalls": 2,
+      "exportReturns": 12,
+      "postStates": 1,
+      "signals": 1
+    },
+    "harmlessRefactorsTested": 23,
+    "opaqueSnapshotFalseRejects": 23,
+    "zeroAdapterTwinFalseRejects": 0,
+    "opaqueSnapshotFalsePositiveRate": 1,
+    "zeroAdapterTwinFalsePositiveRate": 0
+  },
+  "perModule": [
+    {
+      "id": "archestra-5433-migration-linter",
+      "repo": "archestra",
+      "originalPassingTests": 18,
+      "reachableBranchSitesSampled": 18,
+      "mutantsTested": 35,
+      "mutantsTimedOut": 0,
+      "mutantsWithActualBehaviorChange": 34,
+      "originalTestsCaught": 34,
+      "originalTestsSurvivedTotal": 1,
+      "originalTestsSurvived": 0,
+      "twinCaughtTotal": 34,
+      "twinCaughtAmongSurvived": 0,
+      "twinMissedOriginalFails": 0,
+      "originalTestsMutationScore": 0.9714,
+      "zeroAdapterTwinMutationScore": 0.9714,
+      "escapedMutantReductionAllSurvivors": 0,
+      "channelHitsAmongSurvived": {},
+      "harmlessRefactorsTested": 3,
+      "opaqueSnapshotFalseRejects": 3,
+      "twinFalseRejects": 0,
+      "examplesCaughtOnlyByTwin": [],
+      "detailedEscapedExamples": []
+    },
+    {
+      "id": "archestra-6537-skill-layout",
+      "repo": "archestra",
+      "originalPassingTests": 4,
+      "reachableBranchSitesSampled": 12,
+      "mutantsTested": 15,
+      "mutantsTimedOut": 0,
+      "mutantsWithActualBehaviorChange": 15,
+      "originalTestsCaught": 9,
+      "originalTestsSurvivedTotal": 6,
+      "originalTestsSurvived": 6,
+      "twinCaughtTotal": 15,
+      "twinCaughtAmongSurvived": 6,
+      "twinMissedOriginalFails": 0,
+      "originalTestsMutationScore": 0.6,
+      "zeroAdapterTwinMutationScore": 1,
+      "escapedMutantReductionAllSurvivors": 1,
+      "channelHitsAmongSurvived": {
+        "exportReturns": 6
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "examplesCaughtOnlyByTwin": [
+        "L164 (skill.license=true) -> SURVIVED original tests, CAUGHT by Twin: computeLayout > drops resource files whose path collides only by case:[exportReturns]",
+        "L165 (skill.compatibility=true) -> SURVIVED original tests, CAUGHT by Twin: computeLayout > drops resource files whose path collides only by case:[exportReturns]",
+        "L166 (skill.allowedTools=true) -> SURVIVED original tests, CAUGHT by Twin: computeLayout > drops resource files whose path collides only by case:[exportReturns]",
+        "L167 (skill.templated=true) -> SURVIVED original tests, CAUGHT by Twin: computeLayout > drops resource files whose path collides only by case:[exportReturns]"
+      ],
+      "detailedEscapedExamples": [
+        {
+          "line": 164,
+          "enclosingFn": "buildSkillMarkdown",
+          "expr": "skill.license",
+          "forcedValue": true,
+          "firstDiff": "computeLayout > drops resource files whose path collides only by case:[exportReturns]",
+          "diffDetails": [
+            "computeLayout > drops resource files whose path collides only by case: exportReturns(computeLayout: [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\ => [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\)",
+            "computeLayout > keeps files whose names merely contain dots but are not `..` segments: exportReturns(computeLayout: [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\ => [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\)"
+          ]
+        },
+        {
+          "line": 165,
+          "enclosingFn": "buildSkillMarkdown",
+          "expr": "skill.compatibility",
+          "forcedValue": true,
+          "firstDiff": "computeLayout > drops resource files whose path collides only by case:[exportReturns]",
+          "diffDetails": [
+            "computeLayout > drops resource files whose path collides only by case: exportReturns(computeLayout: [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\ => [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\)",
+            "computeLayout > keeps files whose names merely contain dots but are not `..` segments: exportReturns(computeLayout: [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\ => [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\)"
+          ]
+        },
+        {
+          "line": 166,
+          "enclosingFn": "buildSkillMarkdown",
+          "expr": "skill.allowedTools",
+          "forcedValue": true,
+          "firstDiff": "computeLayout > drops resource files whose path collides only by case:[exportReturns]",
+          "diffDetails": [
+            "computeLayout > drops resource files whose path collides only by case: exportReturns(computeLayout: [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\ => [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\)",
+            "computeLayout > keeps files whose names merely contain dots but are not `..` segments: exportReturns(computeLayout: [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\ => [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\)"
+          ]
+        },
+        {
+          "line": 167,
+          "enclosingFn": "buildSkillMarkdown",
+          "expr": "skill.templated",
+          "forcedValue": true,
+          "firstDiff": "computeLayout > drops resource files whose path collides only by case:[exportReturns]",
+          "diffDetails": [
+            "computeLayout > drops resource files whose path collides only by case: exportReturns(computeLayout: [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\ => [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\)",
+            "computeLayout > keeps files whose names merely contain dots but are not `..` segments: exportReturns(computeLayout: [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\ => [{\"content\":\"{\\n  \\\"name\\\": \\\"org-abcd1234-skills\\)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archestra-12907-notion-connector",
+      "repo": "archestra",
+      "originalPassingTests": 24,
+      "reachableBranchSitesSampled": 18,
+      "mutantsTested": 31,
+      "mutantsTimedOut": 1,
+      "mutantsWithActualBehaviorChange": 31,
+      "originalTestsCaught": 28,
+      "originalTestsSurvivedTotal": 3,
+      "originalTestsSurvived": 3,
+      "twinCaughtTotal": 31,
+      "twinCaughtAmongSurvived": 3,
+      "twinMissedOriginalFails": 0,
+      "originalTestsMutationScore": 0.9032,
+      "zeroAdapterTwinMutationScore": 1,
+      "escapedMutantReductionAllSurvivors": 1,
+      "channelHitsAmongSurvived": {
+        "boundaryCalls": 2,
+        "exportReturns": 1,
+        "postStates": 1,
+        "signals": 1
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "examplesCaughtOnlyByTwin": [
+        "L262 (cursor=true) -> SURVIVED original tests, CAUGHT by Twin: NotionConnector > permission sync > syncGroups yields one workspace-scoped members group rostered from the paginated user listing:[boundaryCalls]",
+        "L603 (cursor=true) -> SURVIVED original tests, CAUGHT by Twin: NotionConnector > sync — search mode (no IDs) > yields a batch of documents from search results:[boundaryCalls]",
+        "L611 (!response.ok=false) -> SURVIVED original tests, CAUGHT by Twin: NotionConnector > sync — search mode (no IDs) > skips page and continues sync when block content fetch fails:[exportReturns,postStates,signals]"
+      ],
+      "detailedEscapedExamples": [
+        {
+          "line": 262,
+          "enclosingFn": "NotionConnector.syncGroups",
+          "expr": "cursor",
+          "forcedValue": true,
+          "firstDiff": "NotionConnector > permission sync > syncGroups yields one workspace-scoped members group rostered from the paginated user listing:[boundaryCalls]",
+          "diffDetails": [
+            "NotionConnector > permission sync > syncGroups yields one workspace-scoped members group rostered from the paginated user listing: boundaryCalls(3->3)",
+            "NotionConnector > permission sync > syncGroups throws on an upstream failure instead of yielding a partial roster: boundaryCalls(3->3)"
+          ]
+        },
+        {
+          "line": 603,
+          "enclosingFn": "NotionConnector.fetchPageContent",
+          "expr": "cursor",
+          "forcedValue": true,
+          "firstDiff": "NotionConnector > sync — search mode (no IDs) > yields a batch of documents from search results:[boundaryCalls]",
+          "diffDetails": [
+            "NotionConnector > sync — search mode (no IDs) > yields a batch of documents from search results: boundaryCalls(3->3)",
+            "NotionConnector > sync — search mode (no IDs) > paginates through multiple search pages using cursor: boundaryCalls(4->4)"
+          ]
+        },
+        {
+          "line": 611,
+          "enclosingFn": "NotionConnector.fetchPageContent",
+          "expr": "!response.ok",
+          "forcedValue": false,
+          "firstDiff": "NotionConnector > sync — search mode (no IDs) > skips page and continues sync when block content fetch fails:[exportReturns,postStates,signals]",
+          "diffDetails": [
+            "NotionConnector > sync — search mode (no IDs) > skips page and continues sync when block content fetch fails: exportReturns(NotionConnector.flushFailures: [{\"error\":\"Failed to fetch blocks for page-2: HTTP => [{\"error\":\"response.json is not a function. (In 'r); postStates(12->12); signals(1->1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aileron-behavior-trace",
+      "repo": "aileron-ide",
+      "originalPassingTests": 4,
+      "reachableBranchSitesSampled": 18,
+      "mutantsTested": 31,
+      "mutantsTimedOut": 0,
+      "mutantsWithActualBehaviorChange": 29,
+      "originalTestsCaught": 27,
+      "originalTestsSurvivedTotal": 4,
+      "originalTestsSurvived": 2,
+      "twinCaughtTotal": 29,
+      "twinCaughtAmongSurvived": 2,
+      "twinMissedOriginalFails": 0,
+      "originalTestsMutationScore": 0.871,
+      "zeroAdapterTwinMutationScore": 0.9355,
+      "escapedMutantReductionAllSurvivors": 0.5,
+      "channelHitsAmongSurvived": {
+        "exportReturns": 2
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "examplesCaughtOnlyByTwin": [
+        "L133 (keys.has(key) || !key || !outcome || outcome === \"=true) -> SURVIVED original tests, CAUGHT by Twin: terminal diff distinguishes effects, path costs and missing attempts:[exportReturns]",
+        "L153 (reached.size !== nodes.length || paths.size !== no=true) -> SURVIVED original tests, CAUGHT by Twin: terminal diff distinguishes effects, path costs and missing attempts:[exportReturns]"
+      ],
+      "detailedEscapedExamples": [
+        {
+          "line": 133,
+          "enclosingFn": "traceGraph",
+          "expr": "keys.has(key) || !key || !outcome || outcome === \"unknown\"",
+          "forcedValue": true,
+          "firstDiff": "terminal diff distinguishes effects, path costs and missing attempts:[exportReturns]",
+          "diffDetails": [
+            "terminal diff distinguishes effects, path costs and missing attempts: exportReturns(traceGraph: {\"attempt\":\"1\",\"complete\":true,\"edges\":[{\"kind\":\"h => {\"attempt\":\"1\",\"complete\":false,\"edges\":[{\"kind\":\")",
+            "replay renumbers events without changing the route, and isolates sibling effects: exportReturns(traceGraph: {\"attempt\":\"1\",\"complete\":true,\"edges\":[{\"kind\":\"h => {\"attempt\":\"1\",\"complete\":false,\"edges\":[{\"kind\":\")"
+          ]
+        },
+        {
+          "line": 153,
+          "enclosingFn": "traceGraph",
+          "expr": "reached.size !== nodes.length || paths.size !== nodes.length",
+          "forcedValue": true,
+          "firstDiff": "terminal diff distinguishes effects, path costs and missing attempts:[exportReturns]",
+          "diffDetails": [
+            "terminal diff distinguishes effects, path costs and missing attempts: exportReturns(traceGraph: {\"attempt\":\"1\",\"complete\":true,\"edges\":[{\"kind\":\"h => {\"attempt\":\"1\",\"complete\":false,\"edges\":[{\"kind\":\")",
+            "replay renumbers events without changing the route, and isolates sibling effects: exportReturns(traceGraph: {\"attempt\":\"1\",\"complete\":true,\"edges\":[{\"kind\":\"h => {\"attempt\":\"1\",\"complete\":false,\"edges\":[{\"kind\":\")"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aileron-behavior-merkle",
+      "repo": "aileron-ide",
+      "originalPassingTests": 3,
+      "reachableBranchSitesSampled": 6,
+      "mutantsTested": 12,
+      "mutantsTimedOut": 2,
+      "mutantsWithActualBehaviorChange": 11,
+      "originalTestsCaught": 9,
+      "originalTestsSurvivedTotal": 3,
+      "originalTestsSurvived": 2,
+      "twinCaughtTotal": 11,
+      "twinCaughtAmongSurvived": 2,
+      "twinMissedOriginalFails": 0,
+      "originalTestsMutationScore": 0.75,
+      "zeroAdapterTwinMutationScore": 0.9167,
+      "escapedMutantReductionAllSurvivors": 0.6667,
+      "channelHitsAmongSurvived": {
+        "exportReturns": 2
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "examplesCaughtOnlyByTwin": [
+        "L64 (nodes.has(target)=false) -> SURVIVED original tests, CAUGHT by Twin: cycles share dependency invalidation, including removed targets:[exportReturns]",
+        "L64 (nodes.has(target)=true) -> SURVIVED original tests, CAUGHT by Twin: cycles share dependency invalidation, including removed targets:[exportReturns]"
+      ],
+      "detailedEscapedExamples": [
+        {
+          "line": 64,
+          "enclosingFn": "behaviorTree",
+          "expr": "nodes.has(target)",
+          "forcedValue": false,
+          "firstDiff": "cycles share dependency invalidation, including removed targets:[exportReturns]",
+          "diffDetails": [
+            "cycles share dependency invalidation, including removed targets: exportReturns(behaviorTree: {\"affected\":[\"a\",\"b\",\"c\",\"d\"],\"hashes\":{},\"removed => {\"affected\":[\"a\",\"b\",\"c\",\"d\"],\"hashes\":{},\"removed)",
+            "edges change independently of source and enumeration order: exportReturns(behaviorTree: {\"affected\":[\"a\",\"b\",\"c\",\"d\"],\"hashes\":{},\"removed => {\"affected\":[\"a\",\"b\",\"c\",\"d\"],\"hashes\":{},\"removed)"
+          ]
+        },
+        {
+          "line": 64,
+          "enclosingFn": "behaviorTree",
+          "expr": "nodes.has(target)",
+          "forcedValue": true,
+          "firstDiff": "cycles share dependency invalidation, including removed targets:[exportReturns]",
+          "diffDetails": [
+            "cycles share dependency invalidation, including removed targets: exportReturns(behaviorTree: {\"affected\":[\"a\",\"b\"],\"hashes\":{},\"removed\":[\"c\"], => {\"affected\":[\"a\",\"b\"],\"hashes\":{},\"removed\":[\"c\"],)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aileron-intent",
+      "repo": "aileron-ide",
+      "originalPassingTests": 4,
+      "reachableBranchSitesSampled": 14,
+      "mutantsTested": 26,
+      "mutantsTimedOut": 0,
+      "mutantsWithActualBehaviorChange": 22,
+      "originalTestsCaught": 21,
+      "originalTestsSurvivedTotal": 5,
+      "originalTestsSurvived": 1,
+      "twinCaughtTotal": 22,
+      "twinCaughtAmongSurvived": 1,
+      "twinMissedOriginalFails": 0,
+      "originalTestsMutationScore": 0.8077,
+      "zeroAdapterTwinMutationScore": 0.8462,
+      "escapedMutantReductionAllSurvivors": 0.2,
+      "channelHitsAmongSurvived": {
+        "exportReturns": 1
+      },
+      "harmlessRefactorsTested": 4,
+      "opaqueSnapshotFalseRejects": 4,
+      "twinFalseRejects": 0,
+      "examplesCaughtOnlyByTwin": [
+        "L70 (options.length=true) -> SURVIVED original tests, CAUGHT by Twin: project a behavioral example without providing a target:[exportReturns]"
+      ],
+      "detailedEscapedExamples": [
+        {
+          "line": 70,
+          "enclosingFn": "planIntent",
+          "expr": "options.length",
+          "forcedValue": true,
+          "firstDiff": "project a behavioral example without providing a target:[exportReturns]",
+          "diffDetails": [
+            "project a behavioral example without providing a target: exportReturns(planIntent: {\"kind\":\"unresolved\",\"reason\":\"unsupported\"} => {\"kind\":\"unresolved\",\"reason\":\"ambiguous\"})",
+            "ground a filter in an explicit true flag: exportReturns(planIntent: {\"kind\":\"unresolved\",\"reason\":\"unsupported\"} => {\"kind\":\"unresolved\",\"reason\":\"ambiguous\"})"
+          ]
+        }
+      ]
+    }
+  ]
+}

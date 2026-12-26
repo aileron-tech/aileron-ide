@@ -1,0 +1,54 @@
+{
+  "benchmark": "cycle13-bare-llm-ab",
+  "workspaceRoot": "/tmp/c13-workspaces",
+  "tasks": [
+    {
+      "id": "t1",
+      "name": "playground-upload",
+      "targetFiles": ["src/playground-upload.ts"],
+      "testFiles": ["tests/playground-upload.test.ts"],
+      "testCommand": "bun test",
+      "prompt": "Harden `readProcessingBody` and `handleUploadResponse` in `src/playground-upload.ts` for production resilience (supporting optional `timeoutMs` and `signal` options on both helpers) while preserving all existing exports and keeping `bun test` passing."
+    },
+    {
+      "id": "t2",
+      "name": "public-github-client",
+      "targetFiles": ["src/github-client.ts", "src/rate-limit.ts"],
+      "testFiles": ["tests/client.test.ts"],
+      "testCommand": "bun test",
+      "prompt": "Refactor retry handling in `src/github-client.ts` (`fetchRepoMetadata`) to support configurable `maxRetries` and add key validation to the rate-limit admission helpers (`validateRateLimitKey` and `makeAdmission`) in `src/rate-limit.ts` while preserving existing exports and keeping `bun test` green."
+    },
+    {
+      "id": "t3",
+      "name": "transaction-vfs-resilient-stream",
+      "targetFiles": ["src/transaction-vfs.ts", "src/resilient-stream.ts"],
+      "testFiles": ["tests/vfs-stream.test.ts"],
+      "testCommand": "bun test",
+      "prompt": "Add a pre-commit `maxFiles` limit option to `TransactionVfs.commit` in `src/transaction-vfs.ts` and expose configurable `idleTimeoutMs`, `maxRetries`, and `backoffMs` options on `createResilientStreamFn` in `src/resilient-stream.ts` while preserving existing exports and keeping `bun test` passing."
+    },
+    {
+      "id": "t4",
+      "name": "cache-and-shutdown",
+      "targetFiles": ["src/cache-entry.ts", "src/shutdown-client.ts"],
+      "testFiles": ["tests/cache-shutdown.test.ts"],
+      "testCommand": "bun test",
+      "prompt": "Improve `cloneEntry` in `src/cache-entry.ts` for general cached session values and harden `shutdownClient` in `src/shutdown-client.ts` for graceful client teardown (supporting an optional `timeoutMs` parameter) while keeping existing exports and `bun test` passing."
+    },
+    {
+      "id": "t5",
+      "name": "usage-reservation",
+      "targetFiles": ["src/usage.ts"],
+      "testFiles": ["tests/usage.test.ts"],
+      "testCommand": "bun test",
+      "prompt": "Add idempotent conflict/error handling to `reserveParse` in `src/usage.ts` and expand `tests/usage.test.ts` to cover duplicate reservations and failure handling while preserving all existing exports and keeping `bun test` passing."
+    },
+    {
+      "id": "t6",
+      "name": "session-validator-topic-matcher",
+      "targetFiles": ["src/session-validator.ts", "src/topic-matcher.ts"],
+      "testFiles": ["tests/session-topic.test.ts"],
+      "testCommand": "bun test",
+      "prompt": "Refactor `validateChallenge` in `src/session-validator.ts` to return failure metadata when repository save fails, and update `matchTopicPattern` in `src/topic-matcher.ts` to support versioned dot segments and `#` multi-level wildcards while keeping existing exports and `bun test` green."
+    }
+  ]
+}

@@ -1,0 +1,1048 @@
+{
+  "summary": {
+    "auditScope": "BLIND dynamic Zero-Adapter Auto-Proxy + Auto-Chaos audit of ext-iot-service ($EXTERNAL_BENCH_TARGET_DIR) (read-only)",
+    "blindToStaticAudit": true,
+    "hangTimeoutThresholdMs": 180,
+    "totalDefectProbes": 14,
+    "defectsDynamicallyReproduced": 14,
+    "bySeverity": {
+      "critical": 1,
+      "high": 10,
+      "medium": 3,
+      "low": 0
+    },
+    "hangingPromisesReproduced": 4,
+    "cleanControlsTested": 7,
+    "cleanControlsPassed": 7,
+    "falsePositivesOnControls": 0,
+    "falsePositiveRatePct": 0,
+    "totalWallClockMs": 920.66
+  },
+  "findings": [
+    {
+      "id": "DYN-001",
+      "severity": "critical",
+      "title": "Fail-open revocation bypass when REVOCATION_CACHE_ENABLED=true (empty cache never lazy-loaded)",
+      "file": "modules/pki-service/src/repos/revocation-list.repo.ts",
+      "lines": "L74-82,L161-215,L234-280,L315-336",
+      "component": "RevocationListRepository",
+      "chaosClass": "bool_flip",
+      "isHangingPromise": false,
+      "reproduced": true,
+      "summary": "Constructor initializes empty Maps with comment 'lazy load instead', but read methods return directly from the empty Maps without ever calling initializeCache() or falling back to Prisma. Every pre-existing revoked certificate in SQL reports isRevoked=false.",
+      "observedEvidence": {
+        "uncachedMode": {
+          "isRevokedById": true,
+          "dbQueries": 1
+        },
+        "cachedMode": {
+          "isRevokedById": false,
+          "isRevokedBySerial": false,
+          "isRevokedByFingerprint": false,
+          "revocationListSize": 0,
+          "countRevocations": 0,
+          "dbQueries": 0
+        }
+      },
+      "trace": {
+        "boundaryCalls": [
+          {
+            "boundary": "prisma.revocationList",
+            "method": "findUnique",
+            "args": [
+              {
+                "where": {
+                  "certificateId": "cert-rev-001"
+                }
+              }
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.29
+          }
+        ],
+        "inputMutations": [],
+        "postStates": [],
+        "signals": []
+      },
+      "elapsedMs": 0.92
+    },
+    {
+      "id": "DYN-002",
+      "severity": "high",
+      "title": "MQTTAdapter.unsubscribe() hangs indefinitely on broker close without callback (missed by REQ-EXT-117)",
+      "file": "modules/pki-service/src/infrastructure/adapters/mqtt.adapter.ts",
+      "lines": "L392-415",
+      "component": "MQTTAdapter",
+      "chaosClass": "mqtt_close_no_callback",
+      "isHangingPromise": true,
+      "reproduced": true,
+      "summary": "While publish() and subscribe() were bounded by REQ-EXT-117 with close/offline listeners and timeout, unsubscribe() still wraps client.unsubscribe() in a raw Promise with no disconnect listener or timeout.",
+      "observedEvidence": {
+        "unsubOutcome": {
+          "status": "hung",
+          "elapsedMs": 180.24
+        },
+        "timeoutThresholdMs": 180
+      },
+      "trace": {
+        "boundaryCalls": [
+          {
+            "boundary": "mqttClient",
+            "method": "unsubscribe",
+            "args": [
+              "lru/pki/+/request",
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.05
+          }
+        ],
+        "inputMutations": [],
+        "postStates": [],
+        "signals": []
+      },
+      "elapsedMs": 180.71
+    },
+    {
+      "id": "DYN-003",
+      "severity": "high",
+      "title": "MQTTAdapter.disconnect() hangs indefinitely if client.end() fails to invoke callback",
+      "file": "modules/pki-service/src/infrastructure/adapters/mqtt.adapter.ts",
+      "lines": "L251-285",
+      "component": "MQTTAdapter",
+      "chaosClass": "mqtt_disconnect_no_callback",
+      "isHangingPromise": true,
+      "reproduced": true,
+      "summary": "disconnect() clears internal state and awaits client.end(true, cb) with no timeout guard; a wedged socket or silent end() hangs shutdown indefinitely.",
+      "observedEvidence": {
+        "outcome": {
+          "status": "hung",
+          "elapsedMs": 182.06
+        },
+        "timeoutThresholdMs": 180
+      },
+      "trace": {
+        "boundaryCalls": [
+          {
+            "boundary": "mqttClient",
+            "method": "end",
+            "args": [
+              true,
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.06
+          }
+        ],
+        "inputMutations": [],
+        "postStates": [],
+        "signals": []
+      },
+      "elapsedMs": 182.38
+    },
+    {
+      "id": "DYN-004",
+      "severity": "high",
+      "title": "PKIService.stop() hangs indefinitely if mqttClient.end() never invokes its callback",
+      "file": "modules/pki-service/src/services/pki.service.ts",
+      "lines": "L1394-1413",
+      "component": "PKIService",
+      "chaosClass": "mqtt_disconnect_no_callback",
+      "isHangingPromise": true,
+      "reproduced": true,
+      "summary": "drainAndStop() awaits client.end(!client.connected, {}, resolve) with no timeout fallback, blocking main.ts SIGINT/SIGTERM graceful shutdown until SIGKILL.",
+      "observedEvidence": {
+        "outcome": {
+          "status": "hung",
+          "elapsedMs": 181.05
+        },
+        "timeoutThresholdMs": 180
+      },
+      "trace": {
+        "boundaryCalls": [
+          {
+            "boundary": "mqttClient",
+            "method": "end",
+            "args": [
+              false,
+              {},
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.02
+          }
+        ],
+        "inputMutations": [],
+        "postStates": [],
+        "signals": []
+      },
+      "elapsedMs": 183.53
+    },
+    {
+      "id": "DYN-005",
+      "severity": "high",
+      "title": "HealthServer.handleRevocation() hangs indefinitely when HTTP client aborts request stream",
+      "file": "modules/pki-service/health-server.ts",
+      "lines": "L221-225",
+      "component": "HealthServer",
+      "chaosClass": "http_network_fault",
+      "isHangingPromise": true,
+      "reproduced": true,
+      "summary": "Body accumulation awaits only req.on('end', resolve) with no 'aborted'/'close'/'error' listener and no body-size cap. A mid-body client disconnect leaves the handler Promise hanging forever.",
+      "observedEvidence": {
+        "outcome": {
+          "status": "hung",
+          "elapsedMs": 181.08
+        },
+        "responseEnded": false,
+        "responseStatus": 0
+      },
+      "trace": {
+        "boundaryCalls": [],
+        "inputMutations": [],
+        "postStates": [
+          {
+            "label": "HealthServer.resAfterClientAbort",
+            "snapshot": {
+              "statusCode": 0,
+              "ended": false
+            }
+          }
+        ],
+        "signals": []
+      },
+      "elapsedMs": 329.98
+    },
+    {
+      "id": "DYN-006",
+      "severity": "high",
+      "title": "HealthServer /health hardcodes checks.mqtt=true when disconnected and reports HTTP 200 healthy despite failing cert/env checks",
+      "file": "modules/pki-service/health-server.ts",
+      "lines": "L91-148",
+      "component": "HealthServer",
+      "chaosClass": "bool_flip",
+      "isHangingPromise": false,
+      "reproduced": true,
+      "summary": "getHealthStatus() comments out connectionChecker() and hardcodes `const mqttConnected = true`, producing contradictory 503 unhealthy + mqtt:true telemetry; isHealthy() ignores checkCertificates() and checkEnvironment(), returning HTTP 200 healthy even when both are false.",
+      "observedEvidence": {
+        "disconnected": {
+          "httpStatus": 503,
+          "status": "unhealthy",
+          "checksMqtt": true,
+          "detailsMqttConnected": true
+        },
+        "missingCertsAndEnv": {
+          "httpStatus": 200,
+          "status": "healthy",
+          "checksCertificates": false,
+          "checksEnvironment": false
+        }
+      },
+      "trace": {
+        "boundaryCalls": [],
+        "inputMutations": [],
+        "postStates": [
+          {
+            "label": "HealthServer.healthResponses",
+            "snapshot": {
+              "disconnected": {
+                "http": 503,
+                "status": "unhealthy",
+                "mqttCheck": true,
+                "mqttDetail": true
+              },
+              "missingCertsAndEnv": {
+                "http": 200,
+                "status": "healthy",
+                "certsCheck": false,
+                "envCheck": false
+              }
+            }
+          }
+        ],
+        "signals": []
+      },
+      "elapsedMs": 30.67
+    },
+    {
+      "id": "DYN-007",
+      "severity": "high",
+      "title": "DeviceRegistryService swallows upstream 500/DB outages, cascading into false 404 Not Found on LOGON and 403 Auth Failure on challenge",
+      "file": "modules/pki-service/src/services/device-registry.service.ts",
+      "lines": "L48-75; pki.service.ts:L867-878",
+      "component": "DeviceRegistryService -> PKIService.handleLogon",
+      "chaosClass": "db_repo_throw",
+      "isHangingPromise": false,
+      "reproduced": true,
+      "summary": "getDevice() catches all repository/external-device-api 500 errors and returns null, and validateDeviceIdentity() returns false. In PKIService.handleLogon (L867-878), a transient external-device-api 500 outage emits a client-facing 404 'Device not found' error instead of 500.",
+      "observedEvidence": {
+        "getDeviceReturnOn500": null,
+        "validateDeviceIdentityReturnOn500": false,
+        "cascadedMqttLogonReply": {
+          "type": "error",
+          "status": {
+            "code": 404,
+            "message": "Device not found"
+          }
+        }
+      },
+      "trace": {
+        "boundaryCalls": [
+          {
+            "boundary": "deviceRepository",
+            "method": "findBySerialNumber",
+            "args": [
+              "DEV-500"
+            ],
+            "outcome": "error",
+            "elapsedMs": 0.08,
+            "errorMessage": "external-device-api HTTP 500: Internal Server Error"
+          },
+          {
+            "boundary": "deviceRepository",
+            "method": "findBySerialNumber",
+            "args": [
+              "DEV-500"
+            ],
+            "outcome": "error",
+            "elapsedMs": 0.02,
+            "errorMessage": "external-device-api HTTP 500: Internal Server Error"
+          },
+          {
+            "boundary": "deviceRepository",
+            "method": "findBySerialNumber",
+            "args": [
+              "DEV-500"
+            ],
+            "outcome": "error",
+            "elapsedMs": 0.02,
+            "errorMessage": "external-device-api HTTP 500: Internal Server Error"
+          }
+        ],
+        "inputMutations": [],
+        "postStates": [],
+        "signals": []
+      },
+      "elapsedMs": 1.59
+    },
+    {
+      "id": "DYN-008",
+      "severity": "high",
+      "title": "DeviceRegistryService.validateIdentityFields() bypasses IMEI/cell/tail checks when empty strings are submitted",
+      "file": "modules/pki-service/src/services/device-registry.service.ts",
+      "lines": "L175-209",
+      "component": "DeviceRegistryService",
+      "chaosClass": "empty_or_null",
+      "isHangingPromise": false,
+      "reproduced": true,
+      "summary": "validateIdentityFields() guards each comparison with truthiness (`if (identity.imei && ...)`), so submitting empty strings `\"\"` for imei, cellModuleNumber, and tailNumber bypasses all three checks and returns true against a device with populated identity records.",
+      "observedEvidence": {
+        "acceptedEmptyFields": true,
+        "rejectedWrongImei": false
+      },
+      "trace": {
+        "boundaryCalls": [
+          {
+            "boundary": "deviceRepository",
+            "method": "findBySerialNumber",
+            "args": [
+              "DEV-1"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.04
+          },
+          {
+            "boundary": "deviceRepository",
+            "method": "findBySerialNumber",
+            "args": [
+              "DEV-1"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.01
+          }
+        ],
+        "inputMutations": [],
+        "postStates": [],
+        "signals": []
+      },
+      "elapsedMs": 0.22
+    },
+    {
+      "id": "DYN-009",
+      "severity": "high",
+      "title": "PKIService.handleRevocation() passes certificateSerialNumber=undefined into revocationListRepository.addRevocation()",
+      "file": "modules/pki-service/src/services/pki.service.ts",
+      "lines": "L1213-1244; certificate-validation.service.ts:L173-180",
+      "component": "PKIService -> CertificateValidationService",
+      "chaosClass": "empty_or_null",
+      "isHangingPromise": false,
+      "reproduced": true,
+      "summary": "handleRevocation() builds an incomplete ICertificate object cast `as any` omitting `certificateSerialNumber`, so CertificateValidationService.publishRevocationEvent() passes `undefined` as the 2nd argument (`certificateSerial`) to revocationListRepository.addRevocation().",
+      "observedEvidence": {
+        "addRevocationArgs": [
+          "206bf961-2736-44cd-a7bf-271b58649b64",
+          null,
+          "fp-99",
+          "keyCompromise",
+          "admin"
+        ]
+      },
+      "trace": {
+        "boundaryCalls": [
+          {
+            "boundary": "revocationListRepository",
+            "method": "addRevocation",
+            "args": [
+              "206bf961-2736-44cd-a7bf-271b58649b64",
+              null,
+              "fp-99",
+              "keyCompromise",
+              "admin"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.03
+          }
+        ],
+        "inputMutations": [],
+        "postStates": [],
+        "signals": []
+      },
+      "elapsedMs": 0.84
+    },
+    {
+      "id": "DYN-010",
+      "severity": "high",
+      "title": "MQTTAdapter.unsubscribe() deletes unrelated topic handlers via substring `.includes()` & topicMatchesPattern() fails to escape regex metacharacters",
+      "file": "modules/pki-service/src/infrastructure/adapters/mqtt.adapter.ts",
+      "lines": "L405-409,L511-524",
+      "component": "MQTTAdapter",
+      "chaosClass": "duplicate_or_out_of_order",
+      "isHangingPromise": false,
+      "reproduced": true,
+      "summary": "unsubscribe('lru/pki') deletes unrelated active subscription 'lru/pki/DEV-1/request' via `key.includes(topic)`, dropping handlerCount from 2 to 0. Additionally, topicMatchesPattern() leaves '.' unescaped ('v1.0' matches 'v1X0') and 'pki/#' fails to match parent topic 'pki'.",
+      "observedEvidence": {
+        "countBefore": 2,
+        "countAfter": 0,
+        "dotFalseMatch": true,
+        "hashParentMatch": false
+      },
+      "trace": {
+        "boundaryCalls": [
+          {
+            "boundary": "mqttClient",
+            "method": "once",
+            "args": [
+              "close",
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.04
+          },
+          {
+            "boundary": "mqttClient",
+            "method": "once",
+            "args": [
+              "offline",
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.01
+          },
+          {
+            "boundary": "mqttClient",
+            "method": "subscribe",
+            "args": [
+              "lru/pki",
+              {
+                "qos": 0
+              },
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.06
+          },
+          {
+            "boundary": "mqttClient",
+            "method": "removeListener",
+            "args": [
+              "close",
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.02
+          },
+          {
+            "boundary": "mqttClient",
+            "method": "removeListener",
+            "args": [
+              "offline",
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.01
+          },
+          {
+            "boundary": "mqttClient",
+            "method": "once",
+            "args": [
+              "close",
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.02
+          },
+          {
+            "boundary": "mqttClient",
+            "method": "once",
+            "args": [
+              "offline",
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.05
+          },
+          {
+            "boundary": "mqttClient",
+            "method": "subscribe",
+            "args": [
+              "lru/pki/DEV-1/request",
+              {
+                "qos": 0
+              },
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.02
+          },
+          {
+            "boundary": "mqttClient",
+            "method": "removeListener",
+            "args": [
+              "close",
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.01
+          },
+          {
+            "boundary": "mqttClient",
+            "method": "removeListener",
+            "args": [
+              "offline",
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0
+          },
+          {
+            "boundary": "mqttClient",
+            "method": "unsubscribe",
+            "args": [
+              "lru/pki",
+              "[Function]"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.01
+          }
+        ],
+        "inputMutations": [],
+        "postStates": [
+          {
+            "label": "MQTTAdapter.postUnsubscribeState",
+            "snapshot": {
+              "countBefore": 2,
+              "countAfter": 0,
+              "dotFalseMatch": true,
+              "hashParentMatch": false
+            }
+          }
+        ],
+        "signals": []
+      },
+      "elapsedMs": 0.88
+    },
+    {
+      "id": "DYN-011",
+      "severity": "high",
+      "title": "CacheService.deepClone() silently destroys Buffer, Map, and Set instances (corrupting binary payloads and wiping collections)",
+      "file": "modules/pki-service/src/infrastructure/cache/cache.service.ts",
+      "lines": "L134-161",
+      "component": "CacheService",
+      "chaosClass": "data_roundtrip_corruption",
+      "isHangingPromise": false,
+      "reproduced": true,
+      "summary": "deepClone() copies arbitrary objects with a plain `for..in` loop. Buffers become plain index-keyed objects (losing Buffer prototype/methods), and Maps/Sets become empty `{}` objects with 100% entry loss.",
+      "observedEvidence": {
+        "bufferRoundTrip": {
+          "isBuffer": false,
+          "value": {
+            "0": 222,
+            "1": 173,
+            "2": 190,
+            "3": 239
+          }
+        },
+        "mapRoundTrip": {
+          "isMap": false,
+          "value": {}
+        },
+        "setRoundTrip": {
+          "isSet": false,
+          "value": {}
+        }
+      },
+      "trace": {
+        "boundaryCalls": [],
+        "inputMutations": [],
+        "postStates": [
+          {
+            "label": "CacheService.roundTrip",
+            "snapshot": {
+              "bufIsBuffer": false,
+              "gotBuf": {
+                "0": 222,
+                "1": 173,
+                "2": 190,
+                "3": 239
+              },
+              "mapIsMap": false,
+              "gotMap": {},
+              "setIsSet": false,
+              "gotSet": {}
+            }
+          }
+        ],
+        "signals": []
+      },
+      "elapsedMs": 0.42
+    },
+    {
+      "id": "DYN-012",
+      "severity": "medium",
+      "title": "PKIService.clearSession() updates DB status to failed without evicting in-memory sessions Map entry",
+      "file": "modules/pki-service/src/services/pki.service.ts",
+      "lines": "L1434-1458",
+      "component": "PKIService",
+      "chaosClass": "duplicate_or_out_of_order",
+      "isHangingPromise": false,
+      "reproduced": true,
+      "summary": "clearSession() marks the DB session as failed but never calls forgetSession(deviceSerial, dbSession.id), leaving stale session ownership in PKIService.sessions until the 60s expiry sweep.",
+      "observedEvidence": {
+        "dbSessionStatusAfter": "failed",
+        "inMemorySessionStillPresent": true
+      },
+      "trace": {
+        "boundaryCalls": [
+          {
+            "boundary": "sessionRepo",
+            "method": "findActiveByDeviceSerial",
+            "args": [
+              "DEV-1"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.04
+          },
+          {
+            "boundary": "sessionRepo",
+            "method": "update",
+            "args": [
+              {
+                "deviceId": "dev-1",
+                "deviceSerialNumber": "DEV-1",
+                "expiresAt": "Date(2099-01-01T00:00:00.000Z)",
+                "id": "sess-clear-1",
+                "status": "failed"
+              }
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.06
+          }
+        ],
+        "inputMutations": [],
+        "postStates": [
+          {
+            "label": "PKIService.afterClearSession",
+            "snapshot": {
+              "dbStatus": "failed",
+              "inMemorySessionStillPresent": true
+            }
+          }
+        ],
+        "signals": []
+      },
+      "elapsedMs": 0.31
+    },
+    {
+      "id": "DYN-013",
+      "severity": "medium",
+      "title": "ChallengeService.validateResponse() mutates caller challenge object in-place to 'failed' and re-issues failing save() on transient DB error",
+      "file": "modules/pki-service/src/services/challenge.service.ts",
+      "lines": "L80-136",
+      "component": "ChallengeService",
+      "chaosClass": "db_repo_throw",
+      "isHangingPromise": false,
+      "reproduced": true,
+      "summary": "Detected via Auto-Proxy inputMutations channel: when challengeRepository.save() fails on a valid response, validateResponse() mutates the caller's challenge object in-place from 'issued' to 'failed' (with failureReason) and silently turns a transient DB outage into a false validation failure while issuing a second failing save().",
+      "observedEvidence": {
+        "returnVal": false,
+        "saveAttempts": 2,
+        "callerChallengeStatusAfter": "failed",
+        "inputMutationsCount": 1
+      },
+      "trace": {
+        "boundaryCalls": [
+          {
+            "boundary": "challengeRepository",
+            "method": "save",
+            "args": [
+              "DEV-1",
+              {
+                "createdAt": "Date(2026-01-01T00:00:00.000Z)",
+                "deviceId": "device_DEV-1",
+                "expiresAt": "Date(2099-01-01T00:00:00.000Z)",
+                "id": "ch-1",
+                "nonce": "nonce-123",
+                "provisioningRequestId": "req-1",
+                "requiredFields": [
+                  "serialNumber",
+                  "imei"
+                ],
+                "response": {
+                  "fields": {
+                    "imei": "351234567890123",
+                    "serialNumber": "DEV-1"
+                  },
+                  "nonce": "nonce-123",
+                  "timestamp": "2026-01-01T00:00:00.000Z"
+                },
+                "status": "validated",
+                "validatedAt": "Date(2026-12-24T15:34:33.825Z)"
+              }
+            ],
+            "outcome": "error",
+            "elapsedMs": 0.08,
+            "errorMessage": "DB_CONNECTION_LOST"
+          },
+          {
+            "boundary": "challengeRepository",
+            "method": "find",
+            "args": [
+              "DEV-1",
+              "ch-1"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.02
+          },
+          {
+            "boundary": "challengeRepository",
+            "method": "save",
+            "args": [
+              "DEV-1",
+              {
+                "createdAt": "Date(2026-01-01T00:00:00.000Z)",
+                "deviceId": "device_DEV-1",
+                "expiresAt": "Date(2099-01-01T00:00:00.000Z)",
+                "failureReason": "Validation error: DB_CONNECTION_LOST",
+                "id": "ch-1",
+                "nonce": "nonce-123",
+                "provisioningRequestId": "req-1",
+                "requiredFields": [
+                  "serialNumber",
+                  "imei"
+                ],
+                "response": {
+                  "fields": {
+                    "imei": "351234567890123",
+                    "serialNumber": "DEV-1"
+                  },
+                  "nonce": "nonce-123",
+                  "timestamp": "2026-01-01T00:00:00.000Z"
+                },
+                "status": "failed",
+                "validatedAt": "Date(2026-12-24T15:34:33.825Z)"
+              }
+            ],
+            "outcome": "error",
+            "elapsedMs": 0.02,
+            "errorMessage": "DB_CONNECTION_LOST"
+          }
+        ],
+        "inputMutations": [
+          {
+            "label": "ChallengeService.validateResponse(challenge)",
+            "before": "{\"createdAt\":\"Date(2026-01-01T00:00:00.000Z)\",\"deviceId\":\"device_DEV-1\",\"expiresAt\":\"Date(2099-01-01T00:00:00.000Z)\",\"id\":\"ch-1\",\"nonce\":\"nonce-123\",\"provisioningRequestId\":\"req-1\",\"requiredFields\":[\"serialNumber\",\"imei\"],\"status\":\"issued\"}",
+            "after": "{\"createdAt\":\"Date(2026-01-01T00:00:00.000Z)\",\"deviceId\":\"device_DEV-1\",\"expiresAt\":\"Date(2099-01-01T00:00:00.000Z)\",\"failureReason\":\"Validation error: DB_CONNECTION_LOST\",\"id\":\"ch-1\",\"nonce\":\"nonce-123\",\"provisioningRequestId\":\"req-1\",\"requiredFields\":[\"serialNumber\",\"imei\"],\"response\":{\"fields\":{\"imei\":\"351234567890123\",\"serialNumber\":\"DEV-1\"},\"nonce\":\"nonce-123\",\"timestamp\":\"2026-01-01T00:00:00.000Z\"},\"status\":\"failed\",\"validatedAt\":\"Date(2026-12-24T15:34:33.825Z)\"}"
+          }
+        ],
+        "postStates": [],
+        "signals": []
+      },
+      "elapsedMs": 0.76
+    },
+    {
+      "id": "DYN-014",
+      "severity": "medium",
+      "title": "Auxiliary boundary faults: cache outage aborts ExternalDevicesApiAdapter.getDevice(), null rejection throws TypeError, TenantIsolationService re-creates CA on every read, parseSqlServerUrl emits NaN port",
+      "file": "modules/pki-service/src/infrastructure/adapters/devices-api.adapter.ts; tenant.service.ts; mssql-adapter.ts",
+      "lines": "devices-api.adapter.ts:L100-128,L378; tenant.service.ts:L114-165; mssql-adapter.ts:L60",
+      "component": "ExternalDevicesApiAdapter / TenantIsolationService / parseSqlServerUrl",
+      "chaosClass": "empty_or_null",
+      "isHangingPromise": false,
+      "reproduced": true,
+      "summary": "(1) Cache read failure aborts getDevice() before calling external-device-api; (2) rejecting with null crashes getErrorMessage() with TypeError; (3) getTenantCA() checks caCert.tenantId===tenantId against a shared issuing_ca whose tenantId differs, triggering createTenantCA() + DB update on every call; (4) non-numeric SQL Server port parses to NaN.",
+      "observedEvidence": {
+        "cacheOutageErr": "CACHE_OUTAGE",
+        "nullThrowErr": "TypeError: null is not an object (evaluating 'error.message')",
+        "tenantCaUpdateCallsFor2Gets": 2,
+        "parsedBadSqlPortIsNaN": true
+      },
+      "trace": {
+        "boundaryCalls": [
+          {
+            "boundary": "cacheService",
+            "method": "get",
+            "args": [
+              "devices-api:device:DEV-CACHE"
+            ],
+            "outcome": "error",
+            "elapsedMs": 0.03,
+            "errorMessage": "CACHE_OUTAGE"
+          },
+          {
+            "boundary": "tenantRepo",
+            "method": "findById",
+            "args": [
+              "tenant-A"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.03
+          },
+          {
+            "boundary": "tenantRepo",
+            "method": "findById",
+            "args": [
+              "tenant-A"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.01
+          },
+          {
+            "boundary": "caService",
+            "method": "getCACertificate",
+            "args": [
+              "issuing_ca"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.02
+          },
+          {
+            "boundary": "tenantRepo",
+            "method": "update",
+            "args": [
+              "tenant-A",
+              {
+                "caCertificateId": "ca-shared-1"
+              }
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.05
+          },
+          {
+            "boundary": "tenantRepo",
+            "method": "findById",
+            "args": [
+              "tenant-A"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.01
+          },
+          {
+            "boundary": "certRepo",
+            "method": "findById",
+            "args": [
+              "ca-shared-1"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.02
+          },
+          {
+            "boundary": "tenantRepo",
+            "method": "findById",
+            "args": [
+              "tenant-A"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.01
+          },
+          {
+            "boundary": "caService",
+            "method": "getCACertificate",
+            "args": [
+              "issuing_ca"
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0
+          },
+          {
+            "boundary": "tenantRepo",
+            "method": "update",
+            "args": [
+              "tenant-A",
+              {
+                "caCertificateId": "ca-shared-1"
+              }
+            ],
+            "outcome": "ok",
+            "elapsedMs": 0.01
+          }
+        ],
+        "inputMutations": [],
+        "postStates": [],
+        "signals": []
+      },
+      "elapsedMs": 2.27
+    }
+  ],
+  "controls": [
+    {
+      "id": "CTRL-001",
+      "title": "PKIService.broadcastCertificateRevocation() properly aborts on MQTT close without callback",
+      "file": "modules/pki-service/src/services/pki.service.ts",
+      "lines": "L1731-1786",
+      "chaosClass": "mqtt_close_no_callback",
+      "passedCleanly": true,
+      "falsePositive": false,
+      "observedEvidence": {
+        "outcome": {
+          "status": "rejected",
+          "error": "Error: MQTT broker disconnected during revocation publication",
+          "elapsedMs": 0.21
+        }
+      },
+      "elapsedMs": 0.45
+    },
+    {
+      "id": "CTRL-002",
+      "title": "PKIService.publishPayload() properly cancels pending reply and removes outgoing packet on broker close",
+      "file": "modules/pki-service/src/services/pki.service.ts",
+      "lines": "L1306-1365",
+      "chaosClass": "mqtt_close_no_callback",
+      "passedCleanly": true,
+      "falsePositive": false,
+      "observedEvidence": {
+        "outcome": {
+          "status": "rejected",
+          "error": "Error: MQTT disconnected during publish",
+          "elapsedMs": 0.11
+        },
+        "removedOutgoingMessageIds": [
+          101
+        ]
+      },
+      "elapsedMs": 0.16
+    },
+    {
+      "id": "CTRL-003",
+      "title": "MQTTAdapter.publish() (REQ-EXT-117) properly rejects on broker close without hanging",
+      "file": "modules/pki-service/src/infrastructure/adapters/mqtt.adapter.ts",
+      "lines": "L291-334",
+      "chaosClass": "mqtt_close_no_callback",
+      "passedCleanly": true,
+      "falsePositive": false,
+      "observedEvidence": {
+        "outcome": {
+          "status": "rejected",
+          "error": "Error: MQTT disconnected while publishing to srv/pki/DEV-1/response",
+          "elapsedMs": 0.14
+        }
+      },
+      "elapsedMs": 0.33
+    },
+    {
+      "id": "CTRL-004",
+      "title": "MQTTAdapter.subscribe() (REQ-EXT-117) properly rejects on broker close without hanging",
+      "file": "modules/pki-service/src/infrastructure/adapters/mqtt.adapter.ts",
+      "lines": "L337-390",
+      "chaosClass": "mqtt_close_no_callback",
+      "passedCleanly": true,
+      "falsePositive": false,
+      "observedEvidence": {
+        "outcome": {
+          "status": "rejected",
+          "error": "Error: MQTT disconnected while subscribing to lru/pki/+/request",
+          "elapsedMs": 0.1
+        }
+      },
+      "elapsedMs": 0.14
+    },
+    {
+      "id": "CTRL-005",
+      "title": "PKIService.sendRevocationList() & broadcastRevocationList() (REQ-EXT-117) settle cleanly via publishAdminMessage on broker close",
+      "file": "modules/pki-service/src/services/pki.service.ts",
+      "lines": "L1538-1650",
+      "chaosClass": "mqtt_close_no_callback",
+      "passedCleanly": true,
+      "falsePositive": false,
+      "observedEvidence": {
+        "sendOutcome": {
+          "status": "resolved",
+          "elapsedMs": 0.36
+        },
+        "broadcastOutcome": {
+          "status": "resolved",
+          "elapsedMs": 0.14
+        }
+      },
+      "elapsedMs": 0.88
+    },
+    {
+      "id": "CTRL-006",
+      "title": "OpenSslPool.run() preserves semaphore permits across queued AbortSignal cancellation and thrown work errors",
+      "file": "modules/pki-service/src/infrastructure/adapters/openssl-pool.ts",
+      "lines": "L4-37",
+      "chaosClass": "db_repo_throw",
+      "passedCleanly": true,
+      "falsePositive": false,
+      "observedEvidence": {
+        "p1Outcome": {
+          "status": "resolved",
+          "value": "ok-1",
+          "elapsedMs": 0.05
+        },
+        "p2Outcome": {
+          "status": "rejected",
+          "error": "Error: aborted",
+          "elapsedMs": 0.01
+        },
+        "p3Outcome": {
+          "status": "rejected",
+          "error": "Error: boom",
+          "elapsedMs": 0.01
+        },
+        "p4Outcome": {
+          "status": "resolved",
+          "value": "recovered",
+          "elapsedMs": 0
+        }
+      },
+      "elapsedMs": 0.51
+    },
+    {
+      "id": "CTRL-007",
+      "title": "load-replies.cjs properly rejects pending exchange on broker disconnect without hanging",
+      "file": "modules/pki-demo/scripts/load-replies.cjs",
+      "lines": "L3-63",
+      "chaosClass": "mqtt_close_no_callback",
+      "passedCleanly": true,
+      "falsePositive": false,
+      "observedEvidence": {
+        "exOutcome": {
+          "status": "rejected",
+          "error": "Error: DEV-DEMO disconnected",
+          "elapsedMs": 0.07
+        }
+      },
+      "elapsedMs": 2.62
+    }
+  ]
+}

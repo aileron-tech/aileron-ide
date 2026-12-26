@@ -1,0 +1,10 @@
+{
+  "tag": "h3_6537_twin2",
+  "text": "```ts\n<<<<<<< SEARCH\nconst manifestSkills = req.skills.map<MarketplaceSkillInput>((skill) => ({\n  id: skill.id,\n  name: skill.name,\n  description: skill.description,\n  updatedAt: skill.updatedAt,\n}));\n=======\nconst manifestSkills = req.skills.map<MarketplaceSkillInput>((skill) => ({\n  id: skill.id,\n  name: skill.name.replace(/\\s+/g, '-'),\n  description: skill.description,\n  updatedAt: skill.updatedAt,\n}));\n>>>>>>> REPLACE\n\n// ...\n\n<<<<<<< SEARCH\nconst skillMd = textFile(\n  `${skillRoot}/SKILL.md`,\n  buildSkillMarkdown(skill),\n);\n=======\nconst skillMd = textFile(\n  `${skillRoot}/${skill.name.replace(/\\s+/g, '-')}.md`,\n  buildSkillMarkdown(skill),\n);\n>>>>>>> REPLACE\n\n// ...\n\n<<<<<<< SEARCH\nconst body = skill.content.trim();\nreturn `---\n${yamlBody}---\n\n${body}\n`;\n=======\nconst body = skill.content.trim();\nreturn `---\nname: ${skill.name.replace(/\\s+/g, '-')}\n${yamlBody}---\n\n${body}\n`;\n>>>>>>> REPLACE\n```",
+  "promptHash": "06e2104c95f194a48f2db75623da3e576369292b67478343ad0333c789e70f57",
+  "responseHash": "74103e23adaa757d28da769d9fe1b08654e717df466da14a53f97c2aa4cebd8a",
+  "ms": 121479,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 6168
+}

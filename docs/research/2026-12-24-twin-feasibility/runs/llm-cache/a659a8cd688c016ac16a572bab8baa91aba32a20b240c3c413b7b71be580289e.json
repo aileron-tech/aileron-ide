@@ -1,0 +1,10 @@
+{
+  "tag": "h1_12908_baseline_call2",
+  "text": "```json\n[\n  {\n    \"kind\": \"bug\",\n    \"input\": {\n      \"serverUrl\": \"https://mcp.example.com/mcp?feature=x\",\n      \"responses\": {\n        \"https://mcp.example.com/.well-known/oauth-protected-resource/mcp\": {\n          \"status\": 200,\n          \"body\": {\n            \"resource\": \"https://mcp.example.com/mcp?feature=x\",\n            \"authorization_servers\": [\n              \"https://auth.example.com\"\n            ]\n          }\n        }\n      }\n    },\n    \"op\": \"has\",\n    \"value\": \"200\"\n  },\n  {\n    \"kind\": \"bug\",\n    \"input\": {\n      \"serverUrl\": \"https://mcp.example.com/mcp?feature=x\",\n      \"responses\": {\n        \"https://mcp.example.com/.well-known/oauth-protected-resource/mcp\": {\n          \"status\": 200,\n          \"body\": {\n            \"resource\": \"https://mcp.example.com/mcp?feature=x\",\n            \"authorization_servers\": [\n              \"https://auth.example.com\"\n            ]\n          }\n        }\n      }\n    },\n    \"op\": \"lacks\",\n    \"value\": \"Protected resource metadata resource does not match the requested resource\"\n  },\n  {\n    \"kind\": \"control\",\n    \"input\": {\n      \"serverUrl\": \"https://mcp.example.com/mcp\",\n      \"responses\": {\n        \"https://mcp.example.com/.well-known/oauth-protected-resource/mcp\": {\n          \"status\": 200,\n          \"body\": {\n            \"resource\": \"https://mcp.example.com/mcp\",\n            \"authorization_servers\": [\n              \"https://auth.example.com\"\n            ]\n          }\n        }\n      }\n    },\n    \"op\": \"",
+  "promptHash": "8087fcc5c327b3a71d9010611e12d623af1198dba460e4935403cd0a2f3b4041",
+  "responseHash": "9471d9df7a66db4bc8d65ab9206cae7a9536b9e36ae2d624240b911db97a1669",
+  "ms": 165396,
+  "cached": false,
+  "maxTokens": 380,
+  "promptChars": 3420
+}

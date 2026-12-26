@@ -1,0 +1,2354 @@
+{
+  "repo": "netaddr",
+  "repoPath": "<home>/src/netaddr",
+  "headSha": "214cc2ee29dc6f22865d4eebf2597aa34bbf3795",
+  "language": "py",
+  "filter": {
+    "nonMergeOnly": true,
+    "minFiles": 1,
+    "maxFiles": 10,
+    "limitRequested": 100,
+    "commitsSelected": 100,
+    "nonMergeCommitsScanned": 201,
+    "perCommitTimeoutMs": 15000,
+    "concurrency": 3
+  },
+  "summary": {
+    "totalCommits": 100,
+    "totalDiverged": 26,
+    "totalDivergedPct": 26,
+    "totalErrors": 0,
+    "errorRatePct": 0,
+    "totalProcsCompared": 3596,
+    "totalDivergedProcs": 40,
+    "auditResolvedTotal": 0,
+    "auditAddedTotal": 0,
+    "latencyMs": {
+      "p50": 1533.09,
+      "p95": 2713.31,
+      "max": 2879.29,
+      "totalWallMs": 104469.83
+    },
+    "byClass": {
+      "bugfix": {
+        "total": 18,
+        "diverged": 6,
+        "divergedPct": 33.33,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 0
+      },
+      "refactor_chore": {
+        "total": 1,
+        "diverged": 0,
+        "divergedPct": 0,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 0
+      },
+      "feature": {
+        "total": 19,
+        "diverged": 6,
+        "divergedPct": 31.58,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 0
+      },
+      "other": {
+        "total": 62,
+        "diverged": 14,
+        "divergedPct": 22.58,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 0
+      }
+    }
+  },
+  "commits": [
+    {
+      "sha": "07be0c32c9b76f029697130158d57aa0526598e6",
+      "date": "2018-11-06",
+      "subject": "Minor correction to doc for IPGlob(IPRange)",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/glob.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 13,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1235.02,
+      "error": null
+    },
+    {
+      "sha": "ebf714601e8cd6234575422f876d4d579b202b1a",
+      "date": "2017-01-22",
+      "subject": "- updated authorship metadata",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "setup.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 3,
+      "procsCompared": 1,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1115.81,
+      "error": null
+    },
+    {
+      "sha": "5e79f6a9d526c45a795a9cfd1bb81c6404415cc7",
+      "date": "2017-01-13",
+      "subject": "- updated package info",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "setup.py"
+      ],
+      "addedLines": 6,
+      "deletedLines": 1,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1097.52,
+      "error": null
+    },
+    {
+      "sha": "34ff560464757cfb9dd59cabae9cb5d099d32c87",
+      "date": "2017-01-13",
+      "subject": "- PKG-INFO metadata generation seems to be broken (lists maintainer as author on PyPI - mutually exclusive?)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "setup.py"
+      ],
+      "addedLines": 2,
+      "deletedLines": 2,
+      "procsCompared": 1,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1532.94,
+      "error": null
+    },
+    {
+      "sha": "af145601df4329a4dc55ef0ce9ce5f8645f09d4f",
+      "date": "2017-01-13",
+      "subject": "- fixed a unicode vs bytes issue between Python 2.x and 3.x when reading and writing IEEE data files.",
+      "commitClass": "bugfix",
+      "filesChanged": 4,
+      "changedFiles": [
+        "netaddr/compat.py",
+        "netaddr/core.py",
+        "netaddr/eui/__init__.py",
+        "netaddr/eui/ieee.py"
+      ],
+      "addedLines": 55,
+      "deletedLines": 60,
+      "procsCompared": 67,
+      "divergedProcs": 4,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2817.83,
+      "error": null
+    },
+    {
+      "sha": "a3094fa69c92471736a12ac2912c8768dd907785",
+      "date": "2017-01-11",
+      "subject": "- test suite passed under Python 3.6",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "setup.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1574.01,
+      "error": null
+    },
+    {
+      "sha": "81ad1f32afa8af138ae5a4825361245e3c8fa21d",
+      "date": "2017-01-11",
+      "subject": "- refreshed IEEE OUI and IAB databases, preparing a new release",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "docs/source/conf.py",
+        "netaddr/__init__.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 3,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2327.33,
+      "error": null
+    },
+    {
+      "sha": "c41cbb0febf6ffecfa1cb7ebac900c17db46321c",
+      "date": "2016-12-08",
+      "subject": "- fixed issue #141 netaddr import error",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "setup.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2343,
+      "error": null
+    },
+    {
+      "sha": "0cecf403b19176a017d6681beb6b12563149ad3f",
+      "date": "2016-09-18",
+      "subject": "- switched readthedocs links to .io TLD (manual fix for PR #130)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "setup.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2383.41,
+      "error": null
+    },
+    {
+      "sha": "aa3d8fc168e69bd7366d58b4a6eddabd51721256",
+      "date": "2016-09-17",
+      "subject": "- fixed issue #133 by adding a new SubnetSplitter class",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "netaddr/__init__.py",
+        "netaddr/contrib/__init__.py",
+        "netaddr/contrib/subnet_splitter.py"
+      ],
+      "addedLines": 50,
+      "deletedLines": 0,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2803.69,
+      "error": null
+    },
+    {
+      "sha": "fdd126f68a5e471f8b2c64a9a1791e44becbb900",
+      "date": "2016-09-17",
+      "subject": "- bumping version for upcoming release and removing __all__",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/__init__.py"
+      ],
+      "addedLines": 2,
+      "deletedLines": 44,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2541.93,
+      "error": null
+    },
+    {
+      "sha": "a8509c0c7c4c259c4a5dafb1b44e9e8d121ba697",
+      "date": "2016-09-09",
+      "subject": "- cleaned up of older conventions and switched to setuptools",
+      "commitClass": "other",
+      "filesChanged": 4,
+      "changedFiles": [
+        "release.py",
+        "runtests.py",
+        "setup.py",
+        "setup_egg.py"
+      ],
+      "addedLines": 144,
+      "deletedLines": 3100,
+      "procsCompared": 1,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2544.03,
+      "error": null
+    },
+    {
+      "sha": "5cc08aaab229a42b4b20b69fe264839aaa449e07",
+      "date": "2016-05-16",
+      "subject": "fix IPAddress().netmask_bits to return 0 for 0.0.0.0 and [::] addresses",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 5,
+      "deletedLines": 0,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2790,
+      "error": null
+    },
+    {
+      "sha": "3cd26ea6dc041618bd1d8cb5055741a79119725f",
+      "date": "2015-09-18",
+      "subject": "- added Stefan Nordhausen as maintainer in PyPI metadata",
+      "commitClass": "feature",
+      "filesChanged": 2,
+      "changedFiles": [
+        "release.py",
+        "setup.py"
+      ],
+      "addedLines": 25,
+      "deletedLines": 20,
+      "procsCompared": 4,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1870.43,
+      "error": null
+    },
+    {
+      "sha": "e568bf1d69bef9d4cb1e4f806ab53a8b476a975b",
+      "date": "2015-09-04",
+      "subject": "updated documentation",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 2,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2713.31,
+      "error": null
+    },
+    {
+      "sha": "60ac7500bf1592c187638c60c4d84448a40a74ae",
+      "date": "2015-09-03",
+      "subject": "- fixed PKG-INFO description ReST",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "release.py"
+      ],
+      "addedLines": 29,
+      "deletedLines": 22,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1582.7,
+      "error": null
+    },
+    {
+      "sha": "2722b02964ff92e0a8a74e19e6a60dbdc31c3863",
+      "date": "2015-09-03",
+      "subject": "- updates to release.py",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "release.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1558.41,
+      "error": null
+    },
+    {
+      "sha": "c3fbf2dc5535b602c9b90799fb15727392859b0f",
+      "date": "2015-09-03",
+      "subject": "- updated versions for release 0.7.18",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "docs/source/conf.py",
+        "netaddr/__init__.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 3,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1608.16,
+      "error": null
+    },
+    {
+      "sha": "2a44dc621f8f8499fe0126745039bf174fc96461",
+      "date": "2015-09-03",
+      "subject": "- removed Python 2.4 from classifiers section",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "release.py"
+      ],
+      "addedLines": 0,
+      "deletedLines": 1,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1402.95,
+      "error": null
+    },
+    {
+      "sha": "2d5e4d8d56592036ce9732ebc3325c9c492c8bc7",
+      "date": "2015-09-03",
+      "subject": "- fixed #100. Added support for IPv4 CIDR targets for nmap.",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "netaddr/compat.py",
+        "netaddr/ip/nmap.py"
+      ],
+      "addedLines": 42,
+      "deletedLines": 18,
+      "procsCompared": 4,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1576.2,
+      "error": null
+    },
+    {
+      "sha": "688e53c12ed768c3f7868ea2c57f4fb575368b02",
+      "date": "2015-08-31",
+      "subject": "- updated details for release 0.7.17",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "docs/source/conf.py",
+        "netaddr/__init__.py"
+      ],
+      "addedLines": 2,
+      "deletedLines": 2,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1343.14,
+      "error": null
+    },
+    {
+      "sha": "9f2c51a1a6231b3c8ce82f18e06ed563ab13ee9b",
+      "date": "2015-09-01",
+      "subject": "Avoid O(n^2) behavior in cidr_merge when many ranges can be merged",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 8,
+      "deletedLines": 10,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2323.97,
+      "error": null
+    },
+    {
+      "sha": "75eee70655597da60123aae7835afb8f66760149",
+      "date": "2015-08-31",
+      "subject": "- Fixed #114. Regression with valid_mac due to shadow import",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/__init__.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1386.73,
+      "error": null
+    },
+    {
+      "sha": "b2b83f5d69f7b38f31330624ec9eb292b1cc880d",
+      "date": "2015-08-30",
+      "subject": "- updated PKG-INFO",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "release.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 8,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1225.84,
+      "error": null
+    },
+    {
+      "sha": "947cb155c90143d0abf8b0986b431b95a29a1b24",
+      "date": "2015-08-30",
+      "subject": "- changed version details for release 0.7.16",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "docs/source/conf.py",
+        "netaddr/__init__.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 3,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1480.91,
+      "error": null
+    },
+    {
+      "sha": "006cba370475123479910dec1ad29bd26db8f290",
+      "date": "2015-08-28",
+      "subject": "- renamed standard EUI64 dialect class",
+      "commitClass": "other",
+      "filesChanged": 3,
+      "changedFiles": [
+        "netaddr/__init__.py",
+        "netaddr/eui/__init__.py",
+        "netaddr/strategy/eui64.py"
+      ],
+      "addedLines": 14,
+      "deletedLines": 13,
+      "procsCompared": 69,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2023.37,
+      "error": null
+    },
+    {
+      "sha": "6bb599cd44230340338ffe899287edd06e055f55",
+      "date": "2015-08-28",
+      "subject": "Completed #109 - lookup of IPv6 unicast allocations",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/iana.py"
+      ],
+      "addedLines": 67,
+      "deletedLines": 56,
+      "procsCompared": 14,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1513.81,
+      "error": null
+    },
+    {
+      "sha": "88073beda4f4203a3759d3ffecbc1dc573465575",
+      "date": "2015-08-27",
+      "subject": "- Fixed #71. Updated IPv4 reserved networks.",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 15,
+      "deletedLines": 13,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2228.17,
+      "error": null
+    },
+    {
+      "sha": "65cba17c3061d625eba53269c021b582f92829fa",
+      "date": "2015-08-25",
+      "subject": "- Fixed #102 and moved tests back under the netaddr directory (and included them in the release archives)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "setup.py"
+      ],
+      "addedLines": 2,
+      "deletedLines": 2,
+      "procsCompared": 4,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1392.68,
+      "error": null
+    },
+    {
+      "sha": "2de3fb0d099133595b2cfcf87e9874eead0c89af",
+      "date": "2015-07-29",
+      "subject": "removed eui64_pgsql",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/__init__.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1310.39,
+      "error": null
+    },
+    {
+      "sha": "290fe1041417e1bf39cdf1d59c24eb481c14f393",
+      "date": "2015-07-29",
+      "subject": "removed postresql types and added dialect classes",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/strategy/eui64.py"
+      ],
+      "addedLines": 32,
+      "deletedLines": 7,
+      "procsCompared": 15,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1493.29,
+      "error": null
+    },
+    {
+      "sha": "31c2969735506cd33c3b54876db70c78bd1b0ab7",
+      "date": "2015-07-29",
+      "subject": "imported values from eui64",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/__init__.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 0,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1261,
+      "error": null
+    },
+    {
+      "sha": "349849938a078185d1192499384480a4bc01300f",
+      "date": "2015-07-29",
+      "subject": "Changed dialect to be set based on eui version",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 5,
+      "deletedLines": 1,
+      "procsCompared": 54,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1691.82,
+      "error": null
+    },
+    {
+      "sha": "de5b622b1c71d71b2d4f15cf5e1c58d0962625d2",
+      "date": "2015-07-29",
+      "subject": "updated eui64 to use dialect classes",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/strategy/eui64.py"
+      ],
+      "addedLines": 89,
+      "deletedLines": 34,
+      "procsCompared": 15,
+      "divergedProcs": 7,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1496.57,
+      "error": null
+    },
+    {
+      "sha": "579b8356a299b2665c45da01836992f0de18529a",
+      "date": "2015-07-29",
+      "subject": "Rearranged sections to normalize syntax",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "netaddr/strategy/eui48.py",
+        "netaddr/strategy/eui64.py"
+      ],
+      "addedLines": 15,
+      "deletedLines": 14,
+      "procsCompared": 29,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1688.72,
+      "error": null
+    },
+    {
+      "sha": "960c06f46efa4bbee806b8f825384868b24c9880",
+      "date": "2015-07-22",
+      "subject": "Issue 96: Do not change behavior for IPv6",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2287.49,
+      "error": null
+    },
+    {
+      "sha": "369d91786a75ec1d7ede50e5aa5580d78ba5e154",
+      "date": "2015-07-09",
+      "subject": "updated test to be more efficient",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2280.75,
+      "error": null
+    },
+    {
+      "sha": "0145f1e332ff9cce2c1cd44b5c8518b9366e79c1",
+      "date": "2015-07-02",
+      "subject": "Modified IPNetwork.broadcast and IPNetwork.iter_hosts to proper reflect /31 and /32 subnet masks per issue #96",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 8,
+      "deletedLines": 1,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2380.92,
+      "error": null
+    },
+    {
+      "sha": "c87254a167b9ba09ee486861d6c67d15490df0e5",
+      "date": "2015-06-29",
+      "subject": "- set release version 0.7.15",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "docs/source/conf.py",
+        "netaddr/__init__.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 3,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1429.02,
+      "error": null
+    },
+    {
+      "sha": "814df8e174efd01622e741fcfd230fc59a67e10b",
+      "date": "2015-06-29",
+      "subject": "- refreshed README",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "release.py"
+      ],
+      "addedLines": 22,
+      "deletedLines": 17,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1369.91,
+      "error": null
+    },
+    {
+      "sha": "06af37d8374974fc815a5ee85a3bd531b99b149b",
+      "date": "2015-06-23",
+      "subject": "readthedocs.org supports https",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "release.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1376.4,
+      "error": null
+    },
+    {
+      "sha": "ba276fb5b03dd311917b93a1b1e3da272ddccb80",
+      "date": "2015-06-22",
+      "subject": "- fixed setup.py test so that it only finds and executes netaddr tests",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "setup.py"
+      ],
+      "addedLines": 8,
+      "deletedLines": 1,
+      "procsCompared": 4,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1496.21,
+      "error": null
+    },
+    {
+      "sha": "c9ee6634428dda768333129c67c6e1a4ede2c2fd",
+      "date": "2015-06-22",
+      "subject": "- completed test suite port to py.test",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "release.py"
+      ],
+      "addedLines": 0,
+      "deletedLines": 7,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1391.81,
+      "error": null
+    },
+    {
+      "sha": "19bf9aab8bf29e8e6a254e7f7040a1e20ef79f1c",
+      "date": "2015-06-22",
+      "subject": "- fixed path problem in doctest runner",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "tutorials/run_doctests.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 2,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1462.48,
+      "error": null
+    },
+    {
+      "sha": "efc97c4756d7dc61d3c08772cda89f957819e238",
+      "date": "2015-06-21",
+      "subject": "- added support for running the test suite to setup.py",
+      "commitClass": "feature",
+      "filesChanged": 3,
+      "changedFiles": [
+        "release.py",
+        "runtests.py",
+        "setup.py"
+      ],
+      "addedLines": 2908,
+      "deletedLines": 10,
+      "procsCompared": 1,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1700.66,
+      "error": null
+    },
+    {
+      "sha": "882ed8aab2acfc833b17d600b87ce6f64521e7d9",
+      "date": "2015-06-21",
+      "subject": "- moved tutorials and removed old tests",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "tutorials/run_doctests.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 5,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1352.82,
+      "error": null
+    },
+    {
+      "sha": "950ea7142ffccb620798123b40a997340a54658a",
+      "date": "2015-06-19",
+      "subject": "Issue 95: Normalize IPNetworks when adding them to IPSet",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/sets.py"
+      ],
+      "addedLines": 5,
+      "deletedLines": 3,
+      "procsCompared": 34,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1954.2,
+      "error": null
+    },
+    {
+      "sha": "40e4b2dbf1e891e45c1e2349d0013527ef024b2c",
+      "date": "2015-06-18",
+      "subject": "Unit tests pass on 3.5 beta2",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "release.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1373.13,
+      "error": null
+    },
+    {
+      "sha": "7b9093f4a2bb539007c4bc8d2a2d7464f23f9350",
+      "date": "2015-06-09",
+      "subject": "Issue 94: Make IPSet.__contains__ faster",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/sets.py"
+      ],
+      "addedLines": 5,
+      "deletedLines": 4,
+      "procsCompared": 34,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1970.3,
+      "error": null
+    },
+    {
+      "sha": "b527771d595095ffa07a9a20cc1947ef4d5d5e4b",
+      "date": "2015-05-18",
+      "subject": "Add __slots__ definition to IPListMixin.",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2275.35,
+      "error": null
+    },
+    {
+      "sha": "877249faf75d176557f3f7727fa01b0705870305",
+      "date": "2015-03-31",
+      "subject": "- fixed some old links",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "release.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 2,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1247.94,
+      "error": null
+    },
+    {
+      "sha": "e0170fef97bad4b0106e9b9f4ff22a2b71d38057",
+      "date": "2015-03-31",
+      "subject": "- updated version numbers for release 0.7.14",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "docs/source/conf.py",
+        "netaddr/__init__.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 3,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1397.01,
+      "error": null
+    },
+    {
+      "sha": "ca6d21068b987bbeb32496d40c11722ab8a74379",
+      "date": "2015-03-30",
+      "subject": "Ensure EUI64 is 16 characters long when not using separators",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/strategy/eui64.py"
+      ],
+      "addedLines": 4,
+      "deletedLines": 1,
+      "procsCompared": 15,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1470.42,
+      "error": null
+    },
+    {
+      "sha": "63a0a92583edddbc12a0f6859675f173f5e9b327",
+      "date": "2015-03-30",
+      "subject": "Fix indentation",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/strategy/eui64.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 3,
+      "procsCompared": 15,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1533.09,
+      "error": null
+    },
+    {
+      "sha": "db912d3cb9084c3e4bbf54a5246366b66f0569f2",
+      "date": "2015-03-30",
+      "subject": "Quit _get_match_result() after the first match",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/strategy/eui64.py"
+      ],
+      "addedLines": 7,
+      "deletedLines": 13,
+      "procsCompared": 15,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1468.88,
+      "error": null
+    },
+    {
+      "sha": "7b664e593a756bdd43d8c338bff56a5a8d49951d",
+      "date": "2015-03-16",
+      "subject": "- fix for issue 84 - bad shebang for in wheel",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "setup.py"
+      ],
+      "addedLines": 5,
+      "deletedLines": 0,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1445.42,
+      "error": null
+    },
+    {
+      "sha": "c0912107541b260d8f221b80dc164de00d5d678c",
+      "date": "2015-03-11",
+      "subject": "Extracted getting matches to function",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/strategy/eui64.py"
+      ],
+      "addedLines": 11,
+      "deletedLines": 10,
+      "procsCompared": 14,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1677.35,
+      "error": null
+    },
+    {
+      "sha": "1a9b0c19b3c3467a9ca9eafa98a138db229e5ba6",
+      "date": "2015-03-11",
+      "subject": "Added tests for eui-64 without delimeters, removed debugger call",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/strategy/eui64.py"
+      ],
+      "addedLines": 0,
+      "deletedLines": 1,
+      "procsCompared": 14,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1493.37,
+      "error": null
+    },
+    {
+      "sha": "eb8fb3ab47377416757b786f2d505e9edf65e7e6",
+      "date": "2015-03-11",
+      "subject": "Added 3 separate regular expressions for eui64 strategy",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/strategy/eui64.py"
+      ],
+      "addedLines": 16,
+      "deletedLines": 4,
+      "procsCompared": 14,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1518.57,
+      "error": null
+    },
+    {
+      "sha": "8d625e6c3a292f5092bd9e0573ea610af019dda8",
+      "date": "2015-03-09",
+      "subject": "Handle eui64 addresses with colon as a delimiter",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/strategy/eui64.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 14,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1455.21,
+      "error": null
+    },
+    {
+      "sha": "abbfe9abedaf491a1cc8e473bc52da29985eb073",
+      "date": "2015-02-24",
+      "subject": "Move some from IPV4_PRIVATE to IPV4_RESERVED",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 4,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2426.14,
+      "error": null
+    },
+    {
+      "sha": "77a042eeae7ca0705204c5e4f5c47d167a863006",
+      "date": "2015-02-24",
+      "subject": "Add range from RFC 5737",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 2,
+      "deletedLines": 0,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2464.19,
+      "error": null
+    },
+    {
+      "sha": "d22715e3b6ce2e1a9a0b0c22250d0e95c10954a4",
+      "date": "2015-02-24",
+      "subject": "Add range from RFC 2544",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2491.99,
+      "error": null
+    },
+    {
+      "sha": "c682bcb4da55176597b537933c42da0856de2684",
+      "date": "2015-02-24",
+      "subject": "Add range from RFC 6890",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2879.29,
+      "error": null
+    },
+    {
+      "sha": "31e2abf0b94b6fc21e04dbcc5527de9fe2e3683a",
+      "date": "2015-02-24",
+      "subject": "Add range from RFC 6598",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2822.7,
+      "error": null
+    },
+    {
+      "sha": "c1b84734497c3e825a2259e5cfbed01b08b86120",
+      "date": "2015-01-14",
+      "subject": "Add missing __ne__ comparison for IAB",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 10,
+      "deletedLines": 4,
+      "procsCompared": 53,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1989.78,
+      "error": null
+    },
+    {
+      "sha": "bbf22662fd17550d195e73458c8b77944e43bbeb",
+      "date": "2015-01-14",
+      "subject": "Implement missing __ne__ function for OUI",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 10,
+      "deletedLines": 4,
+      "procsCompared": 52,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2149.84,
+      "error": null
+    },
+    {
+      "sha": "11497eaaa978528bf814dc6ecb5922e43ec8f375",
+      "date": "2015-01-14",
+      "subject": "Shorten the code of the rich comparison methods",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 24,
+      "deletedLines": 36,
+      "procsCompared": 52,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2079.6,
+      "error": null
+    },
+    {
+      "sha": "14a155bfbd9e3e2b06b8dd0527637fe8d0955ef2",
+      "date": "2015-01-14",
+      "subject": "Make all comparisons with EUIs compatible with stringified MACs",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 24,
+      "deletedLines": 8,
+      "procsCompared": 52,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2099.35,
+      "error": null
+    },
+    {
+      "sha": "5008fbf7ddca13250bdbf8d5a526144682aa7e9e",
+      "date": "2015-01-14",
+      "subject": "Re-add __ne__, add unit tests to check it",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 14,
+      "deletedLines": 0,
+      "procsCompared": 51,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1915.41,
+      "error": null
+    },
+    {
+      "sha": "933a69f7cc9b18bd7a8187f78a213dfaefd9fa84",
+      "date": "2015-01-14",
+      "subject": "Implement new __eq__ for pull #80",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 27,
+      "deletedLines": 24,
+      "procsCompared": 49,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1906.37,
+      "error": null
+    },
+    {
+      "sha": "e7f1180285c3b1ab3de0fefc2403859d2ee76965",
+      "date": "2014-12-31",
+      "subject": "- updated versions and CHANGELOG for release 0.7.13",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "docs/source/conf.py",
+        "netaddr/__init__.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 3,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1573.68,
+      "error": null
+    },
+    {
+      "sha": "8efcb4d5e9cd0855d5fc7e327894521a0045eca8",
+      "date": "2014-12-31",
+      "subject": "- checking for a more specific Exception",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/core.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 9,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1491.76,
+      "error": null
+    },
+    {
+      "sha": "80e036d734b98e471917130e8084838085c6ef7e",
+      "date": "2014-12-30",
+      "subject": "Implement ticket #73: Add/subtract between IPAddress objects",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 5,
+      "deletedLines": 5,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2020.51,
+      "error": null
+    },
+    {
+      "sha": "98d5f79bf100d006ee9777ad371a9e4ecfa90ed7",
+      "date": "2014-12-29",
+      "subject": "Add mac_unix_expanded format",
+      "commitClass": "refactor_chore",
+      "filesChanged": 2,
+      "changedFiles": [
+        "netaddr/__init__.py",
+        "netaddr/strategy/eui48.py"
+      ],
+      "addedLines": 7,
+      "deletedLines": 2,
+      "procsCompared": 14,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1452.32,
+      "error": null
+    },
+    {
+      "sha": "b7d93b1749fb779e7d41335a78c90c7e8369ac0c",
+      "date": "2014-10-02",
+      "subject": "Mark Python 3.3 and 3.4 as supported (ticket #75)",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "release.py"
+      ],
+      "addedLines": 6,
+      "deletedLines": 4,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1088.78,
+      "error": null
+    },
+    {
+      "sha": "e5bb2393bdd8653acd321ee3787d93036bbfdeb7",
+      "date": "2014-09-20",
+      "subject": "EUI: add ipv6 and modified_eui64 methods, add tests",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 27,
+      "deletedLines": 16,
+      "procsCompared": 49,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1486.29,
+      "error": null
+    },
+    {
+      "sha": "71b4982599274d5b2a1f84312d398ac718ea3f25",
+      "date": "2014-09-20",
+      "subject": "simplify EUI.eui64, add test for EUI64 -> EUI64 for py 2.x and 3.x",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 2,
+      "procsCompared": 49,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1480.15,
+      "error": null
+    },
+    {
+      "sha": "dee93a87b90251ee24104c77be3d61fdeccebf7a",
+      "date": "2014-08-01",
+      "subject": "Simplify control flow",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 14,
+      "deletedLines": 26,
+      "procsCompared": 109,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2089.91,
+      "error": null
+    },
+    {
+      "sha": "1af46fad6c034dd030280fce9d6a719d6cda3ead",
+      "date": "2014-08-01",
+      "subject": "Remove unneeded variables, simplify code",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 7,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2027.82,
+      "error": null
+    },
+    {
+      "sha": "dcfbe965a9c5beccbdf859178f55f31440621a58",
+      "date": "2014-07-07",
+      "subject": "string.split('x') always works, even if 'x' not in string.",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 1,
+      "deletedLines": 4,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2029.46,
+      "error": null
+    },
+    {
+      "sha": "34df00decf6647f856d2cef246f88e50529ae689",
+      "date": "2014-07-07",
+      "subject": "strict is a kwarg, improve subclassability by not hard coding IAB.",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 2,
+      "procsCompared": 49,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1430.34,
+      "error": null
+    },
+    {
+      "sha": "fb8fb69117e685e10f13fd7f2ff1e25a7cc05e2c",
+      "date": "2014-07-07",
+      "subject": "Avoid unneeded split()+join() when parsing oui.txt/iab.txt",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 2,
+      "deletedLines": 2,
+      "procsCompared": 49,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1508.31,
+      "error": null
+    },
+    {
+      "sha": "d390640a56f42c89c10d7e1f0a452ebb8431bd9c",
+      "date": "2014-07-07",
+      "subject": "Make IAB.__str__ twice as fast",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 8,
+      "deletedLines": 7,
+      "procsCompared": 49,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1522.36,
+      "error": null
+    },
+    {
+      "sha": "8e7a97f6e118d252fd1131558941fba13df8fd34",
+      "date": "2014-07-07",
+      "subject": "Fix docstring typos",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 6,
+      "deletedLines": 6,
+      "procsCompared": 49,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1260.82,
+      "error": null
+    },
+    {
+      "sha": "8c2c056687ee46acc8a280dee961872342d40ab4",
+      "date": "2014-07-07",
+      "subject": "Make EUI.eui64 10 times faster",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 5,
+      "deletedLines": 4,
+      "procsCompared": 49,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1255.14,
+      "error": null
+    },
+    {
+      "sha": "4329a76584db5c31738cbab972b750d037d48aec",
+      "date": "2014-07-07",
+      "subject": "Make EUI.ipv6_link_local 5 times faster",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 6,
+      "deletedLines": 5,
+      "procsCompared": 49,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1253.1,
+      "error": null
+    },
+    {
+      "sha": "68a4ffd6668b176c99df757bf7c9600a1211e31e",
+      "date": "2014-07-07",
+      "subject": "Make OUI.__str__ twice as fast as before",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 4,
+      "deletedLines": 6,
+      "procsCompared": 49,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1452.85,
+      "error": null
+    },
+    {
+      "sha": "f8f8244e82734aefa85725e38854da1b0d73ace2",
+      "date": "2014-07-07",
+      "subject": "Simplify and speed up EUI.ei",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/eui/__init__.py"
+      ],
+      "addedLines": 2,
+      "deletedLines": 2,
+      "procsCompared": 49,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1415.69,
+      "error": null
+    },
+    {
+      "sha": "4aebcf458fb3c78305847d57687cc347919db82d",
+      "date": "2014-07-06",
+      "subject": "- setting release version to 0.7.12",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "docs/source/conf.py",
+        "netaddr/__init__.py"
+      ],
+      "addedLines": 3,
+      "deletedLines": 3,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1237.79,
+      "error": null
+    },
+    {
+      "sha": "7b2a5e7d0365e14020d9c28235e5c5e957fe061c",
+      "date": "2014-07-03",
+      "subject": "Remove function fbsocket.inet_aton",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/fbsocket.py"
+      ],
+      "addedLines": 0,
+      "deletedLines": 47,
+      "procsCompared": 5,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1388.36,
+      "error": null
+    },
+    {
+      "sha": "cf23912c406e47a2bcfe0988d11d37ae2a30346c",
+      "date": "2014-07-03",
+      "subject": "Remove duplicate sanity checks in __setstate__",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/sets.py"
+      ],
+      "addedLines": 4,
+      "deletedLines": 19,
+      "procsCompared": 34,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1811.86,
+      "error": null
+    },
+    {
+      "sha": "ddc02373bf605b26544d5ba6d3f1a5f52e90d2c8",
+      "date": "2014-07-03",
+      "subject": "Simplify parse_ip_network() when addr is a string",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 6,
+      "deletedLines": 8,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1956.96,
+      "error": null
+    },
+    {
+      "sha": "0171c2d4489a759545e193e93b53382127d59f1d",
+      "date": "2014-07-03",
+      "subject": "Simplify parse_ip_network() when addr is a tuple",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 7,
+      "deletedLines": 12,
+      "procsCompared": 109,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2026.08,
+      "error": null
+    },
+    {
+      "sha": "c8ed744d9c20b23e97c6aa92f336b968334cf353",
+      "date": "2014-07-02",
+      "subject": "Only check hasattr() if not instance of IPSet/IPNetwork/IPRange",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/sets.py"
+      ],
+      "addedLines": 13,
+      "deletedLines": 14,
+      "procsCompared": 34,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1969.89,
+      "error": null
+    },
+    {
+      "sha": "6c5c47f56203d92b676a16f1afcd3261897d4f91",
+      "date": "2014-06-25",
+      "subject": "Skip the Subnet-Router anycast address for IPv6 in IPNetwork.iter_hosts",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/__init__.py"
+      ],
+      "addedLines": 11,
+      "deletedLines": 13,
+      "procsCompared": 109,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2125.35,
+      "error": null
+    },
+    {
+      "sha": "fc79e03cb2bc68ca467eafbd0b9d285cf5a9aeb4",
+      "date": "2014-06-24",
+      "subject": "Fix issue #69: Add __nonzero__ and __bool__ methods to IPSet",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/sets.py"
+      ],
+      "addedLines": 6,
+      "deletedLines": 0,
+      "procsCompared": 33,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1909.87,
+      "error": null
+    },
+    {
+      "sha": "3505ac3f8081543c7e8655c8c83056720150a8e2",
+      "date": "2014-04-30",
+      "subject": "Use faster num_bits implementation in Python 2.7/3.1",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/core.py"
+      ],
+      "addedLines": 23,
+      "deletedLines": 11,
+      "procsCompared": 9,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1501.95,
+      "error": null
+    },
+    {
+      "sha": "7c11d8162d7f023c1b8844a0fec5014de1dc6b58",
+      "date": "2014-04-30",
+      "subject": "Allow first token to be/start with \"-\"",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/nmap.py"
+      ],
+      "addedLines": 2,
+      "deletedLines": 5,
+      "procsCompared": 4,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1478.65,
+      "error": null
+    },
+    {
+      "sha": "035bdc32f31440d67b8388597e6e1aadde8e8bec",
+      "date": "2014-04-30",
+      "subject": "Do not omit leading zeroes in base 85 encoding",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "netaddr/ip/rfc1924.py"
+      ],
+      "addedLines": 4,
+      "deletedLines": 2,
+      "procsCompared": 3,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1383.12,
+      "error": null
+    }
+  ]
+}

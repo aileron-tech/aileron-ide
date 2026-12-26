@@ -1,0 +1,2649 @@
+{
+  "repo": "redmine-cli",
+  "repoPath": "<home>/src/redmine-cli",
+  "headSha": "1a734f9ef67dab9aa23b23e5d60330bfcac04d5b",
+  "language": "go",
+  "filter": {
+    "nonMergeOnly": true,
+    "minFiles": 1,
+    "maxFiles": 10,
+    "limitRequested": 100,
+    "commitsSelected": 100,
+    "nonMergeCommitsScanned": 326,
+    "perCommitTimeoutMs": 15000,
+    "concurrency": 3
+  },
+  "summary": {
+    "totalCommits": 100,
+    "totalDiverged": 72,
+    "totalDivergedPct": 72,
+    "totalErrors": 0,
+    "errorRatePct": 0,
+    "totalProcsCompared": 1106,
+    "totalDivergedProcs": 495,
+    "auditResolvedTotal": 1,
+    "auditAddedTotal": 1,
+    "latencyMs": {
+      "p50": 1794.57,
+      "p95": 3118.84,
+      "max": 4933.24,
+      "totalWallMs": 115324.72
+    },
+    "byClass": {
+      "bugfix": {
+        "total": 25,
+        "diverged": 18,
+        "divergedPct": 72,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 0
+      },
+      "refactor_chore": {
+        "total": 6,
+        "diverged": 3,
+        "divergedPct": 50,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 1
+      },
+      "feature": {
+        "total": 24,
+        "diverged": 18,
+        "divergedPct": 75,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 0
+      },
+      "other": {
+        "total": 45,
+        "diverged": 33,
+        "divergedPct": 73.33,
+        "errors": 0,
+        "auditResolvedCommits": 1,
+        "auditAddedCommits": 0
+      }
+    }
+  },
+  "commits": [
+    {
+      "sha": "e5f9907341793289bfce971376168666cdbc81ef",
+      "date": "2026-01-21",
+      "subject": "Fix non-constant format string errors in all affected files",
+      "commitClass": "bugfix",
+      "filesChanged": 6,
+      "changedFiles": [
+        "internal/cmd/auth/login.go",
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/edit.go",
+        "internal/cmd/issue/note.go",
+        "internal/editor/editor.go",
+        "internal/print/print.go"
+      ],
+      "addedLines": 30,
+      "deletedLines": 30,
+      "procsCompared": 31,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 4450.29,
+      "error": null
+    },
+    {
+      "sha": "01d4e6b11cc11a28562003fa9ad67ac91f0e6591",
+      "date": "2026-01-21",
+      "subject": "fix #85",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/project/helpers.go"
+      ],
+      "addedLines": 11,
+      "deletedLines": 3,
+      "procsCompared": 3,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2627.24,
+      "error": null
+    },
+    {
+      "sha": "df6d3104806f0c9af5a781d97bc2e95107a45fff",
+      "date": "2026-01-13",
+      "subject": "update rid and server select with remove server options, and switch server option",
+      "commitClass": "other",
+      "filesChanged": 4,
+      "changedFiles": [
+        "internal/cmd/auth/logout.go",
+        "internal/cmd/auth/switch.go",
+        "internal/cmd/cli.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 69,
+      "deletedLines": 25,
+      "procsCompared": 25,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 1,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 1,
+      "auditAddedCount": 0,
+      "durationMs": 3982.36,
+      "error": null
+    },
+    {
+      "sha": "f287076869755955da0edbc7e4716172e23cdb46",
+      "date": "2026-01-12",
+      "subject": "fix(config): enhance configuration loading logic to prioritize local settings and improve error handling",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/config/config.go"
+      ],
+      "addedLines": 65,
+      "deletedLines": 29,
+      "procsCompared": 23,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2174.1,
+      "error": null
+    },
+    {
+      "sha": "8ebc1e4e448f1b3a2bc26ee426f1edf4f5669996",
+      "date": "2026-01-12",
+      "subject": "feat(auth): add list and switch commands for managing authenticated servers",
+      "commitClass": "feature",
+      "filesChanged": 4,
+      "changedFiles": [
+        "internal/cmd/auth/auth.go",
+        "internal/cmd/auth/list.go",
+        "internal/cmd/auth/switch.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 117,
+      "deletedLines": 17,
+      "procsCompared": 23,
+      "divergedProcs": 6,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2792.74,
+      "error": null
+    },
+    {
+      "sha": "792a8f974ebe6090c19284efd07d66d24c5088f5",
+      "date": "2026-01-11",
+      "subject": "Refactor authentication and configuration management",
+      "commitClass": "refactor_chore",
+      "filesChanged": 9,
+      "changedFiles": [
+        "internal/api/client.go",
+        "internal/cmd/auth/login.go",
+        "internal/cmd/auth/logout.go",
+        "internal/cmd/cli.go",
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/list.go",
+        "internal/cmd/issue/view.go",
+        "internal/cmd/project/helpers.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 359,
+      "deletedLines": 305,
+      "procsCompared": 39,
+      "divergedProcs": 39,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 1,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 1,
+      "durationMs": 4933.24,
+      "error": null
+    },
+    {
+      "sha": "adb348632fbaf211a76531b9655db7708925ec9e",
+      "date": "2026-01-10",
+      "subject": "Refactor login functions to support multi-instance configuration and update config structure to version 2.0",
+      "commitClass": "refactor_chore",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/cmd/auth/login.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 139,
+      "deletedLines": 140,
+      "procsCompared": 24,
+      "divergedProcs": 24,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2832.03,
+      "error": null
+    },
+    {
+      "sha": "315f0911825abe0ac5ee4209203d1026ee4c0381",
+      "date": "2025-12-12",
+      "subject": "Add multi-instance support with --rid flag",
+      "commitClass": "feature",
+      "filesChanged": 3,
+      "changedFiles": [
+        "internal/cmd/auth/login.go",
+        "internal/cmd/cli.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 130,
+      "deletedLines": 17,
+      "procsCompared": 26,
+      "divergedProcs": 26,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2880.45,
+      "error": null
+    },
+    {
+      "sha": "4974fdf8be69668b36aef276bd994025e906ea0e",
+      "date": "2025-12-12",
+      "subject": "Add documentation for red-cli commands and update dependencies",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "cmd/docs/main.go"
+      ],
+      "addedLines": 41,
+      "deletedLines": 0,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1337.23,
+      "error": null
+    },
+    {
+      "sha": "ee041c371a3281ca53c46405609a940d9b636076",
+      "date": "2025-12-12",
+      "subject": "#83 Add issue note command and enhance issue editing functionality",
+      "commitClass": "feature",
+      "filesChanged": 6,
+      "changedFiles": [
+        "internal/api/util.go",
+        "internal/cmd/cli.go",
+        "internal/cmd/completion.go",
+        "internal/cmd/issue/edit.go",
+        "internal/cmd/issue/issue.go",
+        "internal/cmd/issue/note.go"
+      ],
+      "addedLines": 261,
+      "deletedLines": 4,
+      "procsCompared": 14,
+      "divergedProcs": 5,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2217.35,
+      "error": null
+    },
+    {
+      "sha": "db5b8b890c40a8df628115478b1e9aa88ece3311",
+      "date": "2025-09-12",
+      "subject": "Don't show empty git commit and build time in version output",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/cli.go"
+      ],
+      "addedLines": 10,
+      "deletedLines": 1,
+      "procsCompared": 2,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1407.59,
+      "error": null
+    },
+    {
+      "sha": "a585da81e4517db0b84853f7de6d8df98ff2e932",
+      "date": "2025-05-20",
+      "subject": "Fix error messages to use lowercase and handle missing config file gracefully",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/config/config.go"
+      ],
+      "addedLines": 10,
+      "deletedLines": 6,
+      "procsCompared": 20,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1679.21,
+      "error": null
+    },
+    {
+      "sha": "0d10963cf84d6ffd22323d328483db73ab56f813",
+      "date": "2025-01-19",
+      "subject": "Add flag to display issue URLs in issue list command",
+      "commitClass": "feature",
+      "filesChanged": 3,
+      "changedFiles": [
+        "internal/cmd/issue/list.go",
+        "internal/cmd/project/list.go",
+        "internal/util/flags.go"
+      ],
+      "addedLines": 21,
+      "deletedLines": 0,
+      "procsCompared": 6,
+      "divergedProcs": 4,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1930.46,
+      "error": null
+    },
+    {
+      "sha": "494729d7adda6fd1d694b906df23ce3c2296ff24",
+      "date": "2025-01-18",
+      "subject": "Add query flags for filtering issues and projects by subject and name",
+      "commitClass": "feature",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/cmd/issue/list.go",
+        "internal/cmd/project/list.go"
+      ],
+      "addedLines": 22,
+      "deletedLines": 2,
+      "procsCompared": 4,
+      "divergedProcs": 4,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1723.88,
+      "error": null
+    },
+    {
+      "sha": "6f5a76c523c361b193bae883a07e8f86e4ab0c1f",
+      "date": "2023-11-04",
+      "subject": "fix #37",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/cmd/issue/view.go",
+        "internal/util/util.go"
+      ],
+      "addedLines": 34,
+      "deletedLines": 4,
+      "procsCompared": 6,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1478.55,
+      "error": null
+    },
+    {
+      "sha": "987346a226257f8663c767e93fce2b835ddd6f94",
+      "date": "2023-10-28",
+      "subject": "Fix spelling misstakes",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "internal/cmd/auth/logout.go",
+        "internal/cmd/config/editor.go",
+        "internal/cmd/config/pager.go"
+      ],
+      "addedLines": 5,
+      "deletedLines": 5,
+      "procsCompared": 8,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1447.75,
+      "error": null
+    },
+    {
+      "sha": "f8bb462d9a8dc9c2cef9fbb8ccb220ad5cd2435f",
+      "date": "2023-10-28",
+      "subject": "seperate view of issue so we can use it for the preview",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/issue/view.go"
+      ],
+      "addedLines": 50,
+      "deletedLines": 45,
+      "procsCompared": 3,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1594.75,
+      "error": null
+    },
+    {
+      "sha": "87e07c0198ce4a65eb10b1cde366a75fc520d824",
+      "date": "2023-10-28",
+      "subject": "fix broken preview on editing an issue",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/issue/edit.go"
+      ],
+      "addedLines": 72,
+      "deletedLines": 63,
+      "procsCompared": 9,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1606.88,
+      "error": null
+    },
+    {
+      "sha": "91fdbecc1bc063eb846b5a02f2bec0223f06e80e",
+      "date": "2023-10-28",
+      "subject": "added support - from 5.0.x > its possible to get list of allowed issue status to change to",
+      "commitClass": "feature",
+      "filesChanged": 4,
+      "changedFiles": [
+        "internal/cmd/global/helpers.go",
+        "internal/cmd/global/structs.go",
+        "internal/cmd/issue/edit.go",
+        "internal/cmd/issue/structs.go"
+      ],
+      "addedLines": 84,
+      "deletedLines": 72,
+      "procsCompared": 13,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1944.19,
+      "error": null
+    },
+    {
+      "sha": "3c03f8144af3a6c41ced3e78b274e0779804c736",
+      "date": "2023-10-28",
+      "subject": "fix #36 we can now add priority when we create an issue",
+      "commitClass": "bugfix",
+      "filesChanged": 4,
+      "changedFiles": [
+        "internal/cmd/global/helpers.go",
+        "internal/cmd/global/structs.go",
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/edit.go"
+      ],
+      "addedLines": 66,
+      "deletedLines": 21,
+      "procsCompared": 15,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2078.18,
+      "error": null
+    },
+    {
+      "sha": "9a7abed19e531bc94b7c6470d251874b541d8f6c",
+      "date": "2023-10-18",
+      "subject": "change terminal handling for tests to work",
+      "commitClass": "other",
+      "filesChanged": 5,
+      "changedFiles": [
+        "internal/cmd/cli.go",
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/edit.go",
+        "internal/config/config.go",
+        "internal/terminal/terminal.go"
+      ],
+      "addedLines": 90,
+      "deletedLines": 34,
+      "procsCompared": 37,
+      "divergedProcs": 37,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3356.96,
+      "error": null
+    },
+    {
+      "sha": "44174b4c5a424ea00391924488a26548b35a2516",
+      "date": "2023-10-18",
+      "subject": "add login tests",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/auth/login.go"
+      ],
+      "addedLines": 5,
+      "deletedLines": 6,
+      "procsCompared": 4,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1592.39,
+      "error": null
+    },
+    {
+      "sha": "362eff899e9667dce16021a0e98039dd12079d35",
+      "date": "2023-10-02",
+      "subject": "tests for login",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/auth/login.go"
+      ],
+      "addedLines": 6,
+      "deletedLines": 5,
+      "procsCompared": 4,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1668.37,
+      "error": null
+    },
+    {
+      "sha": "706a2fdccc0453729661c631bb0fbdc745157bef",
+      "date": "2023-10-02",
+      "subject": "move rest client to top of config instead for better tests",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/api/client.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 16,
+      "deletedLines": 16,
+      "procsCompared": 25,
+      "divergedProcs": 6,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2494.53,
+      "error": null
+    },
+    {
+      "sha": "fa645b0a3736d811fedde188f1ab772b95d0e659",
+      "date": "2023-10-02",
+      "subject": "rewrite entrypoint",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "cmd/red/main.go",
+        "internal/cmd/cli.go"
+      ],
+      "addedLines": 16,
+      "deletedLines": 17,
+      "procsCompared": 1,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1548.59,
+      "error": null
+    },
+    {
+      "sha": "9d1568c90176a0e6b54e17a0c120d1d359986e4d",
+      "date": "2023-09-20",
+      "subject": "rescructure config and settings",
+      "commitClass": "other",
+      "filesChanged": 8,
+      "changedFiles": [
+        "internal/api/client.go",
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/edit.go",
+        "internal/cmd/issue/list.go",
+        "internal/cmd/issue/view.go",
+        "internal/cmd/project/helpers.go",
+        "internal/cmd/project/list.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 109,
+      "deletedLines": 90,
+      "procsCompared": 50,
+      "divergedProcs": 50,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 4323.97,
+      "error": null
+    },
+    {
+      "sha": "7f2b253cbb7046568a92f1e9a142dca26f641c40",
+      "date": "2023-06-11",
+      "subject": "show issue subject on edit and skip # on id",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/cmd/issue/edit.go",
+        "internal/print/print.go"
+      ],
+      "addedLines": 2,
+      "deletedLines": 2,
+      "procsCompared": 20,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1794.57,
+      "error": null
+    },
+    {
+      "sha": "cde628a969772fcbb6f4e5cdb20f87159b41992d",
+      "date": "2023-02-06",
+      "subject": "fixed #34 with author now on view issue",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/issue/view.go"
+      ],
+      "addedLines": 2,
+      "deletedLines": 0,
+      "procsCompared": 3,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1533.1,
+      "error": null
+    },
+    {
+      "sha": "012705c7504a1f17d59e6f461e5e85718f393808",
+      "date": "2023-01-01",
+      "subject": "create issue now returns id and url fixed #33",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/issue/create.go"
+      ],
+      "addedLines": 9,
+      "deletedLines": 1,
+      "procsCompared": 3,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1682.77,
+      "error": null
+    },
+    {
+      "sha": "1c8c4ffb85733bc1474a5348ccadcf59120f6c43",
+      "date": "2023-01-01",
+      "subject": "better error handling on edit fixed #32",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/issue/edit.go"
+      ],
+      "addedLines": 12,
+      "deletedLines": 11,
+      "procsCompared": 12,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1698.09,
+      "error": null
+    },
+    {
+      "sha": "4d32f8b10f9b57329134a6a4087a2896f3817976",
+      "date": "2023-01-01",
+      "subject": "Target version now works fixed #29",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/edit.go",
+        "internal/cmd/issue/structs.go"
+      ],
+      "addedLines": 38,
+      "deletedLines": 16,
+      "procsCompared": 14,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2154.69,
+      "error": null
+    },
+    {
+      "sha": "5ff22e12dbc60f67a5df2b0300908634ae082c74",
+      "date": "2023-01-01",
+      "subject": "assign on edit fixed #28",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/issue/edit.go"
+      ],
+      "addedLines": 21,
+      "deletedLines": 0,
+      "procsCompared": 10,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1662.02,
+      "error": null
+    },
+    {
+      "sha": "0853e6edeba26ae1f5de557ff38c9dfebe3e3556",
+      "date": "2023-01-01",
+      "subject": "fixed Assign for issue on create #28",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "internal/cmd/issue/create.go",
+        "internal/cmd/project/helpers.go",
+        "internal/cmd/project/structs.go"
+      ],
+      "addedLines": 89,
+      "deletedLines": 18,
+      "procsCompared": 5,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1927.41,
+      "error": null
+    },
+    {
+      "sha": "36069d7523647fa3acf250f2290cd7a5783d3419",
+      "date": "2023-01-01",
+      "subject": "Add spinner for better virsual feedback",
+      "commitClass": "feature",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/api/client.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 20,
+      "deletedLines": 36,
+      "procsCompared": 23,
+      "divergedProcs": 6,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2428.03,
+      "error": null
+    },
+    {
+      "sha": "ffc133808f829fee96affceadb76b40ea813f235",
+      "date": "2023-01-01",
+      "subject": "Fix #30",
+      "commitClass": "bugfix",
+      "filesChanged": 4,
+      "changedFiles": [
+        "internal/api/util.go",
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/edit.go",
+        "internal/cmd/issue/structs.go"
+      ],
+      "addedLines": 101,
+      "deletedLines": 40,
+      "procsCompared": 13,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2151.62,
+      "error": null
+    },
+    {
+      "sha": "88b83db514318bbb5b2500bdd384e769d3161779",
+      "date": "2023-01-01",
+      "subject": "fix #24",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/cmd/project/helpers.go",
+        "internal/cmd/project/structs.go"
+      ],
+      "addedLines": 40,
+      "deletedLines": 0,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1382.69,
+      "error": null
+    },
+    {
+      "sha": "4b17b977bd37e72926bff6fd1901c85543fafbbb",
+      "date": "2023-01-01",
+      "subject": "improvment of issue create flow",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/issue/create.go"
+      ],
+      "addedLines": 5,
+      "deletedLines": 5,
+      "procsCompared": 2,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1520.28,
+      "error": null
+    },
+    {
+      "sha": "ac2eabf2599e6f51a0eb391fa6ec954bd8a84b6d",
+      "date": "2022-11-30",
+      "subject": "Fixes #25",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/util/flags.go"
+      ],
+      "addedLines": 16,
+      "deletedLines": 0,
+      "procsCompared": 2,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1459.6,
+      "error": null
+    },
+    {
+      "sha": "9aca76205238ff42146b659a4ff092f566cb3cc4",
+      "date": "2022-11-30",
+      "subject": "Bugfix #26",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/print/list.go"
+      ],
+      "addedLines": 10,
+      "deletedLines": 0,
+      "procsCompared": 8,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "postState"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1514.89,
+      "error": null
+    },
+    {
+      "sha": "1f42de4050214ddef83746f3ec8b087b8c317fbf",
+      "date": "2022-09-28",
+      "subject": "after some try and error, made a new very simple group list algorithm",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/print/list.go"
+      ],
+      "addedLines": 18,
+      "deletedLines": 49,
+      "procsCompared": 7,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "postState"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1517.78,
+      "error": null
+    },
+    {
+      "sha": "2ea907b20b052d80be1caee8835a8cd8c7de2643",
+      "date": "2022-09-26",
+      "subject": "no need for int64?",
+      "commitClass": "other",
+      "filesChanged": 3,
+      "changedFiles": [
+        "internal/cmd/issue/edit.go",
+        "internal/cmd/project/list.go",
+        "internal/cmd/project/structs.go"
+      ],
+      "addedLines": 4,
+      "deletedLines": 4,
+      "procsCompared": 12,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2029.52,
+      "error": null
+    },
+    {
+      "sha": "20ca5bce475f3dbdc8eeea505cd2b40e63ed9721",
+      "date": "2022-09-25",
+      "subject": "Working on pading sub issues dynamic, some problem on project list..",
+      "commitClass": "other",
+      "filesChanged": 3,
+      "changedFiles": [
+        "internal/cmd/issue/list.go",
+        "internal/cmd/project/list.go",
+        "internal/print/list.go"
+      ],
+      "addedLines": 135,
+      "deletedLines": 51,
+      "procsCompared": 10,
+      "divergedProcs": 10,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState",
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1987.54,
+      "error": null
+    },
+    {
+      "sha": "55350c7a2491edd9b07ef8076cb8abd71da563e7",
+      "date": "2022-09-22",
+      "subject": "drop int64 for regular int with is int32 with is enough",
+      "commitClass": "other",
+      "filesChanged": 9,
+      "changedFiles": [
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/list.go",
+        "internal/cmd/issue/structs.go",
+        "internal/cmd/issue/view.go",
+        "internal/cmd/project/list.go",
+        "internal/print/list.go",
+        "internal/print/print.go",
+        "internal/terminal/terminal.go",
+        "internal/util/util.go"
+      ],
+      "addedLines": 29,
+      "deletedLines": 22,
+      "procsCompared": 32,
+      "divergedProcs": 32,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3097.21,
+      "error": null
+    },
+    {
+      "sha": "fa28574dfa067705bb70ccbcd291e514fb0f8a3e",
+      "date": "2022-08-28",
+      "subject": "oppss do not start editor on run...",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "cmd/red/main.go"
+      ],
+      "addedLines": 0,
+      "deletedLines": 3,
+      "procsCompared": 1,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1348.71,
+      "error": null
+    },
+    {
+      "sha": "1791491c1aa6a2af2a30c819a83f7287df89a98f",
+      "date": "2022-08-28",
+      "subject": "apt bump",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "cmd/red/main.go"
+      ],
+      "addedLines": 3,
+      "deletedLines": 0,
+      "procsCompared": 1,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1383.99,
+      "error": null
+    },
+    {
+      "sha": "9864a7c8cb2cf1d4217039792750886228a71aea",
+      "date": "2022-08-27",
+      "subject": "typo red-cli",
+      "commitClass": "refactor_chore",
+      "filesChanged": 1,
+      "changedFiles": [
+        "cmd/red/cli.go"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 2,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1587.9,
+      "error": null
+    },
+    {
+      "sha": "13f954076f1f16b093f89128d699e99b431965ec",
+      "date": "2022-08-24",
+      "subject": "change name from red to red-cli cuz red is already used and reserved on diffrent platforms",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "cmd/red/cli.go"
+      ],
+      "addedLines": 2,
+      "deletedLines": 2,
+      "procsCompared": 2,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1579.02,
+      "error": null
+    },
+    {
+      "sha": "c2cd156d6acf7434b37d711f2112fc615bc52d5a",
+      "date": "2022-08-15",
+      "subject": "Add as subtask #16",
+      "commitClass": "feature",
+      "filesChanged": 3,
+      "changedFiles": [
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/structs.go",
+        "internal/terminal/terminal.go"
+      ],
+      "addedLines": 26,
+      "deletedLines": 26,
+      "procsCompared": 8,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2009.99,
+      "error": null
+    },
+    {
+      "sha": "b1cc4aedccf9d5058b5bfa6ebf12744209f050f1",
+      "date": "2022-08-14",
+      "subject": "Fix auth messages #6",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/api/client.go",
+        "internal/cmd/project/helpers.go"
+      ],
+      "addedLines": 14,
+      "deletedLines": 1,
+      "procsCompared": 6,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2151.07,
+      "error": null
+    },
+    {
+      "sha": "788d5878e578e0ded2ad8e150485e4acb860a858",
+      "date": "2022-08-10",
+      "subject": "Fix #17 removed promptui and replaced it with AlecAivazis/survey",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/edit.go",
+        "internal/terminal/terminal.go"
+      ],
+      "addedLines": 98,
+      "deletedLines": 219,
+      "procsCompared": 18,
+      "divergedProcs": 11,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2655.61,
+      "error": null
+    },
+    {
+      "sha": "382ab0040bd73d3f69e671da563fec0363fefcfe",
+      "date": "2022-08-10",
+      "subject": "Better black color for windows PowerShell and CMD #14",
+      "commitClass": "other",
+      "filesChanged": 4,
+      "changedFiles": [
+        "internal/cmd/issue/edit.go",
+        "internal/cmd/issue/view.go",
+        "internal/print/print.go",
+        "internal/terminal/terminal.go"
+      ],
+      "addedLines": 8,
+      "deletedLines": 8,
+      "procsCompared": 32,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2674.02,
+      "error": null
+    },
+    {
+      "sha": "c69b1730340df2e578a4335c3b7696bf7d154903",
+      "date": "2022-08-10",
+      "subject": "Password on windows is not always 0 as default Stdin handler #15",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/cmd/auth/login.go",
+        "internal/terminal/terminal.go"
+      ],
+      "addedLines": 5,
+      "deletedLines": 1,
+      "procsCompared": 15,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2422.45,
+      "error": null
+    },
+    {
+      "sha": "f49d9753c44321a6ffb4f5fcd22867d3ca399999",
+      "date": "2022-08-07",
+      "subject": "Fix default editor from env #12",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/editor/editor.go"
+      ],
+      "addedLines": 12,
+      "deletedLines": 1,
+      "procsCompared": 5,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2014.08,
+      "error": null
+    },
+    {
+      "sha": "02a83f5df10ae42747f23e74f8234885334e736f",
+      "date": "2022-07-31",
+      "subject": "added goreleaser to the repo",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "cmd/red/main.go"
+      ],
+      "addedLines": 4,
+      "deletedLines": 4,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1634.27,
+      "error": null
+    },
+    {
+      "sha": "440719c28bc8b9fc699a5afdbfc50c434941694c",
+      "date": "2022-07-26",
+      "subject": "fix #8",
+      "commitClass": "bugfix",
+      "filesChanged": 4,
+      "changedFiles": [
+        "internal/cmd/issue/edit.go",
+        "internal/cmd/issue/issue.go",
+        "internal/cmd/issue/list.go",
+        "internal/print/list.go"
+      ],
+      "addedLines": 32,
+      "deletedLines": 7,
+      "procsCompared": 19,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2414.36,
+      "error": null
+    },
+    {
+      "sha": "d30196512eea101b8c7ccc680f46ddeb8a6753f0",
+      "date": "2022-07-21",
+      "subject": "print list on separet helper package and fixed bug with padding with åäö #10",
+      "commitClass": "bugfix",
+      "filesChanged": 5,
+      "changedFiles": [
+        "internal/cmd/issue/list.go",
+        "internal/cmd/project/list.go",
+        "internal/print/list.go",
+        "internal/util/flags.go",
+        "internal/util/util.go"
+      ],
+      "addedLines": 160,
+      "deletedLines": 286,
+      "procsCompared": 9,
+      "divergedProcs": 9,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState",
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2380.4,
+      "error": null
+    },
+    {
+      "sha": "c126d5e47ed6a061233b82b6dd42b8bbeb330059",
+      "date": "2022-07-21",
+      "subject": "added parent padding",
+      "commitClass": "feature",
+      "filesChanged": 3,
+      "changedFiles": [
+        "internal/cmd/project/list.go",
+        "internal/print/color.go",
+        "internal/print/list.go"
+      ],
+      "addedLines": 82,
+      "deletedLines": 18,
+      "procsCompared": 7,
+      "divergedProcs": 7,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1925.48,
+      "error": null
+    },
+    {
+      "sha": "4818a527dc689192f2f814ed91e176dadb32aec1",
+      "date": "2022-07-18",
+      "subject": "test some stuff and new list",
+      "commitClass": "other",
+      "filesChanged": 3,
+      "changedFiles": [
+        "internal/cmd/issue/view.go",
+        "internal/cmd/project/list.go",
+        "internal/print/list.go"
+      ],
+      "addedLines": 177,
+      "deletedLines": 76,
+      "procsCompared": 7,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1749.88,
+      "error": null
+    },
+    {
+      "sha": "e1f8126077d1787b65c90c937e86510c16e695ea",
+      "date": "2022-07-09",
+      "subject": "added some small tests",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/api/util.go"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1293.82,
+      "error": null
+    },
+    {
+      "sha": "24a4d2a3f89c51b21d48e13d97d237c49149bdde",
+      "date": "2022-07-08",
+      "subject": "edit priority on issues",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/cmd/issue/edit.go",
+        "internal/cmd/issue/structs.go"
+      ],
+      "addedLines": 46,
+      "deletedLines": 0,
+      "procsCompared": 9,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1634.89,
+      "error": null
+    },
+    {
+      "sha": "2ecef45f27358b7ccf8662c43a7880101c438a69",
+      "date": "2022-07-08",
+      "subject": "Assign to me on new issues",
+      "commitClass": "other",
+      "filesChanged": 6,
+      "changedFiles": [
+        "internal/cmd/auth/auth.go",
+        "internal/cmd/auth/login.go",
+        "internal/cmd/auth/structs.go",
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/structs.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 36,
+      "deletedLines": 17,
+      "procsCompared": 25,
+      "divergedProcs": 25,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2773.57,
+      "error": null
+    },
+    {
+      "sha": "6684fe8ab3fb22f04228d50a228d76f014ad3581",
+      "date": "2022-07-08",
+      "subject": "display priority and will now sort by default on priority #9",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/issue/list.go"
+      ],
+      "addedLines": 52,
+      "deletedLines": 29,
+      "procsCompared": 4,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1407.51,
+      "error": null
+    },
+    {
+      "sha": "3681abfb4398ce4e20d43b99a9a46f3643415bf0",
+      "date": "2022-07-07",
+      "subject": "#7 now with edit issue, close",
+      "commitClass": "other",
+      "filesChanged": 7,
+      "changedFiles": [
+        "internal/cmd/issue/edit.go",
+        "internal/cmd/issue/issue.go",
+        "internal/cmd/issue/set.go",
+        "internal/cmd/issue/structs.go",
+        "internal/editor/help.go",
+        "internal/terminal/terminal.go",
+        "internal/util/util.go"
+      ],
+      "addedLines": 506,
+      "deletedLines": 11,
+      "procsCompared": 8,
+      "divergedProcs": 8,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2062.78,
+      "error": null
+    },
+    {
+      "sha": "0457532b60290235289e0e510eb529017fee17b4",
+      "date": "2022-07-07",
+      "subject": "Simpler create with new configm",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/issue/create.go"
+      ],
+      "addedLines": 1,
+      "deletedLines": 6,
+      "procsCompared": 2,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1427.65,
+      "error": null
+    },
+    {
+      "sha": "08b55b54d04e23abd9c306517764cad0db7cb5cd",
+      "date": "2022-07-05",
+      "subject": "Better IdName is on util as its used all over",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/util/util.go"
+      ],
+      "addedLines": 5,
+      "deletedLines": 0,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1244.51,
+      "error": null
+    },
+    {
+      "sha": "0f99747348111f1c4df0ba005dfc4421b789021a",
+      "date": "2022-07-05",
+      "subject": "Example on Temp Folder instead of own type",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/config/config.go"
+      ],
+      "addedLines": 1,
+      "deletedLines": 0,
+      "procsCompared": 17,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1614.46,
+      "error": null
+    },
+    {
+      "sha": "4e05ee3bd83a5b8408e35a140d79470a01c2704a",
+      "date": "2022-07-05",
+      "subject": "Add new helper package for terminal operations",
+      "commitClass": "feature",
+      "filesChanged": 4,
+      "changedFiles": [
+        "internal/cmd/issue/note.go",
+        "internal/print/print.go",
+        "internal/terminal/color.go",
+        "internal/terminal/terminal.go"
+      ],
+      "addedLines": 170,
+      "deletedLines": 24,
+      "procsCompared": 12,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1640.99,
+      "error": null
+    },
+    {
+      "sha": "b691356feb0238fa5a7bd109b13bc6453a197cb9",
+      "date": "2022-07-05",
+      "subject": "Add post requests",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/api/client.go"
+      ],
+      "addedLines": 35,
+      "deletedLines": 2,
+      "procsCompared": 5,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1393.22,
+      "error": null
+    },
+    {
+      "sha": "ed32f5f7d12d0b74e4486092e01af5d198cf9a27",
+      "date": "2022-07-05",
+      "subject": "Create issue #4",
+      "commitClass": "other",
+      "filesChanged": 4,
+      "changedFiles": [
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/structs.go",
+        "internal/cmd/project/helpers.go",
+        "internal/cmd/project/structs.go"
+      ],
+      "addedLines": 122,
+      "deletedLines": 53,
+      "procsCompared": 2,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1594.37,
+      "error": null
+    },
+    {
+      "sha": "66993ac02596d6814197baec15b9085ced73cbb3",
+      "date": "2022-07-04",
+      "subject": "clean",
+      "commitClass": "refactor_chore",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/issue/list.go"
+      ],
+      "addedLines": 7,
+      "deletedLines": 1,
+      "procsCompared": 4,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1235.3,
+      "error": null
+    },
+    {
+      "sha": "8a301aeb20057abab80833ecc2fab1fb37f32f5f",
+      "date": "2022-06-28",
+      "subject": "#5 ignore project id with all flag",
+      "commitClass": "other",
+      "filesChanged": 3,
+      "changedFiles": [
+        "cmd/red/cli.go",
+        "internal/cmd/issue/list.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 6,
+      "deletedLines": 1,
+      "procsCompared": 23,
+      "divergedProcs": 23,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1893.01,
+      "error": null
+    },
+    {
+      "sha": "3fb02152368b8e22692f13d7a6c075e502d9ad52",
+      "date": "2022-06-28",
+      "subject": "clean up better display to user on error",
+      "commitClass": "refactor_chore",
+      "filesChanged": 7,
+      "changedFiles": [
+        "internal/cmd/auth/login.go",
+        "internal/cmd/issue/list.go",
+        "internal/cmd/issue/note.go",
+        "internal/cmd/issue/view.go",
+        "internal/cmd/project/list.go",
+        "internal/cmd/user/me.go",
+        "internal/print/print.go"
+      ],
+      "addedLines": 30,
+      "deletedLines": 23,
+      "procsCompared": 31,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2331.85,
+      "error": null
+    },
+    {
+      "sha": "eafb1b4e70d2e4785f25f5de4eabf346e5e78c3e",
+      "date": "2022-06-28",
+      "subject": "add some space",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/api/client.go"
+      ],
+      "addedLines": 4,
+      "deletedLines": 4,
+      "procsCompared": 5,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1345.66,
+      "error": null
+    },
+    {
+      "sha": "13afd348d3acaa9cf96f9c410347dd9f7cacc791",
+      "date": "2022-06-28",
+      "subject": "cleanup and bug fix",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/api/client.go"
+      ],
+      "addedLines": 34,
+      "deletedLines": 19,
+      "procsCompared": 5,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1347.44,
+      "error": null
+    },
+    {
+      "sha": "84dbaf9243318d7963ddadc0945e24cd6294073a",
+      "date": "2022-06-28",
+      "subject": "#3 added support for local and global project set",
+      "commitClass": "feature",
+      "filesChanged": 6,
+      "changedFiles": [
+        "cmd/red/cli.go",
+        "internal/cmd/config/config.go",
+        "internal/cmd/config/project.go",
+        "internal/cmd/project/project.go",
+        "internal/cmd/project/set.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 187,
+      "deletedLines": 42,
+      "procsCompared": 17,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2265.33,
+      "error": null
+    },
+    {
+      "sha": "f6b37e1a7e4f4ecc5103155a0c06880274b6506c",
+      "date": "2022-06-17",
+      "subject": "test release file",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "cmd/red/cli.go",
+        "cmd/red/main.go"
+      ],
+      "addedLines": 7,
+      "deletedLines": 5,
+      "procsCompared": 3,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1479.99,
+      "error": null
+    },
+    {
+      "sha": "56919d9f180a3a03e14c2c02dbfadac72539d7ed",
+      "date": "2022-06-16",
+      "subject": "test",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/cmd/issue/issue.go",
+        "internal/cmd/issue/note.go"
+      ],
+      "addedLines": 6,
+      "deletedLines": 2,
+      "procsCompared": 4,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1471.41,
+      "error": null
+    },
+    {
+      "sha": "641c093a0909a0b4f16d1adbbc067f1bacfc382b",
+      "date": "2022-06-16",
+      "subject": "#2 support for list all issues on a specifik project, ignore project id on all issues",
+      "commitClass": "feature",
+      "filesChanged": 5,
+      "changedFiles": [
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/list.go",
+        "internal/cmd/project/list.go",
+        "internal/cmd/project/set.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 66,
+      "deletedLines": 35,
+      "procsCompared": 26,
+      "divergedProcs": 26,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2652.74,
+      "error": null
+    },
+    {
+      "sha": "d5f5b3d7632183748fe257c46be07af7cd45ebb0",
+      "date": "2022-06-16",
+      "subject": "publish note on issue",
+      "commitClass": "other",
+      "filesChanged": 9,
+      "changedFiles": [
+        "cmd/red/cli.go",
+        "internal/api/client.go",
+        "internal/cmd/issue/issue.go",
+        "internal/cmd/issue/note.go",
+        "internal/cmd/issue/structs.go",
+        "internal/cmd/project/set.go",
+        "internal/cmd/user/me.go",
+        "internal/cmd/user/user.go",
+        "internal/print/print.go"
+      ],
+      "addedLines": 144,
+      "deletedLines": 12,
+      "procsCompared": 17,
+      "divergedProcs": 17,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2565.3,
+      "error": null
+    },
+    {
+      "sha": "10021af8a2fc808f4ac663fcc8adb36b5dd7d0d5",
+      "date": "2022-06-16",
+      "subject": "added some kind of search but its very scrict, for example",
+      "commitClass": "feature",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/cmd/issue/list.go",
+        "internal/print/print.go"
+      ],
+      "addedLines": 13,
+      "deletedLines": 3,
+      "procsCompared": 12,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1755.07,
+      "error": null
+    },
+    {
+      "sha": "7228ea55709a9b7ddfb9ba98a214540c4cdd1a80",
+      "date": "2022-06-16",
+      "subject": "sort function on list",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/cmd/issue/list.go",
+        "internal/util/util.go"
+      ],
+      "addedLines": 28,
+      "deletedLines": 6,
+      "procsCompared": 4,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1708.49,
+      "error": null
+    },
+    {
+      "sha": "158237efb1337a5fb4bba648462155f07c34e9a2",
+      "date": "2022-06-16",
+      "subject": "paging with limit offset",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/issue/list.go"
+      ],
+      "addedLines": 28,
+      "deletedLines": 6,
+      "procsCompared": 4,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1544.93,
+      "error": null
+    },
+    {
+      "sha": "9ae0e93e3c9f7f5f35e31357df366a9fd0d9372b",
+      "date": "2022-06-15",
+      "subject": "set project globally",
+      "commitClass": "other",
+      "filesChanged": 4,
+      "changedFiles": [
+        "internal/cmd/issue/create.go",
+        "internal/cmd/project/project.go",
+        "internal/cmd/project/set.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 46,
+      "deletedLines": 1,
+      "procsCompared": 16,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2212.13,
+      "error": null
+    },
+    {
+      "sha": "c570f6cf53d8f83797588fda31abfbc23add0054",
+      "date": "2022-06-15",
+      "subject": "override global config and project identity instead of id",
+      "commitClass": "other",
+      "filesChanged": 3,
+      "changedFiles": [
+        "internal/cmd/issue/create.go",
+        "internal/cmd/project/list.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 99,
+      "deletedLines": 40,
+      "procsCompared": 18,
+      "divergedProcs": 18,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2079.97,
+      "error": null
+    },
+    {
+      "sha": "79033b808c89f0ee26a86b20efee60ff82098fc3",
+      "date": "2022-06-15",
+      "subject": "fix editor with nano and less for view, some work left before first issue can be made",
+      "commitClass": "bugfix",
+      "filesChanged": 4,
+      "changedFiles": [
+        "internal/cmd/issue/create.go",
+        "internal/config/config.go",
+        "internal/editor/editor.go",
+        "internal/print/print.go"
+      ],
+      "addedLines": 175,
+      "deletedLines": 16,
+      "procsCompared": 15,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2028.26,
+      "error": null
+    },
+    {
+      "sha": "5101e45e5a12f8536cd8ff9e575f6dfdadefde70",
+      "date": "2022-06-14",
+      "subject": "fix dep",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/cmd/auth/auth.go",
+        "internal/cmd/auth/login.go"
+      ],
+      "addedLines": 7,
+      "deletedLines": 3,
+      "procsCompared": 6,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1607.98,
+      "error": null
+    },
+    {
+      "sha": "b2bf5b584c0d216e0fcd08128673548c3ec30013",
+      "date": "2022-06-13",
+      "subject": "added logout function",
+      "commitClass": "feature",
+      "filesChanged": 5,
+      "changedFiles": [
+        "cmd/red/cli.go",
+        "internal/cmd/auth/auth.go",
+        "internal/cmd/auth/login.go",
+        "internal/cmd/auth/logout.go",
+        "internal/cmd/auth/structs.go"
+      ],
+      "addedLines": 87,
+      "deletedLines": 36,
+      "procsCompared": 2,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1927.99,
+      "error": null
+    },
+    {
+      "sha": "64ae85a24e1a30a9faac4ced97c1e99a76858aa1",
+      "date": "2022-06-13",
+      "subject": "list project and sub project in a list",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/project/list.go"
+      ],
+      "addedLines": 27,
+      "deletedLines": 3,
+      "procsCompared": 4,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1513.41,
+      "error": null
+    },
+    {
+      "sha": "2c9b55049c3743c552eb65bfbf49a94f9847fdaa",
+      "date": "2022-06-09",
+      "subject": "added project list",
+      "commitClass": "feature",
+      "filesChanged": 4,
+      "changedFiles": [
+        "cmd/red/cli.go",
+        "internal/cmd/project/list.go",
+        "internal/cmd/project/project.go",
+        "internal/cmd/project/structs.go"
+      ],
+      "addedLines": 168,
+      "deletedLines": 0,
+      "procsCompared": 2,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1876.27,
+      "error": null
+    },
+    {
+      "sha": "05fe32813c9eb7a56a5e8384ab474a12113fdda2",
+      "date": "2022-06-09",
+      "subject": "Create issue begining",
+      "commitClass": "other",
+      "filesChanged": 2,
+      "changedFiles": [
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/issue.go"
+      ],
+      "addedLines": 51,
+      "deletedLines": 0,
+      "procsCompared": 1,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1597.73,
+      "error": null
+    },
+    {
+      "sha": "4fb6ac1e2ccbcd178fc34d92e18ec2a29396c8c5",
+      "date": "2022-06-08",
+      "subject": "rename from issues to issue",
+      "commitClass": "refactor_chore",
+      "filesChanged": 6,
+      "changedFiles": [
+        "cmd/red/cli.go",
+        "internal/cmd/issue/create.go",
+        "internal/cmd/issue/issue.go",
+        "internal/cmd/issue/list.go",
+        "internal/cmd/issue/structs.go",
+        "internal/cmd/issue/view.go"
+      ],
+      "addedLines": 12,
+      "deletedLines": 11,
+      "procsCompared": 2,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2197.67,
+      "error": null
+    },
+    {
+      "sha": "598bab4740613ebcd5cc7859405dc3d9f0e6e878",
+      "date": "2022-06-08",
+      "subject": "color text",
+      "commitClass": "other",
+      "filesChanged": 5,
+      "changedFiles": [
+        "internal/cmd/issues/issues.go",
+        "internal/cmd/issues/list.go",
+        "internal/cmd/issues/structs.go",
+        "internal/cmd/issues/view.go",
+        "internal/print/print.go"
+      ],
+      "addedLines": 37,
+      "deletedLines": 21,
+      "procsCompared": 8,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2169.08,
+      "error": null
+    },
+    {
+      "sha": "15a0d1c2a55aa4bb938f177ebd9698d98511ff26",
+      "date": "2022-06-07",
+      "subject": "Updated issue view and list with journals and counts",
+      "commitClass": "other",
+      "filesChanged": 6,
+      "changedFiles": [
+        "cmd/red/cli.go",
+        "internal/cmd/issues/issue.go",
+        "internal/cmd/issues/issues.go",
+        "internal/cmd/issues/list.go",
+        "internal/cmd/issues/structs.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 145,
+      "deletedLines": 88,
+      "procsCompared": 17,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2707.94,
+      "error": null
+    },
+    {
+      "sha": "ebcbb9d7be2e6447aaf82497dc790c24bd5108f4",
+      "date": "2022-06-07",
+      "subject": "add debug flag for debuging response from server",
+      "commitClass": "feature",
+      "filesChanged": 7,
+      "changedFiles": [
+        "cmd/red/cli.go",
+        "internal/cmd/issues/issue.go",
+        "internal/cmd/issues/list.go",
+        "internal/cmd/login/login.go",
+        "internal/cmd/users/me.go",
+        "internal/config/config.go",
+        "internal/print/print.go"
+      ],
+      "addedLines": 49,
+      "deletedLines": 2,
+      "procsCompared": 23,
+      "divergedProcs": 23,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3118.84,
+      "error": null
+    },
+    {
+      "sha": "dea016ab241783a39fa2a5d34daf99bb5778e48c",
+      "date": "2022-06-07",
+      "subject": "no need for own version display",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "cmd/red/cli.go"
+      ],
+      "addedLines": 5,
+      "deletedLines": 16,
+      "procsCompared": 2,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1668.21,
+      "error": null
+    },
+    {
+      "sha": "e0e0ef91e7f704a8517b11f15c7f1ce1d924abdb",
+      "date": "2022-06-07",
+      "subject": "view issue",
+      "commitClass": "other",
+      "filesChanged": 4,
+      "changedFiles": [
+        "internal/api/util.go",
+        "internal/cmd/issues/issue.go",
+        "internal/cmd/issues/issues.go",
+        "internal/cmd/issues/list.go"
+      ],
+      "addedLines": 160,
+      "deletedLines": 9,
+      "procsCompared": 4,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2172.59,
+      "error": null
+    },
+    {
+      "sha": "e40e57c3deea5bec256179271031970d8f6a8564",
+      "date": "2022-06-06",
+      "subject": "basic login and save config",
+      "commitClass": "other",
+      "filesChanged": 6,
+      "changedFiles": [
+        "cmd/red/cli.go",
+        "internal/api/client.go",
+        "internal/cmd/issues/issues.go",
+        "internal/cmd/login/login.go",
+        "internal/cmd/users/users.go",
+        "internal/config/config.go"
+      ],
+      "addedLines": 318,
+      "deletedLines": 27,
+      "procsCompared": 10,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2487.03,
+      "error": null
+    },
+    {
+      "sha": "0800cf4def20c400092635a0b67a36081b631326",
+      "date": "2022-06-05",
+      "subject": "prettyfy list and add user self info",
+      "commitClass": "feature",
+      "filesChanged": 5,
+      "changedFiles": [
+        "cmd/red/cli.go",
+        "internal/api/client.go",
+        "internal/cmd/issues/list.go",
+        "internal/cmd/users/me.go",
+        "internal/cmd/users/users.go"
+      ],
+      "addedLines": 185,
+      "deletedLines": 34,
+      "procsCompared": 6,
+      "divergedProcs": 6,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState",
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2187.94,
+      "error": null
+    },
+    {
+      "sha": "f4c45ee7ce12fdfc9eaeeb96fe191421b285be7c",
+      "date": "2022-06-04",
+      "subject": "added more fields to issue",
+      "commitClass": "feature",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/issues/list.go"
+      ],
+      "addedLines": 8,
+      "deletedLines": 25,
+      "procsCompared": 2,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1477.6,
+      "error": null
+    },
+    {
+      "sha": "d09466e8febd7f5970918079776b0c5f4bd024c7",
+      "date": "2022-06-04",
+      "subject": "simple list issues and fill structs",
+      "commitClass": "other",
+      "filesChanged": 1,
+      "changedFiles": [
+        "internal/cmd/issues/list.go"
+      ],
+      "addedLines": 65,
+      "deletedLines": 15,
+      "procsCompared": 2,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1388.65,
+      "error": null
+    }
+  ]
+}

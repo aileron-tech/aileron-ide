@@ -1,0 +1,1026 @@
+{
+  "experiment": "cycle11-600commit-scale-v2-manual-ground-truth-audit",
+  "generatedAt": "2026-12-24T20:52:00Z",
+  "engineVersion": "Cycle 11 V2 (REQ-BEH-088..095, 0 edits to research/ during Phase 2 audit)",
+  "samplingProtocol": {
+    "seed": 20261224,
+    "newlyCaughtBugfixPoolSize": 30,
+    "newlyCaughtBugfixSampleSize": 15,
+    "newlyCaughtBugfixQuotas": {
+      "opencode": 4,
+      "t3code": 4,
+      "bluebird": 4,
+      "llama_index": 2,
+      "netaddr": 1
+    },
+    "newlyDivergedRefactorChoreAudited": 14,
+    "newlyDivergedRefactorChoreExhaustive": true,
+    "eliminatedRefactorChoreAudited": 2,
+    "keptRefactorChoreCarriedFromCycle10Audit": 10,
+    "lostBugfixAuditedExhaustively": 6,
+    "totalNewCommitsManuallyAuditedViaGitShowInV2": 35,
+    "totalV2DivergedRefactorChoreCovered": 24
+  },
+  "corpusComparisonV1ToV2": {
+    "totalCommits": 600,
+    "repos": 6,
+    "v1TotalDiverged": 186,
+    "v2TotalDiverged": 239,
+    "v1TotalErrors": 0,
+    "v2TotalErrors": 1,
+    "v1ZeroProcCommits": 135,
+    "v2ZeroProcCommits": 42,
+    "v1ExtractionCoveragePct": 77.5,
+    "v2ExtractionCoveragePct": 93.0,
+    "v1TotalProcsCompared": 14622,
+    "v2TotalProcsCompared": 18796,
+    "totalBugfixCommits": 233,
+    "v1BugfixDiverged": 75,
+    "v2BugfixDiverged": 99,
+    "v1BugfixDivergenceRatePct": 32.19,
+    "v2BugfixDivergenceRatePct": 42.49,
+    "bugfixGainedV1ToV2": 30,
+    "bugfixLostV1ToV2": 6,
+    "bugfixNetDelta": 24,
+    "bugfixDeltaPctPoints": 10.3,
+    "bugfixMcNemarExactP": 6.96e-05,
+    "totalRefactorChoreCommits": 53,
+    "v1RefactorChoreDiverged": 12,
+    "v2RefactorChoreDiverged": 24,
+    "v1RefactorChoreDivergenceRatePct": 22.64,
+    "v2RefactorChoreDivergenceRatePct": 45.28,
+    "refactorChoreGainedV1ToV2": 14,
+    "refactorChoreEliminatedV1ToV2": 2,
+    "totalFeatureCommits": 99,
+    "v1FeatureDiverged": 38,
+    "v2FeatureDiverged": 41,
+    "totalOtherCommits": 215,
+    "v1OtherDiverged": 61,
+    "v2OtherDiverged": 75
+  },
+  "perRepoComparisonV1ToV2": {
+    "opencode": {
+      "repo": "opencode",
+      "language": "ts",
+      "total": 100,
+      "v1ZeroProc": 33,
+      "v2ZeroProc": 2,
+      "v1ProcsCompared": 1385,
+      "v2ProcsCompared": 2036,
+      "v1Diverged": 10,
+      "v2Diverged": 33,
+      "bugfixTotal": 27,
+      "v1BugfixDiv": 5,
+      "v2BugfixDiv": 11,
+      "bugfixGained": 6,
+      "bugfixLost": 0,
+      "refactorTotal": 36,
+      "v1RefactorDiv": 3,
+      "v2RefactorDiv": 17,
+      "refactorGained": 14,
+      "refactorEliminated": 0,
+      "v2Errors": 0
+    },
+    "t3code": {
+      "repo": "t3code",
+      "language": "ts",
+      "total": 100,
+      "v1ZeroProc": 1,
+      "v2ZeroProc": 1,
+      "v1ProcsCompared": 6588,
+      "v2ProcsCompared": 6560,
+      "v1Diverged": 38,
+      "v2Diverged": 42,
+      "bugfixTotal": 97,
+      "v1BugfixDiv": 36,
+      "v2BugfixDiv": 40,
+      "bugfixGained": 6,
+      "bugfixLost": 2,
+      "refactorTotal": 3,
+      "v1RefactorDiv": 2,
+      "v2RefactorDiv": 2,
+      "refactorGained": 0,
+      "refactorEliminated": 0,
+      "v2Errors": 1
+    },
+    "bluebird": {
+      "repo": "bluebird",
+      "language": "js",
+      "total": 100,
+      "v1ZeroProc": 65,
+      "v2ZeroProc": 3,
+      "v1ProcsCompared": 444,
+      "v2ProcsCompared": 3995,
+      "v1Diverged": 5,
+      "v2Diverged": 32,
+      "bugfixTotal": 46,
+      "v1BugfixDiv": 2,
+      "v2BugfixDiv": 17,
+      "bugfixGained": 15,
+      "bugfixLost": 0,
+      "refactorTotal": 0,
+      "v1RefactorDiv": 0,
+      "v2RefactorDiv": 0,
+      "refactorGained": 0,
+      "refactorEliminated": 0,
+      "v2Errors": 0
+    },
+    "llama_index": {
+      "repo": "llama_index",
+      "language": "py",
+      "total": 100,
+      "v1ZeroProc": 11,
+      "v2ZeroProc": 11,
+      "v1ProcsCompared": 1503,
+      "v2ProcsCompared": 1503,
+      "v1Diverged": 31,
+      "v2Diverged": 34,
+      "bugfixTotal": 20,
+      "v1BugfixDiv": 5,
+      "v2BugfixDiv": 7,
+      "bugfixGained": 2,
+      "bugfixLost": 0,
+      "refactorTotal": 7,
+      "v1RefactorDiv": 2,
+      "v2RefactorDiv": 2,
+      "refactorGained": 0,
+      "refactorEliminated": 0,
+      "v2Errors": 0
+    },
+    "netaddr": {
+      "repo": "netaddr",
+      "language": "py",
+      "total": 100,
+      "v1ZeroProc": 24,
+      "v2ZeroProc": 24,
+      "v1ProcsCompared": 3596,
+      "v2ProcsCompared": 3596,
+      "v1Diverged": 18,
+      "v2Diverged": 26,
+      "bugfixTotal": 18,
+      "v1BugfixDiv": 5,
+      "v2BugfixDiv": 6,
+      "bugfixGained": 1,
+      "bugfixLost": 0,
+      "refactorTotal": 1,
+      "v1RefactorDiv": 0,
+      "v2RefactorDiv": 0,
+      "refactorGained": 0,
+      "refactorEliminated": 0,
+      "v2Errors": 0
+    },
+    "redmine-cli": {
+      "repo": "redmine-cli",
+      "language": "go",
+      "total": 100,
+      "v1ZeroProc": 1,
+      "v2ZeroProc": 1,
+      "v1ProcsCompared": 1106,
+      "v2ProcsCompared": 1106,
+      "v1Diverged": 84,
+      "v2Diverged": 72,
+      "bugfixTotal": 25,
+      "v1BugfixDiv": 22,
+      "v2BugfixDiv": 18,
+      "bugfixGained": 0,
+      "bugfixLost": 4,
+      "refactorTotal": 6,
+      "v1RefactorDiv": 5,
+      "v2RefactorDiv": 3,
+      "refactorGained": 0,
+      "refactorEliminated": 2,
+      "v2Errors": 0
+    }
+  },
+  "summary": {
+    "newlyCaughtBugfixAudit": {
+      "poolSize": 30,
+      "sampleSize": 15,
+      "trueBehavioralDivergence": 15,
+      "noiseOnlyDivergence": 0,
+      "truePrecisionPct": 100.0,
+      "wilson95CI": [
+        79.61,
+        100.0
+      ]
+    },
+    "lostBugfixAudit": {
+      "totalLost": 6,
+      "v1SpuriousPostStateArtifact": 1,
+      "intentionalPrintfPurityTradeoff": 2,
+      "realRecallTradeoffOrRegression": 3
+    },
+    "refactorChoreV2ExhaustiveAudit": {
+      "totalRefactorChoreIn600": 53,
+      "v1RawDiverged": 12,
+      "v2RawDiverged": 24,
+      "v1TrueEngineFalsePositives": 4,
+      "v1TrueFpsEliminatedByV2": 2,
+      "v1TrueFpsSurvivingInV2": 2,
+      "v2NewlyDivergedAuditedExhaustively": 14,
+      "v2NewlyDivergedMisclassifiedRealBehaviorChange": 1,
+      "v2NewlyDivergedApiWrapperMigrationFp": 13,
+      "v2TotalMisclassifiedRealBehaviorChange": 9,
+      "v2BehaviorPreservingRefactorChoreDenominator": 44,
+      "v2TotalTrueEngineFalsePositives": 15,
+      "v2ClassicNonApiMigrationTrueFp": 2,
+      "v2ApiWrapperMigrationClusterFp": 13,
+      "v1TrueFpRateOverAll53Pct": 7.55,
+      "v2TrueFpRateOverAll53Pct": 28.3,
+      "v2TrueFpRateOverAll53Wilson95CI": [
+        17.97,
+        41.57
+      ],
+      "v2TrueFpRateOverBehaviorPreserving44Pct": 34.09,
+      "v2TrueFpRateOverBehaviorPreserving44Wilson95CI": [
+        21.88,
+        48.86
+      ],
+      "v2ClassicTrueFpRateOverAll53Pct": 3.77,
+      "v2ClassicTrueFpRateOverAll53Wilson95CI": [
+        1.04,
+        12.75
+      ],
+      "v2ClassicTrueFpRateOverBehaviorPreserving44Pct": 4.55,
+      "v2ClassicTrueFpRateOverBehaviorPreserving44Wilson95CI": [
+        1.26,
+        15.13
+      ],
+      "nonOpencode5ReposRefactorTotal": 17,
+      "nonOpencode5ReposV1TrueFp": 4,
+      "nonOpencode5ReposV2TrueFp": 2,
+      "nonOpencode5ReposV1TrueFpPct": 23.53,
+      "nonOpencode5ReposV2TrueFpPct": 11.76,
+      "v2TrueFpCategories": {
+        "api_wrapper_migration_external_callee_swap": 13,
+        "sql_query_optimization_verbatim_template": 1,
+        "low_level_io_implementation_swap_perf": 1,
+        "cosmetic_stdout_whitespace_format": 0,
+        "new_module_poststate_linker_artifact_on_rename": 0
+      }
+    }
+  },
+  "eliminatedRefactorChoreEntries": [
+    {
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "4fb6ac1e2ccbcd178fc34d92e18ec2a29396c8c5",
+      "subject": "rename from issues to issue",
+      "v1Verdict": "true_engine_false_positive",
+      "v1FpCategory": "new_module_poststate_linker_artifact_on_rename",
+      "v1DivergenceKinds": [
+        "postState"
+      ],
+      "v2Diverged": false,
+      "fixMechanism": "REQ-BEH-092",
+      "evidence": "V1 true FP (new-module postState linker artifact on package rename issues -> issue) eliminated by modulePostStates before-intersect-after fix."
+    },
+    {
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "66993ac02596d6814197baec15b9085ced73cbb3",
+      "subject": "clean",
+      "v1Verdict": "true_engine_false_positive",
+      "v1FpCategory": "cosmetic_stdout_whitespace_format",
+      "v1DivergenceKinds": [
+        "effects"
+      ],
+      "v2Diverged": false,
+      "fixMechanism": "REQ-BEH-095",
+      "evidence": "V1 true FP (cosmetic fmt.Printf newline tweak in internal/cmd/issue/view.go) eliminated by cosmetic fmt.Printf purity."
+    }
+  ],
+  "newlyDivergedRefactorChoreEntries": [
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "14c0989411a408c680404b7313382b54dee8ca07",
+      "subject": "refactor: migrate src/tool/read.ts from Bun.file() to Filesystem module (#14118)",
+      "v1ProcsCompared": 1,
+      "v2ProcsCompared": 2,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "api_wrapper_migration_external_callee_swap",
+      "v2Trigger": "REQ-BEH-089 (config-object handler)",
+      "evidence": "Migrates Tool.define('read') execute handler from Bun.file(filepath).stat()/type/bytes() to Filesystem.stat/mimeType/readBytes. Static IR sees uninterpreted external callee swap Bun.file -> Filesystem.*."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "359360ad86e34db9074d9ef1281682206615d9cc",
+      "subject": "refactor: migrate src/provider/provider.ts from Bun.file() to Filesystem module (#14132)",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 19,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "api_wrapper_migration_external_callee_swap",
+      "v2Trigger": "REQ-BEH-089 (TS export namespace)",
+      "evidence": "Migrates export namespace Provider from Bun.file(...).json() to Filesystem.readJson(...) (v1 procs 0 -> v2 procs 19). Uninterpreted external callee swap."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "36bc07a5af1c5a98bf1f9e6c1913ee720286ca6d",
+      "subject": "refactor: migrate src/tool/write.ts from Bun.file() to Filesystem module (#14119)",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 1,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "api_wrapper_migration_external_callee_swap",
+      "v2Trigger": "REQ-BEH-089 (config-object handler)",
+      "evidence": "Migrates Tool.define('write') execute handler from Bun.file/Bun.write to Filesystem.exists/readText/write (v1 procs 0 -> v2 procs 1). Uninterpreted external callee swap."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "3a07dd8d96e3e4cbc6787ae14add19b2d58023be",
+      "subject": "refactor: migrate src/project/project.ts from Bun.file() to Filesystem/stat modules (#14126)",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 10,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "api_wrapper_migration_external_callee_swap",
+      "v2Trigger": "REQ-BEH-089 (TS export namespace)",
+      "evidence": "Migrates export namespace Project from Bun.file().text()/write()/arrayBuffer()/stat() to Filesystem.readText/write/readBytes/mimeType/stat (v1 procs 0 -> v2 procs 10). Uninterpreted external callee swap."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "3cde93bf2decbebf9869cfbe9e8f6e960ca9ac86",
+      "subject": "refactor: migrate src/auth/index.ts from Bun.file()/Bun.write() to Filesystem module (#14140)",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 4,
+      "v2DivergedProcs": 4,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "api_wrapper_migration_external_callee_swap",
+      "v2Trigger": "REQ-BEH-089 (TS export namespace)",
+      "evidence": "Migrates export namespace Auth (all/set/remove) from Bun.file/Bun.write to Filesystem.readJson/writeJson (v1 procs 0 -> v2 procs 4). Uninterpreted external callee swap."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "5fe237a3fda1b4dcc5e76ed8b36f07d73fad3321",
+      "subject": "refactor: migrate src/skill/discovery.ts from Bun.file()/Bun.write() to Filesystem module (#14133)",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 3,
+      "v2DivergedProcs": 2,
+      "v2DivergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "api_wrapper_migration_external_callee_swap",
+      "v2Trigger": "REQ-BEH-089 (TS export namespace)",
+      "evidence": "Migrates export namespace Discovery from Bun.file().exists()/Bun.write(..., await response.text()) to Filesystem.exists() and if (response.body) Filesystem.writeStream() (v1 procs 0 -> v2 procs 3). Conservatively counted as API-wrapper migration FP even though null-body streaming guard slightly alters edge-case I/O."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "819d09e64e1ef7c49f33ee5f668f37f50e6d61fb",
+      "subject": "refactor: migrate src/storage/json-migration.ts from Bun.file() to Filesystem module (#14123)",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 5,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "api_wrapper_migration_external_callee_swap",
+      "v2Trigger": "REQ-BEH-089 (TS export namespace)",
+      "evidence": "Migrates export namespace JsonMigration from Bun.file(...).json() to Filesystem.readJson(...) (v1 procs 0 -> v2 procs 5). Uninterpreted external callee swap."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "97520c827ec59556eff6cff48b80eb84556eb5ec",
+      "subject": "refactor: migrate src/provider/models.ts from Bun.file()/Bun.write() to Filesystem module (#14131)",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 4,
+      "v2DivergedProcs": 2,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "api_wrapper_migration_external_callee_swap",
+      "v2Trigger": "REQ-BEH-089 (TS export namespace)",
+      "evidence": "Migrates export namespace ModelsDev (Data/refresh) from Bun.file().json()/Bun.write() to Filesystem.readJson/write (v1 procs 0 -> v2 procs 4). Uninterpreted external callee swap."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "9e6cb8910109cc6b11792e0bfac9268d65122c74",
+      "subject": "refactor: migrate src/mcp/auth.ts from Bun.file()/Bun.write() to Filesystem module (#14125)",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 13,
+      "v2DivergedProcs": 13,
+      "v2DivergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "api_wrapper_migration_external_callee_swap",
+      "v2Trigger": "REQ-BEH-089 (TS export namespace)",
+      "evidence": "Migrates export namespace McpAuth (all/set/remove) from Bun.file/Bun.write to Filesystem.readJson/writeJson (v1 procs 0 -> v2 procs 13). Uninterpreted external callee swap."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "a624871ccdd9066b5949825176970625748b9c03",
+      "subject": "refactor: migrate src/storage/storage.ts from Bun.file()/Bun.write() to Filesystem module (#14122)",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 7,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "api_wrapper_migration_external_callee_swap",
+      "v2Trigger": "REQ-BEH-089 (TS export namespace)",
+      "evidence": "Migrates export namespace Storage from Bun.file().json()/Bun.write(JSON.stringify(...)) to Filesystem.readJson/writeJson (v1 procs 0 -> v2 procs 7). Uninterpreted external callee swap."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "ae398539c5de6f0dea245807f9a58c8126acc29f",
+      "subject": "refactor: migrate src/session/instruction.ts from Bun.file() to Filesystem module (#14130)",
+      "v1ProcsCompared": 2,
+      "v2ProcsCompared": 11,
+      "v2DivergedProcs": 4,
+      "v2DivergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "api_wrapper_migration_external_callee_swap",
+      "v2Trigger": "REQ-BEH-089 (TS export namespace)",
+      "evidence": "Migrates export namespace InstructionPrompt from Bun.file().exists()/text() to Filesystem.exists/readText (v1 procs 2 -> v2 procs 11). Uninterpreted external callee swap."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "bd52ce5640f0299f49f2bc2bfadcb95c2acec260",
+      "subject": "refactor: migrate remaining tool files from Bun.file() to Filesystem/stat modules (#14121)",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 7,
+      "v2DivergedProcs": 3,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "api_wrapper_migration_external_callee_swap",
+      "v2Trigger": "REQ-BEH-089 (config-object handler)",
+      "evidence": "Migrates Tool.define handlers in glob.ts/grep.ts/lsp.ts/truncation.ts from Bun.file().stat() to Filesystem.stat() (v1 procs 0 -> v2 procs 7). Uninterpreted external callee swap."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "e37a9081a673045c7be2de803806e968e5db806c",
+      "subject": "refactor: migrate src/cli/cmd/session.ts from Bun.file() to statSync (#14144)",
+      "v1ProcsCompared": 3,
+      "v2ProcsCompared": 29,
+      "v2DivergedProcs": 2,
+      "v2DivergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "api_wrapper_migration_external_callee_swap",
+      "v2Trigger": "REQ-BEH-089 (TS export namespace)",
+      "evidence": "Migrates session.ts pagerCmd and FileTime.assert from Bun.file().size/stat() to Filesystem.stat()?.size/mtime and adds Filesystem.stat helper (v1 procs 3 -> v2 procs 29). Conservatively counted as API-wrapper migration FP even though missing-file stat no longer throws in FileTime.assert."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "f2858a42ba17fba1e3376440e8f3aae2aa64ca61",
+      "subject": "chore: cleanup",
+      "v1ProcsCompared": 49,
+      "v2ProcsCompared": 69,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "misclassified_real_behavior_change",
+      "fpCategory": null,
+      "v2Trigger": "REQ-BEH-088 (TSX grammar)",
+      "evidence": "Replaces store.lastSession/lastSessionAt with store.lastProjectSession keyed by new projectRoot(directory) resolving workspace sandboxes and globalSync metadata; rewrites navigateToProject and adds a Playwright e2e test asserting the new project-switch routing behavior."
+    }
+  ],
+  "keptRefactorChoreEntries": [
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "7867ba441ff416ebda51fe13b0b139fc6d81de25",
+      "subject": "chore: generate",
+      "v1ProcsCompared": 108,
+      "v2ProcsCompared": 108,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects"
+      ],
+      "verdict": "misclassified_real_behavior_change",
+      "fpCategory": null,
+      "note": "Audited via git show in Cycle 10 (MANUAL_AUDIT_600.md); verdict unchanged in V2."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "7a42ecdddb4aa9a768c6193988e0935d77119123",
+      "subject": "chore: cleanup",
+      "v1ProcsCompared": 31,
+      "v2ProcsCompared": 50,
+      "v2DivergedProcs": 2,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "misclassified_real_behavior_change",
+      "fpCategory": null,
+      "note": "Audited via git show in Cycle 10 (MANUAL_AUDIT_600.md); verdict unchanged in V2."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "a04e4e81fbd1ec0e2a7d20ec6f40dd0dfa277b81",
+      "subject": "chore: cleanup",
+      "v1ProcsCompared": 7,
+      "v2ProcsCompared": 6,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "returnValue",
+        "status"
+      ],
+      "verdict": "misclassified_real_behavior_change",
+      "fpCategory": null,
+      "note": "Audited via git show in Cycle 10 (MANUAL_AUDIT_600.md); verdict unchanged in V2."
+    },
+    {
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "0b0a61a01f2fd35319cfc55cb9a4145ec3c27593",
+      "subject": "perf(server): reduce allocation while reading usage history (#36009)",
+      "v1ProcsCompared": 13,
+      "v2ProcsCompared": 13,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects",
+        "returnValue"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "low_level_io_implementation_swap_perf",
+      "note": "Audited via git show in Cycle 10 (MANUAL_AUDIT_600.md); verdict unchanged in V2."
+    },
+    {
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "2d8a843e6be9ca170f3bce98cc92ad76617b00c4",
+      "subject": "perf(server): shell reads of a worktree or family no longer parse every thread payload (#36146)",
+      "v1ProcsCompared": 157,
+      "v2ProcsCompared": 157,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects"
+      ],
+      "verdict": "true_engine_false_positive",
+      "fpCategory": "sql_query_optimization_verbatim_template",
+      "note": "Audited via git show in Cycle 10 (MANUAL_AUDIT_600.md); verdict unchanged in V2."
+    },
+    {
+      "repo": "llama_index",
+      "language": "py",
+      "sha": "4b25f6ee12e382497a1cd13aaab8393c9743806d",
+      "subject": "chore: optimization on kg store and index (#7059)",
+      "v1ProcsCompared": 34,
+      "v2ProcsCompared": 34,
+      "v2DivergedProcs": 5,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "misclassified_real_behavior_change",
+      "fpCategory": null,
+      "note": "Audited via git show in Cycle 10 (MANUAL_AUDIT_600.md); verdict unchanged in V2."
+    },
+    {
+      "repo": "llama_index",
+      "language": "py",
+      "sha": "f547c5b2133af41329c2f13945e396fbf5fef091",
+      "subject": "Refactor openai agent (#7077)",
+      "v1ProcsCompared": 49,
+      "v2ProcsCompared": 49,
+      "v2DivergedProcs": 6,
+      "v2DivergenceKinds": [
+        "effects",
+        "postState",
+        "returnValue",
+        "status"
+      ],
+      "verdict": "misclassified_real_behavior_change",
+      "fpCategory": null,
+      "note": "Audited via git show in Cycle 10 (MANUAL_AUDIT_600.md); verdict unchanged in V2."
+    },
+    {
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "3fb02152368b8e22692f13d7a6c075e502d9ad52",
+      "subject": "clean up better display to user on error",
+      "v1ProcsCompared": 31,
+      "v2ProcsCompared": 31,
+      "v2DivergedProcs": 3,
+      "v2DivergenceKinds": [
+        "effects"
+      ],
+      "verdict": "misclassified_real_behavior_change",
+      "fpCategory": null,
+      "note": "Audited via git show in Cycle 10 (MANUAL_AUDIT_600.md); verdict unchanged in V2."
+    },
+    {
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "792a8f974ebe6090c19284efd07d66d24c5088f5",
+      "subject": "Refactor authentication and configuration management",
+      "v1ProcsCompared": 39,
+      "v2ProcsCompared": 39,
+      "v2DivergedProcs": 39,
+      "v2DivergenceKinds": [
+        "effects",
+        "postState",
+        "returnValue",
+        "status"
+      ],
+      "verdict": "misclassified_real_behavior_change",
+      "fpCategory": null,
+      "note": "Audited via git show in Cycle 10 (MANUAL_AUDIT_600.md); verdict unchanged in V2."
+    },
+    {
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "adb348632fbaf211a76531b9655db7708925ec9e",
+      "subject": "Refactor login functions to support multi-instance configuration and update config structure to version 2.0",
+      "v1ProcsCompared": 24,
+      "v2ProcsCompared": 24,
+      "v2DivergedProcs": 24,
+      "v2DivergenceKinds": [
+        "effects",
+        "postState",
+        "returnValue",
+        "status"
+      ],
+      "verdict": "misclassified_real_behavior_change",
+      "fpCategory": null,
+      "note": "Audited via git show in Cycle 10 (MANUAL_AUDIT_600.md); verdict unchanged in V2."
+    }
+  ],
+  "newlyCaughtBugfixSampleEntries": [
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "1de12604cf74aaeacbff54d7feb18c7d41bea2b1",
+      "subject": "fix(ui): preserve url slashes for root workspace (#14294)",
+      "v1ProcsCompared": 17,
+      "v2ProcsCompared": 36,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "returnValue"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-088 (TSX grammar) + REQ-BEH-093 (str_op)",
+      "evidence": "Adds root-workspace guards (directory === '/' and '\\\\') before text.split(directory).join('') in relativizeProjectPaths in message-part.tsx so URL slashes are preserved."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "6b8902e8b91a7561d57f80249feada949c4d0665",
+      "subject": "fix(app): navigate to last session on project nav",
+      "v1ProcsCompared": 49,
+      "v2ProcsCompared": 69,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-088 (TSX grammar)",
+      "evidence": "Replaces single-dir store.lastSession[directory] lookup with projectSessionTarget across worktree+sandboxes ordered by lastSessionAt in layout.tsx, changing navigation target URL."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "93615bef28fe0e17f673ba0f90c171309f7d5f91",
+      "subject": "fix(cli): missing plugin deps cause TUI to black screen (#14432)",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 33,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "status"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-089 (TS export namespace)",
+      "evidence": "Adds .catch(...) error handling around internal plugin loading and removes throw on missing non-builtin plugin deps in export namespace Plugin/Config so missing deps log and return '' instead of crashing TUI."
+    },
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "sha": "ac0b37a7b7a8dfc55a682b94cff0020ad28cca66",
+      "subject": "fix(snapshot): respect info exclude in snapshot staging (#13495)",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 9,
+      "v2DivergedProcs": 2,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-089 (TS export namespace)",
+      "evidence": "Replaces direct git add . in export namespace Snapshot (track/patch/diff) with add(git) calling syncExclude(git) to copy .git/info/exclude into snapshot gitdir before staging."
+    },
+    {
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "274474dd19b459b339628b5c427b12c6664d2cb3",
+      "subject": "fix(server): refresh sync status after agent merges (#35919)",
+      "v1ProcsCompared": 47,
+      "v2ProcsCompared": 47,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "returnValue"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-095 (deep spine walk) + REQ-BEH-088 (ternary CFG)",
+      "evidence": "Adds GitWorkflowService.upstreamDivergence and updates VcsStatusBroadcaster to compute aheadCount/behindCount and publish updated cached remote status after local refresh."
+    },
+    {
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "31b5549f98a9d1e139aa8c7756c9c93108c01c90",
+      "subject": "fix(web): pull request comment tooltips follow the Time format setting (#35396)",
+      "v1ProcsCompared": 23,
+      "v2ProcsCompared": 46,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "status"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-088 (TSX grammar + JSX lowering)",
+      "evidence": "Reads timestampFormat from useClientSettings and replaces toLocaleString() with formatFullTimestamp(comment.createdAt, timestampFormat) inside CommentIdentity TooltipPopup in PullRequestSummaryTab.tsx."
+    },
+    {
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "87a772a3c6afc8780f1b85b40599278f70c739a5",
+      "subject": "fix(web): opening a thread on a touch tablet no longer focuses the composer (#29496)",
+      "v1ProcsCompared": 24,
+      "v2ProcsCompared": 26,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-088 (TSX grammar) + REQ-BEH-095 (deep spine walk)",
+      "evidence": "Adds isCoarsePointer media query in ChatView.tsx, swaps focusComposerStable for ignoreComposerFocus, and guards window focus listener so touch tablets do not auto-focus the composer."
+    },
+    {
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "b80531d6fbcb8e3451595c2ccd0900a5b6fc7792",
+      "subject": "fix(web): PR Code tab previews images the host sends no patch for (#36056)",
+      "v1ProcsCompared": 60,
+      "v2ProcsCompared": 66,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "status"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-088 (TSX grammar + JSX lowering)",
+      "evidence": "Adds imagePreviewUrl helper and rawFileUrl resolution in PullRequestCodeTab.tsx for binary image files with 0 hunks so PR Code tab renders image previews."
+    },
+    {
+      "repo": "bluebird",
+      "language": "js",
+      "sha": "9399eebc4c4d0c550c2701f138f154a10c47379d",
+      "subject": "Revert \"Promise lifecycle event subscriptions\"",
+      "v1ProcsCompared": 37,
+      "v2ProcsCompared": 164,
+      "v2DivergedProcs": 13,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-090 (ES5 CJS IIFE + prototype methods)",
+      "evidence": "Reverts promise lifecycle DOM/Node event emission (fireEventImpl, fireDomEvent, fireGlobalEvent, and hooks across promise.js/debuggability.js)."
+    },
+    {
+      "repo": "bluebird",
+      "language": "js",
+      "sha": "ac381051cd26a6d1b735d9f8a239710f68a899c4",
+      "subject": "fix getting env variables (#1296)",
+      "v1ProcsCompared": 26,
+      "v2ProcsCompared": 26,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "returnValue"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-091/094 (subscript) + REQ-BEH-088 (ternary CFG)",
+      "evidence": "Changes util.env(key, def) from checking isNode with def fallback to checking hasEnvVariables and returning undefined when process.env is absent."
+    },
+    {
+      "repo": "bluebird",
+      "language": "js",
+      "sha": "b7a4bf9f2abb7698b7abe65db7ee52334e175335",
+      "subject": "Fixes #926",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 4,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-090 (ES5 CJS IIFE + prototype methods)",
+      "evidence": "Adds debug.cancellation() hook inside Promise.prototype.timeout (src/timers.js) calling clearTimeout(handle) on cancellation to fix timer leak."
+    },
+    {
+      "repo": "bluebird",
+      "language": "js",
+      "sha": "df5be73a6315fdfde1048a74c9eb52dcff8865cb",
+      "subject": "Fixes #870",
+      "v1ProcsCompared": 0,
+      "v2ProcsCompared": 13,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "returnValue"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-090 (ES5 CJS IIFE + prototype methods)",
+      "evidence": "Fixes field-name typo in PromiseSpawn.prototype._isResolved (src/generators.js): this.promise === null -> this._promise === null."
+    },
+    {
+      "repo": "llama_index",
+      "language": "py",
+      "sha": "4baa442ef953e413da30c4ced38661c6e038bd84",
+      "subject": "fix astream_chat for chat engines (#7139)",
+      "v1ProcsCompared": 17,
+      "v2ProcsCompared": 17,
+      "v2DivergedProcs": 2,
+      "v2DivergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-091 (Python kwargs call/await lifting)",
+      "evidence": "Fixes ContextChatEngine.astream_chat and SimpleChatEngine.astream_chat passing sync chat_stream=self._llm.stream_chat(...) instead of async achat_stream=await self._llm.astream_chat(...)."
+    },
+    {
+      "repo": "llama_index",
+      "language": "py",
+      "sha": "f4248afba9bccd0eca3e3b89e82032a749765989",
+      "subject": "Fix Azure function calling bug (#7041)",
+      "v1ProcsCompared": 15,
+      "v2ProcsCompared": 15,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "status"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-091/094 (Python subscript KeyError vs .get)",
+      "evidence": "Replaces strict message_dict['content'] and additional_kwargs.pop('content') with .get('content', None) and .pop('content', None) in from_openai_message_dict to prevent KeyError on Azure OpenAI function-calling responses."
+    },
+    {
+      "repo": "netaddr",
+      "language": "py",
+      "sha": "34ff560464757cfb9dd59cabae9cb5d099d32c87",
+      "subject": "- PKG-INFO metadata generation seems to be broken (lists maintainer as author on PyPI - mutually exclusive?)",
+      "v1ProcsCompared": 1,
+      "v2ProcsCompared": 1,
+      "v2DivergedProcs": 1,
+      "v2DivergenceKinds": [
+        "effects"
+      ],
+      "verdict": "true_behavioral_divergence",
+      "v2UnlockMechanism": "REQ-BEH-091 (Python kwargs obj emission)",
+      "evidence": "Removes maintainer and maintainer_email keyword arguments passed to setup(...) in setup.py main() so PyPI PKG-INFO emits author metadata correctly."
+    }
+  ],
+  "lostBugfixEntries": [
+    {
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "2dd207aabc29d7852554a4b2939f646cd3a83e1c",
+      "subject": "fix(server): a decoded U+009C no longer ends an OSC string in terminal history (#36022)",
+      "v1ProcsCompared": 134,
+      "v2ProcsCompared": 134,
+      "v1DivergenceKinds": [
+        "returnValue"
+      ],
+      "v2Error": null,
+      "category": "minor_v2_regression",
+      "cause": "REQ-BEH-088/095",
+      "evidence": "Changes findStringTerminatorIndex loop guard from (belTerminates && cp===0x07) || cp===0x9c to (isOsc ? cp===0x07 : cp===0x9c) in Manager.ts (parameter rename + loop ternary)."
+    },
+    {
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "dd7918e1e2c39d06d73c76096fc0c1129762cdb2",
+      "subject": "fix(web,mobile): MCP app calls keep their tool row and result beside the app card (#33347)",
+      "v1ProcsCompared": 146,
+      "v2ProcsCompared": 146,
+      "v1DivergenceKinds": [
+        "returnValue"
+      ],
+      "v2Error": null,
+      "category": "minor_v2_regression",
+      "cause": "REQ-BEH-095",
+      "evidence": "Changes projectedEntriesCache entry -> entries array handling in buildThreadFeed (apps/mobile/src/lib/threadActivity.ts) and tool output projection."
+    },
+    {
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "13afd348d3acaa9cf96f9c410347dd9f7cacc791",
+      "subject": "cleanup and bug fix",
+      "v1ProcsCompared": 5,
+      "v2ProcsCompared": 5,
+      "v1DivergenceKinds": [
+        "effects"
+      ],
+      "v2Error": null,
+      "category": "real_recall_tradeoff_after_println_suppression",
+      "cause": "REQ-BEH-095",
+      "evidence": "Removes fmt.Println(err.Error()) and fixes nil-deref resp.StatusCode -> statusCode on error returns in ClientGET/ClientPUT. V1 caught via removed fmt.Println; V2 suppressed fmt.Println and missed the tuple return-value swap."
+    },
+    {
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "88b83db514318bbb5b2500bdd384e769d3161779",
+      "subject": "fix #24",
+      "v1ProcsCompared": 1,
+      "v2ProcsCompared": 1,
+      "v1DivergenceKinds": [
+        "postState"
+      ],
+      "v2Error": null,
+      "category": "v1_spurious_poststate_artifact",
+      "cause": "REQ-BEH-092",
+      "evidence": "Purely additive commit (adds GetVersions helper + structs in internal/cmd/project; 0 shared procs modified). V1 only flagged it via phantom new-module postState artifact; V2 rightly eliminated the spurious witness."
+    },
+    {
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "cde628a969772fcbb6f4e5cdb20f87159b41992d",
+      "subject": "fixed #34 with author now on view issue",
+      "v1ProcsCompared": 3,
+      "v2ProcsCompared": 3,
+      "v1DivergenceKinds": [
+        "effects"
+      ],
+      "v2Error": null,
+      "category": "intentional_printf_purity_tradeoff",
+      "cause": "REQ-BEH-095",
+      "evidence": "Adds Author line to fmt.Printf output in displayIssueGET (internal/cmd/issue/view.go). Dropped by cosmetic fmt.Printf purity rule that eliminated redmine-cli@66993ac025 FP."
+    },
+    {
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "e5f9907341793289bfce971376168666cdbc81ef",
+      "subject": "Fix non-constant format string errors in all affected files",
+      "v1ProcsCompared": 31,
+      "v2ProcsCompared": 31,
+      "v1DivergenceKinds": [
+        "effects"
+      ],
+      "v2Error": null,
+      "category": "intentional_printf_purity_tradeoff",
+      "cause": "REQ-BEH-095",
+      "evidence": "Fixes non-constant format string calls (print.Error(err.Error()) -> print.Error('%s', err.Error()) and fmt.Printf). Dropped by cosmetic printf/print purity rule."
+    }
+  ]
+}

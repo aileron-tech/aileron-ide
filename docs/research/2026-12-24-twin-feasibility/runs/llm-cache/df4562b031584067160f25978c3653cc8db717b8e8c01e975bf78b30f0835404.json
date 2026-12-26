@@ -1,0 +1,10 @@
+{
+  "tag": "h3_12905_twin1",
+  "text": "```ts\n<<<<<<< SEARCH\n  const documentUrl = new URL(getMcpOAuthClientMetadataUrl());\n=======\n  const documentUrl = new URL(config.mcpOAuthClientMetadataUrl || getMcpOAuthClientMetadataUrl());\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n  if (documentUrl.protocol !== \"https:\" && !isLoopbackHost(documentUrl)) {\n=======\n  if (config.mcpOAuthClientMetadataUrl && documentUrl.protocol !== \"https:\" && !isLoopbackHost(documentUrl)) {\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    return `its URL ${documentUrl.href} is not HTTPS. Set ARCHESTRA_FRONTEND_URL to this instance's public HTTPS URL`;\n=======\n    return `its URL ${documentUrl.href} is not HTTPS. Set MCP_OAUTH_CLIENT_METADATA_URL to a public HTTPS URL`;\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n  const documentRedirectUri = getMcpOAuthClientMetadataRedirectUri();\n=======\n  const documentRedirectUri = config.mcpOAuthClientMetadataUrl ? getMcpOAuthClientMetadataRedirectUri() : documentUrl.href;\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    return `it allows only the redirect URI ${documentRedirectUri}, and this server's redirect URI is ${redirectUri}. Set the redirect URI to ${documentRedirectUri}`;\n=======\n    return `it allows only the redirect URI ${documentRedirectUri}, and this server's redirect URI is ${redirectUri}. Set MCP_OAUTH_CLIENT_METADATA_URL and the redirect URI to match`;\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    client_id: getMcpOAuthClientMetadataUrl(),\n=======\n    client_id: config.mcpOAuthClientMetadataUrl || getMcpOAuthClientMetadataUrl(),\n>>>>>>> REPLACE\n```",
+  "promptHash": "a94a805ce3c34cfddaeb4edfbe23787ad23d455f0b4b3d5096f167d115b8ccb8",
+  "responseHash": "fbb002750597e79b3b3c88c624f235b440f8da8b93f095eb94826314d40e098e",
+  "ms": 135073,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 4565
+}

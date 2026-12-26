@@ -1,0 +1,98 @@
+# Aileron IDE on-premise pilot. Every service is a one-shot command of the same image:
+#
+#   docker compose --env-file .env build audit
+#   docker compose --env-file .env run --rm audit            read-only audit report into $OUT_PATH
+#   docker compose --env-file .env run --rm doctor           toolchain check without network
+#   docker compose --env-file .env run --rm doctor-llm       the same, plus the model endpoint
+#   docker compose --env-file .env run --rm agent "PROMPT"   coding agent against LLM_BASE_URL
+#   docker compose --env-file .env run --rm -T ide           IDE intelligence MCP server on stdio
+#   docker compose --env-file .env run --rm scorecard        pilot decision memo from baseline.json and verified.json
+#
+# audit, ide, scorecard and doctor have no network. Only agent and doctor-llm can reach the network, and the only
+# address the agent uses is LLM_BASE_URL.
+
+x-image: &image
+  image: aileron-onprem:pilot
+
+x-hardened: &hardened
+  <<: *image
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  user: "${AILERON_UID:-10001}:${AILERON_GID:-10001}"
+
+x-llm: &llm
+  LLM_BASE_URL: ${LLM_BASE_URL:-}
+  LLM_API_KEY: ${LLM_API_KEY:-}
+  LLM_MODEL: ${LLM_MODEL:-}
+  AILERON_ALLOW_PUBLIC_ENDPOINT: "0"
+
+services:
+  audit:
+    <<: *hardened
+    build:
+      context: ../..
+      dockerfile: deploy/onprem/Dockerfile
+    profiles: ["tools"]
+    network_mode: none
+    command: ["audit", "/repo"]
+    volumes:
+      - ${REPO_PATH:?set REPO_PATH in .env}:/repo:ro
+      - ${OUT_PATH:-./out}:/out
+
+  ide:
+    <<: *hardened
+    profiles: ["tools"]
+    network_mode: none
+    stdin_open: true
+    command: ["ide"]
+    volumes:
+      - ${REPO_PATH:?set REPO_PATH in .env}:/repo:ro
+
+  agent:
+    <<: *hardened
+    profiles: ["tools"]
+    environment:
+      <<: *llm
+      AILERON_MODULES: ${AILERON_MODULES:-ts,shell,impact,arch,inspect}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["agent"]
+    volumes:
+      - ${REPO_PATH:?set REPO_PATH in .env}:/repo
+
+  scorecard:
+    <<: *hardened
+    profiles: ["tools"]
+    network_mode: none
+    command: ["scorecard"]
+    volumes:
+      - ${PILOT_IN_PATH:-./pilot}:/in:ro
+      - ${OUT_PATH:-./out}:/out
+
+  doctor:
+    <<: *hardened
+    profiles: ["tools"]
+    network_mode: none
+    environment:
+      <<: *llm
+    command: ["doctor"]
+    volumes:
+      - ${REPO_PATH:-./out}:/repo:ro
+      - ${OUT_PATH:-./out}:/out
+
+  doctor-llm:
+    <<: *hardened
+    profiles: ["tools"]
+    environment:
+      <<: *llm
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["doctor", "--require-llm"]
+    volumes:
+      - ${REPO_PATH:-./out}:/repo:ro
+      - ${OUT_PATH:-./out}:/out

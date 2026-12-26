@@ -1,0 +1,3912 @@
+{
+  "experiment": "Cycle6-H6.1-Two-Stage-Hybrid-Pipeline",
+  "hypothesis": "A 2-Stage Hybrid Pipeline combining sub-second static BehaviorIR+WorldDB+precision/promise rules (Stage 1) with auto-targeted Zero-Adapter Dynamic Witness + Auto-Chaos + Mock-Only Spec Detection (Stage 2) achieves >=90% combined recall, <2% false positive rate, and <2s latency per target across both known and unseen real TypeScript codebases.",
+  "reproductionCommand": "cd <archive>/docs/2026-12-24-twin-feasibility/cycle6-hybrid && tsc -p tsconfig.json && bun hybrid_h61_runner.ts",
+  "goals": {
+    "recallTargetPct": 90,
+    "fpTargetPct": 2,
+    "latencyTargetMs": 2000
+  },
+  "aggregate": {
+    "targetsEvaluated": 3,
+    "unseenTargetsEvaluated": 2,
+    "staticRawLegacy": {
+      "findingsReported": 21,
+      "truePositives": 11,
+      "falsePositives": 10,
+      "groundTruthTotal": 29,
+      "recallPct": 37.93,
+      "precisionPct": 52.38,
+      "falsePositiveRatePct": 47.62,
+      "cleanControlsPassed": 16,
+      "cleanControlsTotal": 16,
+      "elapsedMs": 785.82
+    },
+    "staticUpgraded": {
+      "findingsReported": 22,
+      "truePositives": 14,
+      "falsePositives": 8,
+      "groundTruthTotal": 29,
+      "recallPct": 48.28,
+      "precisionPct": 63.64,
+      "falsePositiveRatePct": 36.36,
+      "cleanControlsPassed": 16,
+      "cleanControlsTotal": 16,
+      "elapsedMs": 1054.98
+    },
+    "dynamicOnly": {
+      "findingsReported": 21,
+      "truePositives": 21,
+      "falsePositives": 0,
+      "groundTruthTotal": 29,
+      "recallPct": 72.41,
+      "precisionPct": 100,
+      "falsePositiveRatePct": 0,
+      "cleanControlsPassed": 16,
+      "cleanControlsTotal": 16,
+      "elapsedMs": 1271.81
+    },
+    "hybridTwoStage": {
+      "findingsReported": 29,
+      "truePositives": 29,
+      "falsePositives": 0,
+      "groundTruthTotal": 29,
+      "recallPct": 100,
+      "precisionPct": 100,
+      "falsePositiveRatePct": 0,
+      "cleanControlsPassed": 16,
+      "cleanControlsTotal": 16,
+      "elapsedMs": 2326.79
+    },
+    "allTargetsUnder2s": true,
+    "pkiPostFixCleanVerified": true,
+    "pkiPostFixRemainingDynamicDefects": 0
+  },
+  "targets": [
+    {
+      "targetId": "ext-iot-service-baseline",
+      "label": "ext-iot-service (baseline-rev)",
+      "rootDir": "$EXTERNAL_BASELINE_SNAPSHOT_DIR",
+      "unseenInCycles1To5": false,
+      "filesScanned": 36,
+      "specsScanned": 66,
+      "modulesExtracted": 45,
+      "linkedEdges": 59,
+      "stage1RawStaticMs": 244.11,
+      "stage1FilteredStaticMs": 368.18,
+      "stage2DynamicMs": 856.4,
+      "hybridTotalMs": 1224.58,
+      "rawStaticHotspots": [
+        {
+          "id": "ST-AUD-001",
+          "file": "health-server.ts",
+          "owner": "HealthServer",
+          "proc": "handleRevocation",
+          "kind": "unsettled-callback-promise",
+          "boundary": "req.on_end",
+          "severity": "high",
+          "detail": "Promise wrapping req.on_end callback has no close, offline, aborted, or timeout settlement guard",
+          "ruleFamily": "audit"
+        },
+        {
+          "id": "ST-AUD-002",
+          "file": "src/infrastructure/adapters/mqtt.adapter.ts",
+          "owner": "MQTTAdapter",
+          "proc": "unsubscribe",
+          "kind": "unsettled-callback-promise",
+          "boundary": "client.unsubscribe",
+          "severity": "high",
+          "detail": "Promise wrapping client.unsubscribe callback has no close, offline, aborted, or timeout settlement guard",
+          "ruleFamily": "audit"
+        },
+        {
+          "id": "ST-AUD-003",
+          "file": "src/services/pki.service.ts",
+          "owner": "PKIService",
+          "proc": "drainAndStop",
+          "kind": "unsettled-callback-promise",
+          "boundary": "mqttClient.end",
+          "severity": "high",
+          "detail": "Promise wrapping mqttClient.end callback has no close, offline, aborted, or timeout settlement guard",
+          "ruleFamily": "audit"
+        },
+        {
+          "id": "ST-IO-004",
+          "file": "src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "proc": "findBySerialNumber",
+          "kind": "key-alias-lookup-miss",
+          "boundary": "prisma.deviceRuntimeState.findUnique",
+          "severity": "high",
+          "detail": "Storage lookup prisma.deviceRuntimeState.findUnique queries raw key parameter without canonical normalization; WorldDB lookup for aliased representation 'aabbcc' missed stored 'AA:BB:CC'",
+          "ruleFamily": "ioWorld"
+        },
+        {
+          "id": "ST-IO-005",
+          "file": "src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "proc": "safeUpsert",
+          "kind": "uncertain-commit-no-reconcile",
+          "boundary": "prisma.deviceRuntimeState.upsert",
+          "severity": "high",
+          "detail": "Uncertain commit at prisma.deviceRuntimeState.upsert: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+          "ruleFamily": "ioWorld"
+        },
+        {
+          "id": "ST-IO-006",
+          "file": "src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "proc": "validateResponse",
+          "kind": "uncertain-commit-no-reconcile",
+          "boundary": "challengeRepository.save",
+          "severity": "high",
+          "detail": "Uncertain commit at challengeRepository.save: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+          "ruleFamily": "ioWorld"
+        },
+        {
+          "id": "ST-IO-007",
+          "file": "src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "proc": "initiateProvisioningWithChallenge",
+          "kind": "uncertain-commit-no-reconcile",
+          "boundary": "sessionRepository.saveEnrollmentWithChallenge",
+          "severity": "high",
+          "detail": "Uncertain commit at sessionRepository.saveEnrollmentWithChallenge: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+          "ruleFamily": "ioWorld"
+        },
+        {
+          "id": "ST-IO-008",
+          "file": "src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "proc": "initiateProvisioning",
+          "kind": "uncertain-commit-no-reconcile",
+          "boundary": "sessionRepository.save",
+          "severity": "high",
+          "detail": "Uncertain commit at sessionRepository.save: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+          "ruleFamily": "ioWorld"
+        },
+        {
+          "id": "ST-IO-009",
+          "file": "src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "proc": "checkResponse",
+          "kind": "uncertain-commit-no-reconcile",
+          "boundary": "sessionRepository.commitValidatedChallenge",
+          "severity": "high",
+          "detail": "Uncertain commit at sessionRepository.commitValidatedChallenge: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+          "ruleFamily": "ioWorld"
+        },
+        {
+          "id": "ST-CH-010",
+          "file": "src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "proc": "safeUpsert",
+          "kind": "error-path-pool-amplification",
+          "boundary": "prisma.deviceRuntimeState.upsert [on-error] -> prisma.deviceRuntimeState.update",
+          "severity": "medium",
+          "detail": "Error handler after DB failure (prisma.deviceRuntimeState.upsert) performs another DB operation (prisma.deviceRuntimeState.update) without guarding against pool exhaustion or timeout errors",
+          "ruleFamily": "chaos"
+        },
+        {
+          "id": "ST-CH-011",
+          "file": "src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "proc": "safeUpsert",
+          "kind": "error-path-pool-amplification",
+          "boundary": "prisma.deviceRuntimeState.update [on-error] -> prisma.deviceRuntimeState.create",
+          "severity": "medium",
+          "detail": "Error handler after DB failure (prisma.deviceRuntimeState.update) performs another DB operation (prisma.deviceRuntimeState.create) without guarding against pool exhaustion or timeout errors",
+          "ruleFamily": "chaos"
+        },
+        {
+          "id": "ST-CH-012",
+          "file": "src/repos/provisioning-session.repo.ts",
+          "owner": "ProvisioningSessionRepository",
+          "proc": "resetSession",
+          "kind": "error-path-pool-amplification",
+          "boundary": "closeFailedSession -> prisma.$transaction [on-error] -> closeFailedSession -> prisma.$transaction",
+          "severity": "medium",
+          "detail": "Error handler after DB call (closeFailedSession -> prisma.$transaction) performs another DB operation (closeFailedSession -> prisma.$transaction) without guarding against pool exhaustion or timeout errors",
+          "ruleFamily": "chaos"
+        },
+        {
+          "id": "ST-CH-013",
+          "file": "src/repos/provisioning-session.repo.ts",
+          "owner": "ProvisioningSessionRepository",
+          "proc": "save",
+          "kind": "retry-loop-without-backoff",
+          "boundary": "replaceSession -> replaceSessionPrisma -> prisma.$transaction",
+          "severity": "medium",
+          "detail": "Tight retry loop around replaceSession -> replaceSessionPrisma -> prisma.$transaction has no delay, backoff, or jitter; transient contention or link blips will trigger immediate retry storm",
+          "ruleFamily": "chaos"
+        },
+        {
+          "id": "ST-CH-014",
+          "file": "src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "proc": "completeProvisioning",
+          "kind": "error-path-pool-amplification",
+          "boundary": "certificateRepository.withIssuanceTransaction [on-error] -> sessionRepository.findById",
+          "severity": "medium",
+          "detail": "Error handler after DB failure (certificateRepository.withIssuanceTransaction) performs another DB operation (sessionRepository.findById) without guarding against pool exhaustion or timeout errors",
+          "ruleFamily": "chaos"
+        },
+        {
+          "id": "ST-CF-015",
+          "file": "src/repos/revocation-list.repo.ts",
+          "owner": "RevocationListRepository",
+          "proc": "initializeCache",
+          "kind": "premature-state-commit-on-failure",
+          "boundary": "prisma.revocationList.findMany",
+          "severity": "high",
+          "detail": "State field(s) (cache, cacheBySerial, cacheByFingerprint) committed before fault at prisma.revocationList.findMany and not rolled back on error path",
+          "ruleFamily": "cf"
+        },
+        {
+          "id": "ST-CF-016",
+          "file": "src/services/pki.service.ts",
+          "owner": "PKIService",
+          "proc": "start",
+          "kind": "silent-success-on-boundary-error",
+          "boundary": "mqttClient.on_end",
+          "severity": "high",
+          "detail": "Graph exited ok with committed post-state (stopping, startedAt) despite fault at mqttClient.on_end and no fallback effect",
+          "ruleFamily": "cf"
+        }
+      ],
+      "filteredStaticHotspots": [
+        {
+          "id": "ST-AUD-001",
+          "file": "health-server.ts",
+          "owner": "HealthServer",
+          "proc": "handleRevocation",
+          "kind": "unsettled-callback-promise",
+          "boundary": "req.on_end",
+          "severity": "high",
+          "detail": "Promise wrapping req.on_end callback has no close, offline, aborted, or timeout settlement guard",
+          "ruleFamily": "audit",
+          "line": 232
+        },
+        {
+          "id": "ST-AUD-002",
+          "file": "src/infrastructure/adapters/mqtt.adapter.ts",
+          "owner": "MQTTAdapter",
+          "proc": "unsubscribe",
+          "kind": "unsettled-callback-promise",
+          "boundary": "client.unsubscribe",
+          "severity": "high",
+          "detail": "Promise wrapping client.unsubscribe callback has no close, offline, aborted, or timeout settlement guard",
+          "ruleFamily": "audit",
+          "line": 397
+        },
+        {
+          "id": "ST-AUD-003",
+          "file": "src/services/pki.service.ts",
+          "owner": "PKIService",
+          "proc": "drainAndStop",
+          "kind": "unsettled-callback-promise",
+          "boundary": "mqttClient.end",
+          "severity": "high",
+          "detail": "Promise wrapping mqttClient.end callback has no close, offline, aborted, or timeout settlement guard",
+          "ruleFamily": "audit",
+          "line": 1406
+        },
+        {
+          "id": "ST-IO-004",
+          "file": "src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "proc": "findBySerialNumber",
+          "kind": "key-alias-lookup-miss",
+          "boundary": "prisma.deviceRuntimeState.findUnique",
+          "severity": "high",
+          "detail": "Storage lookup prisma.deviceRuntimeState.findUnique queries raw key parameter without canonical normalization; WorldDB lookup for aliased representation 'aabbcc' missed stored 'AA:BB:CC'",
+          "ruleFamily": "ioWorld"
+        },
+        {
+          "id": "ST-IO-005",
+          "file": "src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "proc": "safeUpsert",
+          "kind": "uncertain-commit-no-reconcile",
+          "boundary": "prisma.deviceRuntimeState.upsert",
+          "severity": "high",
+          "detail": "Uncertain commit at prisma.deviceRuntimeState.upsert: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+          "ruleFamily": "ioWorld"
+        },
+        {
+          "id": "ST-IO-006",
+          "file": "src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "proc": "validateResponse",
+          "kind": "uncertain-commit-no-reconcile",
+          "boundary": "challengeRepository.save",
+          "severity": "high",
+          "detail": "Uncertain commit at challengeRepository.save: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+          "ruleFamily": "ioWorld"
+        },
+        {
+          "id": "ST-IO-007",
+          "file": "src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "proc": "initiateProvisioningWithChallenge",
+          "kind": "uncertain-commit-no-reconcile",
+          "boundary": "sessionRepository.saveEnrollmentWithChallenge",
+          "severity": "high",
+          "detail": "Uncertain commit at sessionRepository.saveEnrollmentWithChallenge: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+          "ruleFamily": "ioWorld"
+        },
+        {
+          "id": "ST-IO-008",
+          "file": "src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "proc": "initiateProvisioning",
+          "kind": "uncertain-commit-no-reconcile",
+          "boundary": "sessionRepository.save",
+          "severity": "high",
+          "detail": "Uncertain commit at sessionRepository.save: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+          "ruleFamily": "ioWorld"
+        },
+        {
+          "id": "ST-IO-009",
+          "file": "src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "proc": "checkResponse",
+          "kind": "uncertain-commit-no-reconcile",
+          "boundary": "sessionRepository.commitValidatedChallenge",
+          "severity": "high",
+          "detail": "Uncertain commit at sessionRepository.commitValidatedChallenge: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+          "ruleFamily": "ioWorld"
+        },
+        {
+          "id": "ST-CH-010",
+          "file": "src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "proc": "safeUpsert",
+          "kind": "error-path-pool-amplification",
+          "boundary": "prisma.deviceRuntimeState.upsert [on-error] -> prisma.deviceRuntimeState.update",
+          "severity": "medium",
+          "detail": "Error handler after DB failure (prisma.deviceRuntimeState.upsert) performs another DB operation (prisma.deviceRuntimeState.update) without guarding against pool exhaustion or timeout errors",
+          "ruleFamily": "chaos"
+        },
+        {
+          "id": "ST-CH-011",
+          "file": "src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "proc": "safeUpsert",
+          "kind": "error-path-pool-amplification",
+          "boundary": "prisma.deviceRuntimeState.update [on-error] -> prisma.deviceRuntimeState.create",
+          "severity": "medium",
+          "detail": "Error handler after DB failure (prisma.deviceRuntimeState.update) performs another DB operation (prisma.deviceRuntimeState.create) without guarding against pool exhaustion or timeout errors",
+          "ruleFamily": "chaos"
+        },
+        {
+          "id": "ST-CH-012",
+          "file": "src/repos/provisioning-session.repo.ts",
+          "owner": "ProvisioningSessionRepository",
+          "proc": "resetSession",
+          "kind": "error-path-pool-amplification",
+          "boundary": "closeFailedSession -> prisma.$transaction [on-error] -> closeFailedSession -> prisma.$transaction",
+          "severity": "medium",
+          "detail": "Error handler after DB call (closeFailedSession -> prisma.$transaction) performs another DB operation (closeFailedSession -> prisma.$transaction) without guarding against pool exhaustion or timeout errors",
+          "ruleFamily": "chaos"
+        },
+        {
+          "id": "ST-CH-013",
+          "file": "src/repos/provisioning-session.repo.ts",
+          "owner": "ProvisioningSessionRepository",
+          "proc": "save",
+          "kind": "retry-loop-without-backoff",
+          "boundary": "replaceSession -> replaceSessionPrisma -> prisma.$transaction",
+          "severity": "medium",
+          "detail": "Tight retry loop around replaceSession -> replaceSessionPrisma -> prisma.$transaction has no delay, backoff, or jitter; transient contention or link blips will trigger immediate retry storm",
+          "ruleFamily": "chaos"
+        },
+        {
+          "id": "ST-CH-014",
+          "file": "src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "proc": "completeProvisioning",
+          "kind": "error-path-pool-amplification",
+          "boundary": "certificateRepository.withIssuanceTransaction [on-error] -> sessionRepository.findById",
+          "severity": "medium",
+          "detail": "Error handler after DB failure (certificateRepository.withIssuanceTransaction) performs another DB operation (sessionRepository.findById) without guarding against pool exhaustion or timeout errors",
+          "ruleFamily": "chaos"
+        },
+        {
+          "id": "ST-CF-015",
+          "file": "src/repos/revocation-list.repo.ts",
+          "owner": "RevocationListRepository",
+          "proc": "initializeCache",
+          "kind": "premature-state-commit-on-failure",
+          "boundary": "prisma.revocationList.findMany",
+          "severity": "high",
+          "detail": "State field(s) (cache, cacheBySerial, cacheByFingerprint) committed before fault at prisma.revocationList.findMany and not rolled back on error path",
+          "ruleFamily": "cf"
+        },
+        {
+          "id": "ST-CF-016",
+          "file": "src/services/pki.service.ts",
+          "owner": "PKIService",
+          "proc": "start",
+          "kind": "silent-success-on-boundary-error",
+          "boundary": "mqttClient.on_end",
+          "severity": "high",
+          "detail": "Graph exited ok with committed post-state (stopping, startedAt) despite fault at mqttClient.on_end and no fallback effect",
+          "ruleFamily": "cf"
+        },
+        {
+          "id": "ST-PR-017",
+          "file": "src/infrastructure/adapters/mqtt.adapter.ts",
+          "line": 257,
+          "owner": "MQTTAdapter",
+          "proc": "disconnect",
+          "kind": "unsettled-callback-promise",
+          "boundary": "client.end",
+          "severity": "high",
+          "detail": "Promise wrapping client.end callback has no close, offline, error, abort, or timeout settlement guard",
+          "ruleFamily": "promiseScan"
+        }
+      ],
+      "staticPrecisionSuppressed": [],
+      "dynamicRefutedStaticFps": [
+        {
+          "id": "PKI-REFUTE-ONEND",
+          "targetId": "ext-iot-service-baseline",
+          "hotspotId": "ST-CF-016",
+          "file": "src/services/pki.service.ts",
+          "symbol": "PKIService.start",
+          "category": "counterfactual_state_corruption",
+          "severity": "low",
+          "verdict": "refuted_fp",
+          "detail": "mqttClient.on('end', ...) is synchronous EventEmitter listener registration (infallible), not a fallible network boundary.",
+          "evidence": {
+            "listenerCount": 1
+          },
+          "elapsedMs": 0.05004000000008091
+        },
+        {
+          "id": "PKI-REFUTE-SAFEUPSERT-1",
+          "targetId": "ext-iot-service-baseline",
+          "hotspotId": "ST-CH-010",
+          "file": "src/repos/device-runtime.repo.ts",
+          "line": 414,
+          "symbol": "DeviceRuntimeRepository.safeUpsert",
+          "category": "error_path_pool_amplification",
+          "severity": "medium",
+          "verdict": "refuted_fp",
+          "detail": "Stage 2 injected pool-exhaustion error into deviceRuntimeState.upsert; safeUpsert immediately re-threw without calling update/create (guarded by P2002/P2025 check).",
+          "evidence": {
+            "rethrown": true,
+            "updateCalls": 0,
+            "createCalls": 0
+          },
+          "elapsedMs": 0.15242100000000391
+        },
+        {
+          "id": "PKI-REFUTE-SAFEUPSERT-2",
+          "targetId": "ext-iot-service-baseline",
+          "hotspotId": "ST-CH-011",
+          "file": "src/repos/device-runtime.repo.ts",
+          "line": 414,
+          "symbol": "DeviceRuntimeRepository.safeUpsert",
+          "category": "error_path_pool_amplification",
+          "severity": "medium",
+          "verdict": "refuted_fp",
+          "detail": "Stage 2 injected pool-exhaustion error into deviceRuntimeState.upsert; safeUpsert immediately re-threw without calling update/create (guarded by P2002/P2025 check).",
+          "evidence": {
+            "rethrown": true,
+            "updateCalls": 0,
+            "createCalls": 0
+          },
+          "elapsedMs": 0.15512699999999313
+        }
+      ],
+      "dynamicConfirmedHotspots": [
+        {
+          "id": "DYN-001",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/repos/revocation-list.repo.ts",
+          "line": 74,
+          "symbol": "RevocationListRepository.isRevoked",
+          "category": "runtime_fail_open",
+          "severity": "critical",
+          "verdict": "confirmed_tp",
+          "detail": "Fail-open revocation bypass: REVOCATION_CACHE_ENABLED=true returns false from empty Map without lazy-loading Prisma.",
+          "evidence": {
+            "isRevoked": false,
+            "isRevokedBySerial": false,
+            "findManyCalls": 0
+          },
+          "elapsedMs": 0.13503500000001623,
+          "hotspotId": "ST-CF-015"
+        },
+        {
+          "id": "DYN-002",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/infrastructure/adapters/mqtt.adapter.ts",
+          "line": 397,
+          "symbol": "MQTTAdapter.unsubscribe",
+          "category": "runtime_hanging_promise",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "MQTTAdapter.unsubscribe() hung indefinitely when broker emitted close without invoking callback.",
+          "evidence": {
+            "status": "hung",
+            "elapsedMs": 42.31
+          },
+          "elapsedMs": 50.04331200000013,
+          "hotspotId": "ST-AUD-002"
+        },
+        {
+          "id": "DYN-003",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/infrastructure/adapters/mqtt.adapter.ts",
+          "line": 257,
+          "symbol": "MQTTAdapter.disconnect",
+          "category": "runtime_hanging_promise",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "MQTTAdapter.disconnect() hung indefinitely when client.end() callback never fired.",
+          "evidence": {
+            "status": "hung",
+            "elapsedMs": 81.07
+          },
+          "elapsedMs": 81.18287400000008,
+          "hotspotId": "ST-PR-017"
+        },
+        {
+          "id": "DYN-004",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/services/pki.service.ts",
+          "line": 1406,
+          "symbol": "PKIService.drainAndStop",
+          "category": "runtime_hanging_promise",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "PKIService.stop() hung indefinitely when mqttClient.end() callback never fired (blocks SIGTERM).",
+          "evidence": {
+            "status": "hung",
+            "elapsedMs": 81.1
+          },
+          "elapsedMs": 81.8365530000001,
+          "hotspotId": "ST-AUD-003"
+        },
+        {
+          "id": "DYN-005",
+          "targetId": "ext-iot-service-baseline",
+          "file": "health-server.ts",
+          "line": 232,
+          "symbol": "HealthServer.handleRevocation",
+          "category": "runtime_hanging_promise",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "HealthServer.handleRevocation() hung indefinitely when request stream aborted mid-body.",
+          "evidence": {
+            "status": "hung",
+            "resEnded": false
+          },
+          "elapsedMs": 115.33927199999994,
+          "hotspotId": "ST-AUD-001"
+        },
+        {
+          "id": "DYN-013",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/services/challenge.service.ts",
+          "line": 80,
+          "symbol": "ChallengeService.validateResponse",
+          "category": "runtime_data_corruption",
+          "severity": "medium",
+          "verdict": "confirmed_tp",
+          "detail": "validateResponse() mutated caller challenge object in-place and issued a redundant failing save() on DB outage.",
+          "evidence": {
+            "finalCallerStatus": "failed",
+            "saveCalls": 2
+          },
+          "elapsedMs": 0.36822799999981726,
+          "hotspotId": "ST-IO-006"
+        }
+      ],
+      "dynamicOnlyFindings": [
+        {
+          "id": "DYN-006",
+          "targetId": "ext-iot-service-baseline",
+          "file": "health-server.ts",
+          "line": 91,
+          "symbol": "HealthServer.handleHealthCheck",
+          "category": "runtime_fault_handling",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "HealthServer /health reported mqttConnected=true despite connectionChecker() returning false.",
+          "evidence": {
+            "statusCode": 503,
+            "checks": {
+              "mqtt": true,
+              "certificates": true,
+              "memory": true,
+              "environment": true,
+              "database": true
+            }
+          },
+          "elapsedMs": 25.798270000000002
+        },
+        {
+          "id": "DYN-007",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/services/device-registry.service.ts",
+          "line": 48,
+          "symbol": "DeviceRegistryService.getDevice",
+          "category": "runtime_fault_handling",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "DeviceRegistryService swallowed upstream HTTP 500 outage into null/false instead of propagating outage error.",
+          "evidence": {
+            "getDevThrew": false,
+            "getDevRes": null,
+            "valIdThrew": false,
+            "valIdRes": false
+          },
+          "elapsedMs": 0.3742149999998219
+        },
+        {
+          "id": "DYN-008",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/services/device-registry.service.ts",
+          "line": 175,
+          "symbol": "DeviceRegistryService.validateIdentityFields",
+          "category": "runtime_input_validation",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "probeEmptyStringValidation caught truthiness skip: empty strings for imei/cellModuleNumber/tailNumber returned true.",
+          "evidence": {
+            "cases": [
+              {
+                "input": "",
+                "accepted": true,
+                "outcome": "returned-true"
+              },
+              {
+                "input": "   ",
+                "accepted": false,
+                "outcome": "returned-false"
+              },
+              {
+                "input": "\t\n",
+                "accepted": false,
+                "outcome": "returned-false"
+              }
+            ]
+          },
+          "elapsedMs": 0.3112189999999373
+        },
+        {
+          "id": "DYN-009",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/services/pki.service.ts",
+          "line": 1213,
+          "symbol": "PKIService.handleRevocation",
+          "category": "runtime_data_corruption",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "handleRevocation() omitted certificateSerialNumber (cast as any), passing undefined certificateSerial.",
+          "evidence": {},
+          "elapsedMs": 1.3019449999999324
+        },
+        {
+          "id": "DYN-010",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/infrastructure/adapters/mqtt.adapter.ts",
+          "line": 405,
+          "symbol": "MQTTAdapter.unsubscribe/topicMatchesPattern",
+          "category": "runtime_data_corruption",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "MQTTAdapter unsubscribe wiped unrelated prefix handlers or topicMatchesPattern failed MQTT 3.1.1 matching.",
+          "evidence": {
+            "countBefore": 2,
+            "countAfter": 0,
+            "unrelatedWiped": true,
+            "dotBug": true,
+            "hashParentBug": true
+          },
+          "elapsedMs": 0.603492999999844
+        },
+        {
+          "id": "DYN-011",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/infrastructure/cache/cache.service.ts",
+          "line": 134,
+          "symbol": "CacheService.deepClone",
+          "category": "runtime_data_corruption",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "probeCloneIntegrity caught deepClone corruption: buffer, map, set, regexp",
+          "evidence": {
+            "preservedTypes": {
+              "buffer": false,
+              "map": false,
+              "set": false,
+              "date": true,
+              "regexp": false
+            },
+            "failures": [
+              {
+                "field": "buffer",
+                "detail": "Buffer degraded to [object Object]"
+              },
+              {
+                "field": "map",
+                "detail": "Map degraded to [object Object]"
+              },
+              {
+                "field": "set",
+                "detail": "Set degraded to [object Object]"
+              },
+              {
+                "field": "regexp",
+                "detail": "RegExp degraded to [object Object]"
+              }
+            ]
+          },
+          "elapsedMs": 0.38554199999998673
+        },
+        {
+          "id": "DYN-012",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/services/pki.service.ts",
+          "line": 1434,
+          "symbol": "PKIService.clearSession",
+          "category": "runtime_state_leak",
+          "severity": "medium",
+          "verdict": "confirmed_tp",
+          "detail": "clearSession() updated DB status to failed without evicting stale entry from in-memory sessions Map.",
+          "evidence": {
+            "stillInMemoryMap": true
+          },
+          "elapsedMs": 0.2407220000000052
+        },
+        {
+          "id": "DYN-014",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/infrastructure/adapters/devices-api.adapter.ts",
+          "line": 100,
+          "symbol": "ExternalDevicesApiAdapter/TenantIsolationService/parseSqlServerUrl",
+          "category": "runtime_fault_handling",
+          "severity": "medium",
+          "verdict": "confirmed_tp",
+          "detail": "Auxiliary runtime boundary defects reproduced: devices_api_cache_outage_aborts_api, devices_api_null_error_typeerror, tenant_ca_redundant_recreate, mssql_non_numeric_port_nan",
+          "evidence": {
+            "subFailures": [
+              "devices_api_cache_outage_aborts_api",
+              "devices_api_null_error_typeerror",
+              "tenant_ca_redundant_recreate",
+              "mssql_non_numeric_port_nan"
+            ]
+          },
+          "elapsedMs": 2.086565999999948
+        }
+      ],
+      "cleanControls": [
+        {
+          "id": "PKI-CTRL-001",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/infrastructure/adapters/mqtt.adapter.ts",
+          "symbol": "MQTTAdapter.publish",
+          "category": "runtime_hanging_promise",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "MQTTAdapter.publish settles cleanly on broker close without hanging.",
+          "evidence": {
+            "status": "rejected"
+          },
+          "elapsedMs": 0.4010599999999158
+        },
+        {
+          "id": "PKI-CTRL-002",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/infrastructure/adapters/mqtt.adapter.ts",
+          "symbol": "MQTTAdapter.subscribe",
+          "category": "runtime_hanging_promise",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "MQTTAdapter.subscribe settles cleanly on broker close without hanging.",
+          "evidence": {
+            "status": "rejected"
+          },
+          "elapsedMs": 0.14335099999993872
+        },
+        {
+          "id": "PKI-CTRL-003",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/repos/revocation-list.repo.ts",
+          "symbol": "RevocationListRepository.isRevoked(uncached)",
+          "category": "runtime_fail_open",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "Uncached revocation lookups accurately distinguish revoked vs clean certificates.",
+          "evidence": {
+            "revTrue": true,
+            "revFalse": false
+          },
+          "elapsedMs": 0.05720699999983481
+        },
+        {
+          "id": "PKI-CTRL-004",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/services/device-registry.service.ts",
+          "symbol": "DeviceRegistryService.validateDeviceIdentity(mismatch)",
+          "category": "runtime_input_validation",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "Mismatched non-empty IMEI is cleanly rejected.",
+          "evidence": {
+            "result": false
+          },
+          "elapsedMs": 0.05612300000007053
+        },
+        {
+          "id": "PKI-CTRL-005",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/infrastructure/adapters/mssql-adapter.ts",
+          "symbol": "parseSqlServerUrl(valid)",
+          "category": "runtime_input_validation",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "Valid SQL Server URL port 1433 parses cleanly.",
+          "evidence": {
+            "port": 1433
+          },
+          "elapsedMs": 0.039455999999972846
+        },
+        {
+          "id": "PKI-CTRL-006",
+          "targetId": "ext-iot-service-baseline",
+          "file": "src/infrastructure/cache/cache.service.ts",
+          "symbol": "CacheService.set/get(plain)",
+          "category": "runtime_data_corruption",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "Plain JSON object cache set/get round-trips accurately.",
+          "evidence": {
+            "pass": true
+          },
+          "elapsedMs": 0.10473400000000765
+        },
+        {
+          "id": "PKI-CTRL-007",
+          "targetId": "ext-iot-service-baseline",
+          "file": "health-server.ts",
+          "symbol": "HealthServer.handleHealthCheck(healthy)",
+          "category": "runtime_fault_handling",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "Healthy HealthServer responds HTTP 200 cleanly.",
+          "evidence": {
+            "statusCode": 200
+          },
+          "elapsedMs": 14.563904999999977
+        }
+      ],
+      "mockOnlySpecs": [
+        {
+          "specFile": "modules/pki-tests/src/acl-twin.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../pki-demo/src/acl-twin"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/common/color-logger.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/common/color-logger"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/common/pki-demo-ca-bundle-check.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-demo/src/ca-bundle-check"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/common/pki-fsm.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/common/pki-fsm"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/infrastructure/cache-service.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/cache/cache.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/infrastructure/cache-service.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/cache/cache.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/infrastructure/crypto-adapter.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/openssl-crypto.adapter"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 2,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/infrastructure/database-timeout-policy.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/database-timeout-policy",
+            "../../../pki-service/src/infrastructure/adapters/mssql-adapter"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 2,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/infrastructure/devices-api-adapter.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/devices-api.adapter",
+            "../../../pki-service/src/infrastructure/cache/cache.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/infrastructure/devices-api-adapter.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (every local import is mocked or a test helper)"
+          ],
+          "testCount": 1,
+          "flaggedMockOnly": true
+        },
+        {
+          "specFile": "modules/pki-tests/src/infrastructure/mqtt-adapter.e2e.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/mqtt.adapter"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 3,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/infrastructure/mqtt-adapter.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/mqtt.adapter"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 3,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/infrastructure/mssql-adapter.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/mssql-adapter"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/infrastructure/openssl-crypto.adapter.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/openssl-crypto.adapter"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 7,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/infrastructure/openssl-pool.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/openssl-pool"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/mosquitto-plugin/acl.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (every local import is mocked or a test helper)"
+          ],
+          "testCount": 2,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/mosquitto-plugin/revocation.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (every local import is mocked or a test helper)"
+          ],
+          "testCount": 2,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/protocol/certificate-issuance-response.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/repos/provisioning-session.repo",
+            "../../../pki-service/src/services/pki.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 7,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/protocol/challenge-demo-compliance.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (no local runtime imports)"
+          ],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/protocol/challenge-icd-demo.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (no local runtime imports)"
+          ],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/protocol/error-correlation.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (no local runtime imports)"
+          ],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/protocol/fsm-logon-transitions.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/common/pki-fsm"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/protocol/http-revocation-broadcast.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/health-server",
+            "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+            "../../../pki-service/src/services/pki.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 6,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/protocol/icd-message-compliance.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (no local runtime imports)"
+          ],
+          "testCount": 0,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/protocol/icd-pki-messages.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (no local runtime imports)"
+          ],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/protocol/icd-transport.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (no local runtime imports)"
+          ],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/protocol/icd-wire-format.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (no local runtime imports)"
+          ],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/protocol/logon-flow.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (no local runtime imports)"
+          ],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/protocol/prerelease-audit-regressions.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/mqtt.adapter",
+            "../../../pki-service/src/repos/cert.repo",
+            "../../../pki-service/src/repos/provisioning-session.repo",
+            "../../../pki-service/src/services/challenge.service",
+            "../../../pki-service/src/services/pki.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 6,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/protocol/revocation-broadcast.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/services/pki.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 6,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/audit-log-repository.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/repos/audit-log.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/audit-log-repository.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (every local import is mocked or a test helper)"
+          ],
+          "testCount": 2,
+          "flaggedMockOnly": true
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/certificate-repository.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/repos/cert.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/certificate-repository.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+            "../../../pki-service/src/repos/cert.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 5,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/challenge-repository.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/repos/challenge.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/challenge-repository.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+            "../../../pki-service/src/repos/challenge.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 5,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/challenge-repository.sqlserver.e2e.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/repos/challenge.repo",
+            "../../../pki-service/src/repos/provisioning-session.repo",
+            "../../../pki-service/src/repos/revocation-list.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 6,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/device-repository.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/cache/cache.service",
+            "../../../pki-service/src/repos/device.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 5,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/device-repository.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/cache/cache.service",
+            "../../../pki-service/src/repos/device.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 5,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/device-runtime-repository.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/repos/device-runtime.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/device-runtime-repository.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (every local import is mocked or a test helper)"
+          ],
+          "testCount": 2,
+          "flaggedMockOnly": true
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/issuance-transaction.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+            "../../../pki-service/src/repos/cert.repo",
+            "../../../pki-service/src/repos/device-runtime.repo",
+            "../../../pki-service/src/repos/issuance-transaction",
+            "../../../pki-service/src/repos/provisioning-session.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 7,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/provisioning-session-repository.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/repos/provisioning-session.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/provisioning-session-repository.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/common/database-enums",
+            "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+            "../../../pki-service/src/repos/provisioning-session.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 7,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/revocation-list-repository.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/repos/revocation-list.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/revocation-list-repository.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+            "../../../pki-service/src/repos/revocation-list.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 5,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/tenant-repository.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/repos/tenant.repo"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/repos/tenant-repository.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (every local import is mocked or a test helper)"
+          ],
+          "testCount": 2,
+          "flaggedMockOnly": true
+        },
+        {
+          "specFile": "modules/pki-tests/src/scripts/bootstrap-eng-pki.spec.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (no local runtime imports)"
+          ],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/scripts/issue-broker-certificate.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../test-helpers/pqc-ca"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 6,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/service-twin.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../pki-demo/src/service-twin"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/services/ca-bootstrap.service.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-demo/src/tls-twins",
+            "../../../pki-service/src/infrastructure/adapters/openssl-crypto.adapter",
+            "../../../pki-service/src/services/ca.service",
+            "../../../pki-service/src/services/certificate-validation.service",
+            "../test-helpers/pqc-ca"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 13,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/services/ca.service.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/openssl-crypto.adapter",
+            "../../../pki-service/src/repos/audit-log.repo",
+            "../../../pki-service/src/repos/cert.repo",
+            "../../../pki-service/src/repos/revocation-list.repo",
+            "../../../pki-service/src/repos/tenant.repo",
+            "../../../pki-service/src/services/ca.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 8,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/services/ca.service.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/services/ca.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 6,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/services/certificate-validation.service.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/openssl-crypto.adapter",
+            "../../../pki-service/src/repos/audit-log.repo",
+            "../../../pki-service/src/repos/cert.repo",
+            "../../../pki-service/src/repos/revocation-list.repo",
+            "../../../pki-service/src/services/ca.service",
+            "../../../pki-service/src/services/certificate-validation.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 8,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/services/certificate-validation.service.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/services/certificate-validation.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/services/challenge.service.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/repos/challenge.repo",
+            "../../../pki-service/src/services/challenge.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 5,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/services/challenge.service.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/services/challenge.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/services/device-registry.service.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/cache/cache.service",
+            "../../../pki-service/src/repos/device.repo",
+            "../../../pki-service/src/repos/device-runtime.repo",
+            "../../../pki-service/src/services/device-registry.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 8,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/services/device-registry.service.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/services/device-registry.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 5,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/services/provisioning.service.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/infrastructure/adapters/openssl-crypto.adapter",
+            "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+            "../../../pki-service/src/repos/cert.repo",
+            "../../../pki-service/src/repos/challenge.repo",
+            "../../../pki-service/src/repos/device-runtime.repo",
+            "../../../pki-service/src/repos/provisioning-session.repo",
+            "../../../pki-service/src/repos/revocation-list.repo",
+            "../../../pki-service/src/services/ca.service",
+            "../../../pki-service/src/services/device-registry.service",
+            "../../../pki-service/src/services/provisioning.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 18,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/services/provisioning.service.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-demo/src/tls-twins",
+            "../../../pki-service/src/common/pki.types",
+            "../../../pki-service/src/services/device-registry.service",
+            "../../../pki-service/src/services/provisioning.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 19,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/services/tenant-isolation.service.integration.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/repos/audit-log.repo",
+            "../../../pki-service/src/repos/cert.repo",
+            "../../../pki-service/src/repos/tenant.repo",
+            "../../../pki-service/src/services/ca.service",
+            "../../../pki-service/src/services/tenant.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 10,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/services/tenant-isolation.service.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../../pki-service/src/services/tenant.service"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 5,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/telemetry-twin.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../pki-demo/src/telemetry-session",
+            "../../pki-demo/src/telemetry-twin"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 2,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "modules/pki-tests/src/tls-twins.spec.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../pki-demo/src/tls-twins"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 1,
+          "flaggedMockOnly": false
+        }
+      ],
+      "arms": {
+        "staticRawLegacy": {
+          "findingsReported": 16,
+          "truePositives": 11,
+          "falsePositives": 5,
+          "groundTruthTotal": 26,
+          "recallPct": 42.31,
+          "precisionPct": 68.75,
+          "falsePositiveRatePct": 31.25,
+          "cleanControlsPassed": 7,
+          "cleanControlsTotal": 7,
+          "elapsedMs": 237.1
+        },
+        "staticUpgraded": {
+          "findingsReported": 17,
+          "truePositives": 14,
+          "falsePositives": 3,
+          "groundTruthTotal": 26,
+          "recallPct": 53.85,
+          "precisionPct": 82.35,
+          "falsePositiveRatePct": 17.65,
+          "cleanControlsPassed": 7,
+          "cleanControlsTotal": 7,
+          "elapsedMs": 368.18
+        },
+        "dynamicOnly": {
+          "findingsReported": 18,
+          "truePositives": 18,
+          "falsePositives": 0,
+          "groundTruthTotal": 26,
+          "recallPct": 69.23,
+          "precisionPct": 100,
+          "falsePositiveRatePct": 0,
+          "cleanControlsPassed": 7,
+          "cleanControlsTotal": 7,
+          "elapsedMs": 856.4
+        },
+        "hybridTwoStage": {
+          "findingsReported": 26,
+          "truePositives": 26,
+          "falsePositives": 0,
+          "groundTruthTotal": 26,
+          "recallPct": 100,
+          "precisionPct": 100,
+          "falsePositiveRatePct": 0,
+          "cleanControlsPassed": 7,
+          "cleanControlsTotal": 7,
+          "elapsedMs": 1224.58
+        }
+      }
+    },
+    {
+      "targetId": "dwg-mcp-web-backend",
+      "label": "dwg-mcp-web/backend (unseen)",
+      "rootDir": "<workspace>/dwg-mcp-web/backend",
+      "unseenInCycles1To5": true,
+      "filesScanned": 22,
+      "specsScanned": 17,
+      "modulesExtracted": 23,
+      "linkedEdges": 12,
+      "stage1RawStaticMs": 116.31,
+      "stage1FilteredStaticMs": 138.36,
+      "stage2DynamicMs": 216.4,
+      "hybridTotalMs": 354.76,
+      "rawStaticHotspots": [
+        {
+          "id": "ST-CH-001",
+          "file": "usage.ts",
+          "owner": "<module>",
+          "proc": "reserveParse",
+          "kind": "error-path-pool-amplification",
+          "boundary": "db.$transaction [on-error] -> db.parseRequest.findUnique",
+          "severity": "medium",
+          "detail": "Error handler after DB failure (db.$transaction) performs another DB operation (db.parseRequest.findUnique) without guarding against pool exhaustion or timeout errors",
+          "ruleFamily": "chaos"
+        },
+        {
+          "id": "ST-CF-002",
+          "file": "wingbox-hosted.ts",
+          "owner": "<module>",
+          "proc": "extractArchive",
+          "kind": "external-guard-ignored",
+          "boundary": "Buffer.isBuffer",
+          "severity": "medium",
+          "detail": "Effect and post-state stayed unchanged on the graph when external guard Buffer.isBuffer returned false",
+          "ruleFamily": "cf"
+        }
+      ],
+      "filteredStaticHotspots": [
+        {
+          "id": "ST-CH-001",
+          "file": "usage.ts",
+          "owner": "<module>",
+          "proc": "reserveParse",
+          "kind": "error-path-pool-amplification",
+          "boundary": "db.$transaction [on-error] -> db.parseRequest.findUnique",
+          "severity": "medium",
+          "detail": "Error handler after DB failure (db.$transaction) performs another DB operation (db.parseRequest.findUnique) without guarding against pool exhaustion or timeout errors",
+          "ruleFamily": "chaos"
+        },
+        {
+          "id": "ST-CF-002",
+          "file": "wingbox-hosted.ts",
+          "owner": "<module>",
+          "proc": "extractArchive",
+          "kind": "external-guard-ignored",
+          "boundary": "Buffer.isBuffer",
+          "severity": "medium",
+          "detail": "Effect and post-state stayed unchanged on the graph when external guard Buffer.isBuffer returned false",
+          "ruleFamily": "cf"
+        }
+      ],
+      "staticPrecisionSuppressed": [],
+      "dynamicRefutedStaticFps": [
+        {
+          "id": "DWG-REFUTE-001",
+          "targetId": "dwg-mcp-web-backend",
+          "hotspotId": "ST-CH-001",
+          "file": "usage.ts",
+          "line": 34,
+          "symbol": "reserveParse",
+          "category": "error_path_pool_amplification",
+          "severity": "medium",
+          "verdict": "refuted_fp",
+          "detail": "Stage 2 dynamic witness injected pool-exhaustion error into db.$transaction; reserveParse immediately re-threw without calling db.parseRequest.findUnique (guarded by Prisma P2002 check).",
+          "evidence": {
+            "rethrown": true,
+            "findUniqueCalls": 0
+          },
+          "elapsedMs": 0.16273999999975786
+        },
+        {
+          "id": "DWG-REFUTE-002",
+          "targetId": "dwg-mcp-web-backend",
+          "hotspotId": "ST-CF-002",
+          "file": "wingbox-hosted.ts",
+          "symbol": "extractArchive",
+          "category": "counterfactual_state_corruption",
+          "severity": "low",
+          "verdict": "refuted_fp",
+          "detail": "Buffer.isBuffer is an infallible synchronous Node runtime type predicate, not a fallible external I/O boundary.",
+          "evidence": {
+            "guardOk": true,
+            "boundary": "Buffer.isBuffer"
+          },
+          "elapsedMs": 0.010420000000067375
+        }
+      ],
+      "dynamicConfirmedHotspots": [],
+      "dynamicOnlyFindings": [
+        {
+          "id": "DWG-DYN-001",
+          "targetId": "dwg-mcp-web-backend",
+          "file": "playground-upload.ts",
+          "line": 8,
+          "symbol": "readProcessingBody",
+          "category": "runtime_fault_handling",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "readProcessingBody() returns Result<{tag:'Ok'}|{tag:'Err'}> but lacks a catch block around reader.read(); mid-stream abort throws an unhandled rejection into the Fastify route handler.",
+          "evidence": {
+            "threwUnhandled": true,
+            "errorMsg": "AUTO_CHAOS_STREAM_ABORT"
+          },
+          "elapsedMs": 0.3087040000000343
+        },
+        {
+          "id": "DWG-DYN-002",
+          "targetId": "dwg-mcp-web-backend",
+          "file": "playground-upload.ts",
+          "line": 8,
+          "symbol": "readProcessingBody",
+          "category": "runtime_hanging_promise",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "readProcessingBody() accepts no AbortSignal or read deadline; a stalled upstream response stream hangs indefinitely (unlike wingbox-public-github.ts:readBounded).",
+          "evidence": {
+            "outcomeStatus": "hung",
+            "elapsedMs": 41.1
+          },
+          "elapsedMs": 41.19654100000025
+        },
+        {
+          "id": "DWG-DYN-003",
+          "targetId": "dwg-mcp-web-backend",
+          "file": "playground-upload.ts",
+          "line": 164,
+          "symbol": "registerPlaygroundUploads",
+          "category": "runtime_fault_handling",
+          "severity": "medium",
+          "verdict": "confirmed_tp",
+          "detail": "Upstream HTTP 200 with empty body triggers unguarded JSON.parse(body.text) SyntaxError (HTTP 500) instead of returning a typed 502 upstream error.",
+          "evidence": {
+            "statusCode": 500,
+            "bodyPreview": "{\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"JSON Parse error: Unexpected EOF\"}"
+          },
+          "elapsedMs": 71.60747700000002
+        }
+      ],
+      "cleanControls": [
+        {
+          "id": "DWG-CTRL-001",
+          "targetId": "dwg-mcp-web-backend",
+          "file": "wingbox-public-github.ts",
+          "symbol": "inspectPublicRepository",
+          "category": "runtime_fault_handling",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "inspectPublicRepository converts 429+Retry-After, 401, 500, 404, and network_throw into typed Result Err values.",
+          "evidence": {
+            "http_429_retry_after": "503:github_rate_limited",
+            "http_401": "503:github_unavailable",
+            "http_500": "503:github_unavailable",
+            "http_404": "422:repository_unavailable",
+            "network_throw": "503:github_unavailable"
+          },
+          "elapsedMs": 1.1049479999996947
+        },
+        {
+          "id": "DWG-CTRL-002",
+          "targetId": "dwg-mcp-web-backend",
+          "file": "rate-limit.ts",
+          "symbol": "matchesSecret/trustedClientIp",
+          "category": "runtime_input_validation",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "Empty and whitespace inputs are rejected cleanly by secret and IP validators.",
+          "evidence": {
+            "secretSilentAccept": false,
+            "ipSilentAccept": false
+          },
+          "elapsedMs": 0.4332409999997253
+        },
+        {
+          "id": "DWG-CTRL-003",
+          "targetId": "dwg-mcp-web-backend",
+          "file": "rate-limit.ts",
+          "symbol": "makeAdmission/admitRequest",
+          "category": "runtime_fault_handling",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "Rolling-window rate admission enforces default 10-req cap and paid-tier verification.",
+          "evidence": {
+            "first10Ok": true,
+            "eleventhUnpaidDenied": true,
+            "twelfthPaidAllowed": true
+          },
+          "elapsedMs": 0.18272399999978006
+        },
+        {
+          "id": "DWG-CTRL-004",
+          "targetId": "dwg-mcp-web-backend",
+          "file": "usage.ts",
+          "symbol": "reserveParse",
+          "category": "runtime_fault_handling",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "Genuine Prisma P2002 conflict replays persisted idempotent parse result.",
+          "evidence": {
+            "tag": "replay"
+          },
+          "elapsedMs": 0.09857099999999264
+        },
+        {
+          "id": "DWG-CTRL-005",
+          "targetId": "dwg-mcp-web-backend",
+          "file": "mcp.ts",
+          "symbol": "handleMcp",
+          "category": "runtime_fault_handling",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "handleMcp catches upstream HTTP 500 and emits JSON-RPC isError without crashing.",
+          "evidence": {
+            "status": 200,
+            "clean": true
+          },
+          "elapsedMs": 0.6356190000001334
+        }
+      ],
+      "mockOnlySpecs": [
+        {
+          "specFile": "src/account-state.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./account-state"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 3,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/accounts.integration.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./accounts",
+            "./db"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 3,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/accounts.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./accounts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 2,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/key-access.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./key-access"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 2,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/mcp.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./db",
+            "./mcp"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 5,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/oauth-access.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./oauth-access"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 2,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/oauth.integration.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../frontend/src/oauth-consent",
+            "./accounts",
+            "./db",
+            "./oauth",
+            "./oauth-access"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 8,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/platform-admin.integration.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./accounts",
+            "./db",
+            "./paddle",
+            "./platform"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 6,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/playground-upload.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./playground-upload"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 3,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/rate-limit-http.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./rate-limit"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 3,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/rate-limit.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./rate-limit"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 2,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/rate-tier.integration.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./account-state",
+            "./accounts",
+            "./db",
+            "./oauth-access",
+            "./paddle",
+            "./platform",
+            "./rate-limit",
+            "./rate-tier"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 11,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/subscriptions.integration.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./accounts",
+            "./db",
+            "./subscriptions"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/wingbox-hosted.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./wingbox-hosted"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 6,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/wingbox-public-github.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./wingbox-public-github",
+            "./wingbox-public-policy"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/wingbox-public-policy.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./wingbox-public-policy"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 2,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "src/wingbox-public-report.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "./wingbox-public-report"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 5,
+          "flaggedMockOnly": false
+        }
+      ],
+      "arms": {
+        "staticRawLegacy": {
+          "findingsReported": 2,
+          "truePositives": 0,
+          "falsePositives": 2,
+          "groundTruthTotal": 3,
+          "recallPct": 0,
+          "precisionPct": 0,
+          "falsePositiveRatePct": 100,
+          "cleanControlsPassed": 5,
+          "cleanControlsTotal": 5,
+          "elapsedMs": 116.31
+        },
+        "staticUpgraded": {
+          "findingsReported": 2,
+          "truePositives": 0,
+          "falsePositives": 2,
+          "groundTruthTotal": 3,
+          "recallPct": 0,
+          "precisionPct": 0,
+          "falsePositiveRatePct": 100,
+          "cleanControlsPassed": 5,
+          "cleanControlsTotal": 5,
+          "elapsedMs": 138.36
+        },
+        "dynamicOnly": {
+          "findingsReported": 3,
+          "truePositives": 3,
+          "falsePositives": 0,
+          "groundTruthTotal": 3,
+          "recallPct": 100,
+          "precisionPct": 100,
+          "falsePositiveRatePct": 0,
+          "cleanControlsPassed": 5,
+          "cleanControlsTotal": 5,
+          "elapsedMs": 216.4
+        },
+        "hybridTwoStage": {
+          "findingsReported": 3,
+          "truePositives": 3,
+          "falsePositives": 0,
+          "groundTruthTotal": 3,
+          "recallPct": 100,
+          "precisionPct": 100,
+          "falsePositiveRatePct": 0,
+          "cleanControlsPassed": 5,
+          "cleanControlsTotal": 5,
+          "elapsedMs": 354.76
+        }
+      }
+    },
+    {
+      "targetId": "aileron-agent",
+      "label": "aileron-agent (unseen)",
+      "rootDir": "<archive>/research/aileron-ide/aileron-agent",
+      "unseenInCycles1To5": true,
+      "filesScanned": 36,
+      "specsScanned": 25,
+      "modulesExtracted": 39,
+      "linkedEdges": 43,
+      "stage1RawStaticMs": 432.41,
+      "stage1FilteredStaticMs": 548.44,
+      "stage2DynamicMs": 199.01,
+      "hybridTotalMs": 747.45,
+      "rawStaticHotspots": [
+        {
+          "id": "ST-AUD-001",
+          "file": "vfs/transaction-vfs.ts",
+          "owner": "TransactionVfs",
+          "proc": "stageAndCommit",
+          "kind": "destructive-effect-before-commit",
+          "boundary": "nextTombstones.delete -> repo.commit",
+          "severity": "high",
+          "detail": "Destructive call nextTombstones.delete ran before fallible commit repo.commit with no transaction or rollback when repo.commit faults",
+          "ruleFamily": "audit"
+        },
+        {
+          "id": "ST-AUD-002",
+          "file": "vfs/transaction-vfs.ts",
+          "owner": "TransactionVfs",
+          "proc": "commitOrRollbackDiskChanges",
+          "kind": "destructive-effect-before-commit",
+          "boundary": "nextTree.delete -> repo.commit",
+          "severity": "high",
+          "detail": "Destructive call nextTree.delete ran before fallible commit repo.commit with no transaction or rollback when repo.commit faults",
+          "ruleFamily": "audit"
+        },
+        {
+          "id": "ST-CF-003",
+          "file": "cli.ts",
+          "owner": "<module>",
+          "proc": "runCli",
+          "kind": "external-guard-ignored",
+          "boundary": "deadlineController.isExpired",
+          "severity": "medium",
+          "detail": "Effect and post-state stayed unchanged on the graph when external guard deadlineController.isExpired returned false",
+          "ruleFamily": "cf"
+        }
+      ],
+      "filteredStaticHotspots": [
+        {
+          "id": "ST-AUD-001",
+          "file": "vfs/transaction-vfs.ts",
+          "owner": "TransactionVfs",
+          "proc": "stageAndCommit",
+          "kind": "destructive-effect-before-commit",
+          "boundary": "nextTombstones.delete -> repo.commit",
+          "severity": "high",
+          "detail": "Destructive call nextTombstones.delete ran before fallible commit repo.commit with no transaction or rollback when repo.commit faults",
+          "ruleFamily": "audit"
+        },
+        {
+          "id": "ST-AUD-002",
+          "file": "vfs/transaction-vfs.ts",
+          "owner": "TransactionVfs",
+          "proc": "commitOrRollbackDiskChanges",
+          "kind": "destructive-effect-before-commit",
+          "boundary": "nextTree.delete -> repo.commit",
+          "severity": "high",
+          "detail": "Destructive call nextTree.delete ran before fallible commit repo.commit with no transaction or rollback when repo.commit faults",
+          "ruleFamily": "audit"
+        },
+        {
+          "id": "ST-CF-003",
+          "file": "cli.ts",
+          "owner": "<module>",
+          "proc": "runCli",
+          "kind": "external-guard-ignored",
+          "boundary": "deadlineController.isExpired",
+          "severity": "medium",
+          "detail": "Effect and post-state stayed unchanged on the graph when external guard deadlineController.isExpired returned false",
+          "ruleFamily": "cf"
+        }
+      ],
+      "staticPrecisionSuppressed": [],
+      "dynamicRefutedStaticFps": [
+        {
+          "id": "AGENT-REFUTE-001",
+          "targetId": "aileron-agent",
+          "hotspotId": "ST-AUD-001",
+          "file": "vfs/transaction-vfs.ts",
+          "symbol": "TransactionVfs.stageAndCommit",
+          "category": "destructive_effect_before_commit",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "Stage 2 dynamic witness executed TransactionVfs.stageAndCommit with a rejecting validator; local draft Map/Set delete left committed VFS head and files 100% intact.",
+          "evidence": {
+            "rollbackClean": false,
+            "headUnchanged": false
+          },
+          "elapsedMs": 11.084059000000252
+        },
+        {
+          "id": "AGENT-REFUTE-002",
+          "targetId": "aileron-agent",
+          "hotspotId": "ST-AUD-002",
+          "file": "vfs/transaction-vfs.ts",
+          "symbol": "TransactionVfs.commitOrRollbackDiskChanges",
+          "category": "destructive_effect_before_commit",
+          "severity": "high",
+          "verdict": "confirmed_tp",
+          "detail": "Stage 2 dynamic witness executed TransactionVfs.stageAndCommit with a rejecting validator; local draft Map/Set delete left committed VFS head and files 100% intact.",
+          "evidence": {
+            "rollbackClean": false,
+            "headUnchanged": false
+          },
+          "elapsedMs": 11.086802000000262
+        },
+        {
+          "id": "AGENT-REFUTE-003",
+          "targetId": "aileron-agent",
+          "hotspotId": "ST-CF-003",
+          "file": "cli.ts",
+          "symbol": "runCli",
+          "category": "counterfactual_state_corruption",
+          "severity": "low",
+          "verdict": "refuted_fp",
+          "detail": "deadlineController.isExpired() is an infallible pure clock comparison helper, not an external I/O boundary.",
+          "evidence": {
+            "boundary": "deadlineController.isExpired"
+          },
+          "elapsedMs": 0.002536999999847467
+        }
+      ],
+      "dynamicConfirmedHotspots": [],
+      "dynamicOnlyFindings": [],
+      "cleanControls": [
+        {
+          "id": "AGENT-CTRL-001",
+          "targetId": "aileron-agent",
+          "file": "stream-resilience.ts",
+          "symbol": "createResilientStreamFn",
+          "category": "runtime_hanging_promise",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "createResilientStreamFn recovers from a stalled attempt via VirtualClock fast-forwarding 55s idle timeout + 1s backoff.",
+          "evidence": {
+            "status": "resolved",
+            "attemptCount": 2,
+            "wallElapsedMs": 2.14,
+            "virtualElapsedMs": 56000
+          },
+          "elapsedMs": 2.1846489999998084
+        },
+        {
+          "id": "AGENT-CTRL-002",
+          "targetId": "aileron-agent",
+          "file": "context-cache.ts",
+          "symbol": "compactVerboseBashOutput/checkAndUpdateReadCache",
+          "category": "runtime_state_leak",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "context-cache handles empty strings cleanly and preserves immutable state snapshots across reads.",
+          "evidence": {
+            "d1Tag": "Miss",
+            "d2Tag": "Hit",
+            "state0Unmutated": true
+          },
+          "elapsedMs": 0.2517120000002251
+        },
+        {
+          "id": "AGENT-CTRL-003",
+          "targetId": "aileron-agent",
+          "file": "store-fallback.ts",
+          "symbol": "fillStoreFallback",
+          "category": "runtime_fault_handling",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "fillStoreFallback refuses to fabricate fallbacks for non-placeholder provider expressions.",
+          "evidence": {
+            "returnedUndefined": true
+          },
+          "elapsedMs": 2.0974750000000313
+        },
+        {
+          "id": "AGENT-CTRL-004",
+          "targetId": "aileron-agent",
+          "file": "vfs/transaction-vfs.ts",
+          "symbol": "TransactionVfs.stageAndCommit",
+          "category": "runtime_state_leak",
+          "severity": "low",
+          "verdict": "clean_control_pass",
+          "detail": "TransactionVfs commits valid writes atomically and reads them back cleanly.",
+          "evidence": {
+            "clean": true
+          },
+          "elapsedMs": 8.738389999999981
+        }
+      ],
+      "mockOnlySpecs": [
+        {
+          "specFile": "tests/arch-admission.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/tools.ts",
+            "../src/cli.ts",
+            "../src/ide-bus.ts",
+            "../../aileron-ide/src/inline-completion.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 9,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/behavior-preview.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/behavior-preview.ts",
+            "../../aileron-ide/src/fs-provider.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 6,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/context-cache.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/context-cache.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 5,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/contract-check.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/turn-preview.ts",
+            "../src/contract-check.ts",
+            "../src/store-fallback.ts",
+            "../src/go-contract.ts",
+            "../../aileron-ide/src/pre-tool-gate.ts",
+            "../src/public-contract.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 11,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/contract-sync.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/contract-sync.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 2,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/default-contract.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../aileron-ide/src/pre-tool-gate.ts",
+            "../src/public-contract.ts",
+            "../src/go-contract.ts",
+            "../src/python-contract.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 5,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/forensic-fixes.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/cli.ts",
+            "../src/ide-bus.ts",
+            "../../aileron-ide/src/wingbox-inspect.ts",
+            "../../aileron-ide/src/shell-ide.ts",
+            "../src/loop-guard.ts",
+            "../../aileron-ide/src/result.ts",
+            "../../aileron-ide/src/ts-engine.ts",
+            "../src/tools.ts",
+            "../src/vfs/index.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 13,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/ide-bus-runtime-verification.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/ide-bus.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 6,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/ide-bus.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/cli.ts",
+            "../src/tools.ts",
+            "../../aileron-ide/src/shell-ide.ts",
+            "../src/ide-bus.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 9,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/inspections.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/cli.ts",
+            "../src/ide-bus.ts",
+            "../src/tools.ts",
+            "../src/vfs/index.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 9,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/interface-mock.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/quickjs-preview.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 3,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/level3-ide-commands.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../aileron-ide/src/lsp-backend.ts",
+            "../../aileron-ide/src/result.ts",
+            "../src/cli.ts",
+            "../src/context-cache.ts",
+            "../src/ide-bus.ts",
+            "../src/ide-commands.ts",
+            "../src/tools.ts",
+            "../src/vfs/index.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 12,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/loop-guard.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/loop-guard.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 2,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/observation-probes.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/execution-state.ts",
+            "../../aileron-ide/src/behavior-inspector.ts",
+            "../src/observation-probes.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/oss-tool-normalizer.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/oss-tool-normalizer.ts",
+            "../src/tools.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/public-contract.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/turn-preview.ts",
+            "../src/tools.ts",
+            "../src/vfs/index.ts",
+            "../src/public-contract.ts",
+            "../../aileron-ide/src/pre-tool-gate.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 9,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/public-test-oracle.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/public-test-oracle.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 2,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/quickjs-checks.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/quickjs-checks.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 6,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/standalone-library.test.ts",
+          "importsProduction": false,
+          "productionImports": [],
+          "mockOnlyIndicators": [
+            "0% real production module imports (no local runtime imports)"
+          ],
+          "testCount": 4,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/stream-resilience.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/stream-resilience.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 3,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/task-map.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/ide-bus.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 6,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/tsgo-wrapper.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../aileron-ide/src/env.ts",
+            "../src/virtual-tools.ts",
+            "../src/tools.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 5,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/turn-preview.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/turn-preview.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 6,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/vfs.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../../aileron-ide/src/result.ts",
+            "../src/cli.ts",
+            "../src/ide-bus.ts",
+            "../src/tools.ts",
+            "../src/vfs/index.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 10,
+          "flaggedMockOnly": false
+        },
+        {
+          "specFile": "tests/virtual-tools.test.ts",
+          "importsProduction": true,
+          "productionImports": [
+            "../src/ide-bus.ts",
+            "../src/tools.ts",
+            "../src/virtual-tools.ts"
+          ],
+          "mockOnlyIndicators": [],
+          "testCount": 7,
+          "flaggedMockOnly": false
+        }
+      ],
+      "arms": {
+        "staticRawLegacy": {
+          "findingsReported": 3,
+          "truePositives": 0,
+          "falsePositives": 3,
+          "groundTruthTotal": 0,
+          "recallPct": 100,
+          "precisionPct": 0,
+          "falsePositiveRatePct": 100,
+          "cleanControlsPassed": 4,
+          "cleanControlsTotal": 4,
+          "elapsedMs": 432.41
+        },
+        "staticUpgraded": {
+          "findingsReported": 3,
+          "truePositives": 0,
+          "falsePositives": 3,
+          "groundTruthTotal": 0,
+          "recallPct": 100,
+          "precisionPct": 0,
+          "falsePositiveRatePct": 100,
+          "cleanControlsPassed": 4,
+          "cleanControlsTotal": 4,
+          "elapsedMs": 548.44
+        },
+        "dynamicOnly": {
+          "findingsReported": 0,
+          "truePositives": 0,
+          "falsePositives": 0,
+          "groundTruthTotal": 0,
+          "recallPct": 100,
+          "precisionPct": 100,
+          "falsePositiveRatePct": 0,
+          "cleanControlsPassed": 4,
+          "cleanControlsTotal": 4,
+          "elapsedMs": 199.01
+        },
+        "hybridTwoStage": {
+          "findingsReported": 0,
+          "truePositives": 0,
+          "falsePositives": 0,
+          "groundTruthTotal": 0,
+          "recallPct": 100,
+          "precisionPct": 100,
+          "falsePositiveRatePct": 0,
+          "cleanControlsPassed": 4,
+          "cleanControlsTotal": 4,
+          "elapsedMs": 747.45
+        }
+      }
+    }
+  ],
+  "pkiPostFixVerification": {
+    "targetId": "ext-iot-service-hardened",
+    "label": "ext-iot-service (hardened-rev)",
+    "rootDir": "$EXTERNAL_BENCH_TARGET_DIR",
+    "unseenInCycles1To5": false,
+    "filesScanned": 36,
+    "specsScanned": 68,
+    "modulesExtracted": 46,
+    "linkedEdges": 59,
+    "stage1RawStaticMs": 233.39,
+    "stage1FilteredStaticMs": 291.23,
+    "stage2DynamicMs": 375.57,
+    "hybridTotalMs": 666.8,
+    "rawStaticHotspots": [
+      {
+        "id": "ST-IO-001",
+        "file": "src/repos/cert.repo.ts",
+        "owner": "CertificateRepository",
+        "proc": "findByFingerprint",
+        "kind": "key-alias-lookup-miss",
+        "boundary": "prisma.certificate.findUnique",
+        "severity": "high",
+        "detail": "Storage lookup prisma.certificate.findUnique queries raw key parameter without canonical normalization; WorldDB lookup for aliased representation 'aabbcc' missed stored 'AA:BB:CC'",
+        "ruleFamily": "ioWorld"
+      },
+      {
+        "id": "ST-IO-002",
+        "file": "src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "proc": "findBySerialNumber",
+        "kind": "key-alias-lookup-miss",
+        "boundary": "prisma.deviceRuntimeState.findUnique",
+        "severity": "high",
+        "detail": "Storage lookup prisma.deviceRuntimeState.findUnique queries raw key parameter without canonical normalization; WorldDB lookup for aliased representation 'aabbcc' missed stored 'AA:BB:CC'",
+        "ruleFamily": "ioWorld"
+      },
+      {
+        "id": "ST-IO-003",
+        "file": "src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "proc": "safeUpsert",
+        "kind": "uncertain-commit-no-reconcile",
+        "boundary": "prisma.deviceRuntimeState.upsert",
+        "severity": "high",
+        "detail": "Uncertain commit at prisma.deviceRuntimeState.upsert: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+        "ruleFamily": "ioWorld"
+      },
+      {
+        "id": "ST-IO-004",
+        "file": "src/services/challenge.service.ts",
+        "owner": "ChallengeService",
+        "proc": "validateResponse",
+        "kind": "uncertain-commit-no-reconcile",
+        "boundary": "challengeRepository.save",
+        "severity": "high",
+        "detail": "Uncertain commit at challengeRepository.save: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+        "ruleFamily": "ioWorld"
+      },
+      {
+        "id": "ST-IO-005",
+        "file": "src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "proc": "initiateProvisioningWithChallenge",
+        "kind": "uncertain-commit-no-reconcile",
+        "boundary": "sessionRepository.saveEnrollmentWithChallenge",
+        "severity": "high",
+        "detail": "Uncertain commit at sessionRepository.saveEnrollmentWithChallenge: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+        "ruleFamily": "ioWorld"
+      },
+      {
+        "id": "ST-IO-006",
+        "file": "src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "proc": "initiateProvisioning",
+        "kind": "uncertain-commit-no-reconcile",
+        "boundary": "sessionRepository.save",
+        "severity": "high",
+        "detail": "Uncertain commit at sessionRepository.save: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+        "ruleFamily": "ioWorld"
+      },
+      {
+        "id": "ST-CH-007",
+        "file": "src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "proc": "safeUpsert",
+        "kind": "error-path-pool-amplification",
+        "boundary": "prisma.deviceRuntimeState.upsert [on-error] -> prisma.deviceRuntimeState.update",
+        "severity": "medium",
+        "detail": "Error handler after DB failure (prisma.deviceRuntimeState.upsert) performs another DB operation (prisma.deviceRuntimeState.update) without guarding against pool exhaustion or timeout errors",
+        "ruleFamily": "chaos"
+      },
+      {
+        "id": "ST-CH-008",
+        "file": "src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "proc": "safeUpsert",
+        "kind": "error-path-pool-amplification",
+        "boundary": "prisma.deviceRuntimeState.update [on-error] -> prisma.deviceRuntimeState.create",
+        "severity": "medium",
+        "detail": "Error handler after DB failure (prisma.deviceRuntimeState.update) performs another DB operation (prisma.deviceRuntimeState.create) without guarding against pool exhaustion or timeout errors",
+        "ruleFamily": "chaos"
+      },
+      {
+        "id": "ST-CH-009",
+        "file": "src/repos/provisioning-session.repo.ts",
+        "owner": "ProvisioningSessionRepository",
+        "proc": "resetSession",
+        "kind": "error-path-pool-amplification",
+        "boundary": "closeFailedSession -> prisma.$transaction [on-error] -> closeFailedSession -> prisma.$transaction",
+        "severity": "medium",
+        "detail": "Error handler after DB call (closeFailedSession -> prisma.$transaction) performs another DB operation (closeFailedSession -> prisma.$transaction) without guarding against pool exhaustion or timeout errors",
+        "ruleFamily": "chaos"
+      },
+      {
+        "id": "ST-CH-010",
+        "file": "src/repos/provisioning-session.repo.ts",
+        "owner": "ProvisioningSessionRepository",
+        "proc": "save",
+        "kind": "retry-loop-without-backoff",
+        "boundary": "replaceSession -> replaceSessionPrisma -> prisma.$transaction",
+        "severity": "medium",
+        "detail": "Tight retry loop around replaceSession -> replaceSessionPrisma -> prisma.$transaction has no delay, backoff, or jitter; transient contention or link blips will trigger immediate retry storm",
+        "ruleFamily": "chaos"
+      },
+      {
+        "id": "ST-CH-011",
+        "file": "src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "proc": "completeProvisioning",
+        "kind": "error-path-pool-amplification",
+        "boundary": "certificateRepository.withIssuanceTransaction [on-error] -> sessionRepository.findById",
+        "severity": "medium",
+        "detail": "Error handler after DB failure (certificateRepository.withIssuanceTransaction) performs another DB operation (sessionRepository.findById) without guarding against pool exhaustion or timeout errors",
+        "ruleFamily": "chaos"
+      },
+      {
+        "id": "ST-CF-012",
+        "file": "src/services/pki.service.ts",
+        "owner": "PKIService",
+        "proc": "start",
+        "kind": "silent-success-on-boundary-error",
+        "boundary": "mqttClient.on_end",
+        "severity": "high",
+        "detail": "Graph exited ok with committed post-state (stopping, startedAt) despite fault at mqttClient.on_end and no fallback effect",
+        "ruleFamily": "cf"
+      }
+    ],
+    "filteredStaticHotspots": [
+      {
+        "id": "ST-IO-001",
+        "file": "src/repos/cert.repo.ts",
+        "owner": "CertificateRepository",
+        "proc": "findByFingerprint",
+        "kind": "key-alias-lookup-miss",
+        "boundary": "prisma.certificate.findUnique",
+        "severity": "high",
+        "detail": "Storage lookup prisma.certificate.findUnique queries raw key parameter without canonical normalization; WorldDB lookup for aliased representation 'aabbcc' missed stored 'AA:BB:CC'",
+        "ruleFamily": "ioWorld"
+      },
+      {
+        "id": "ST-IO-002",
+        "file": "src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "proc": "findBySerialNumber",
+        "kind": "key-alias-lookup-miss",
+        "boundary": "prisma.deviceRuntimeState.findUnique",
+        "severity": "high",
+        "detail": "Storage lookup prisma.deviceRuntimeState.findUnique queries raw key parameter without canonical normalization; WorldDB lookup for aliased representation 'aabbcc' missed stored 'AA:BB:CC'",
+        "ruleFamily": "ioWorld"
+      },
+      {
+        "id": "ST-IO-003",
+        "file": "src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "proc": "safeUpsert",
+        "kind": "uncertain-commit-no-reconcile",
+        "boundary": "prisma.deviceRuntimeState.upsert",
+        "severity": "high",
+        "detail": "Uncertain commit at prisma.deviceRuntimeState.upsert: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+        "ruleFamily": "ioWorld"
+      },
+      {
+        "id": "ST-IO-004",
+        "file": "src/services/challenge.service.ts",
+        "owner": "ChallengeService",
+        "proc": "validateResponse",
+        "kind": "uncertain-commit-no-reconcile",
+        "boundary": "challengeRepository.save",
+        "severity": "high",
+        "detail": "Uncertain commit at challengeRepository.save: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+        "ruleFamily": "ioWorld"
+      },
+      {
+        "id": "ST-IO-005",
+        "file": "src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "proc": "initiateProvisioningWithChallenge",
+        "kind": "uncertain-commit-no-reconcile",
+        "boundary": "sessionRepository.saveEnrollmentWithChallenge",
+        "severity": "high",
+        "detail": "Uncertain commit at sessionRepository.saveEnrollmentWithChallenge: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+        "ruleFamily": "ioWorld"
+      },
+      {
+        "id": "ST-IO-006",
+        "file": "src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "proc": "initiateProvisioning",
+        "kind": "uncertain-commit-no-reconcile",
+        "boundary": "sessionRepository.save",
+        "severity": "high",
+        "detail": "Uncertain commit at sessionRepository.save: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state",
+        "ruleFamily": "ioWorld"
+      },
+      {
+        "id": "ST-CH-007",
+        "file": "src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "proc": "safeUpsert",
+        "kind": "error-path-pool-amplification",
+        "boundary": "prisma.deviceRuntimeState.upsert [on-error] -> prisma.deviceRuntimeState.update",
+        "severity": "medium",
+        "detail": "Error handler after DB failure (prisma.deviceRuntimeState.upsert) performs another DB operation (prisma.deviceRuntimeState.update) without guarding against pool exhaustion or timeout errors",
+        "ruleFamily": "chaos"
+      },
+      {
+        "id": "ST-CH-008",
+        "file": "src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "proc": "safeUpsert",
+        "kind": "error-path-pool-amplification",
+        "boundary": "prisma.deviceRuntimeState.update [on-error] -> prisma.deviceRuntimeState.create",
+        "severity": "medium",
+        "detail": "Error handler after DB failure (prisma.deviceRuntimeState.update) performs another DB operation (prisma.deviceRuntimeState.create) without guarding against pool exhaustion or timeout errors",
+        "ruleFamily": "chaos"
+      },
+      {
+        "id": "ST-CH-009",
+        "file": "src/repos/provisioning-session.repo.ts",
+        "owner": "ProvisioningSessionRepository",
+        "proc": "resetSession",
+        "kind": "error-path-pool-amplification",
+        "boundary": "closeFailedSession -> prisma.$transaction [on-error] -> closeFailedSession -> prisma.$transaction",
+        "severity": "medium",
+        "detail": "Error handler after DB call (closeFailedSession -> prisma.$transaction) performs another DB operation (closeFailedSession -> prisma.$transaction) without guarding against pool exhaustion or timeout errors",
+        "ruleFamily": "chaos"
+      },
+      {
+        "id": "ST-CH-010",
+        "file": "src/repos/provisioning-session.repo.ts",
+        "owner": "ProvisioningSessionRepository",
+        "proc": "save",
+        "kind": "retry-loop-without-backoff",
+        "boundary": "replaceSession -> replaceSessionPrisma -> prisma.$transaction",
+        "severity": "medium",
+        "detail": "Tight retry loop around replaceSession -> replaceSessionPrisma -> prisma.$transaction has no delay, backoff, or jitter; transient contention or link blips will trigger immediate retry storm",
+        "ruleFamily": "chaos"
+      },
+      {
+        "id": "ST-CH-011",
+        "file": "src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "proc": "completeProvisioning",
+        "kind": "error-path-pool-amplification",
+        "boundary": "certificateRepository.withIssuanceTransaction [on-error] -> sessionRepository.findById",
+        "severity": "medium",
+        "detail": "Error handler after DB failure (certificateRepository.withIssuanceTransaction) performs another DB operation (sessionRepository.findById) without guarding against pool exhaustion or timeout errors",
+        "ruleFamily": "chaos"
+      },
+      {
+        "id": "ST-CF-012",
+        "file": "src/services/pki.service.ts",
+        "owner": "PKIService",
+        "proc": "start",
+        "kind": "silent-success-on-boundary-error",
+        "boundary": "mqttClient.on_end",
+        "severity": "high",
+        "detail": "Graph exited ok with committed post-state (stopping, startedAt) despite fault at mqttClient.on_end and no fallback effect",
+        "ruleFamily": "cf"
+      }
+    ],
+    "staticPrecisionSuppressed": [],
+    "dynamicRefutedStaticFps": [
+      {
+        "id": "PKI-REFUTE-ONEND",
+        "targetId": "ext-iot-service-hardened",
+        "hotspotId": "ST-CF-012",
+        "file": "src/services/pki.service.ts",
+        "symbol": "PKIService.start",
+        "category": "counterfactual_state_corruption",
+        "severity": "low",
+        "verdict": "refuted_fp",
+        "detail": "mqttClient.on('end', ...) is synchronous EventEmitter listener registration (infallible), not a fallible network boundary.",
+        "evidence": {
+          "listenerCount": 1
+        },
+        "elapsedMs": 0.027375000000120053
+      },
+      {
+        "id": "PKI-REFUTE-SAFEUPSERT-1",
+        "targetId": "ext-iot-service-hardened",
+        "hotspotId": "ST-CH-007",
+        "file": "src/repos/device-runtime.repo.ts",
+        "line": 414,
+        "symbol": "DeviceRuntimeRepository.safeUpsert",
+        "category": "error_path_pool_amplification",
+        "severity": "medium",
+        "verdict": "refuted_fp",
+        "detail": "Stage 2 injected pool-exhaustion error into deviceRuntimeState.upsert; safeUpsert immediately re-threw without calling update/create (guarded by P2002/P2025 check).",
+        "evidence": {
+          "rethrown": true,
+          "updateCalls": 0,
+          "createCalls": 0
+        },
+        "elapsedMs": 0.04499800000007781
+      },
+      {
+        "id": "PKI-REFUTE-SAFEUPSERT-2",
+        "targetId": "ext-iot-service-hardened",
+        "hotspotId": "ST-CH-008",
+        "file": "src/repos/device-runtime.repo.ts",
+        "line": 414,
+        "symbol": "DeviceRuntimeRepository.safeUpsert",
+        "category": "error_path_pool_amplification",
+        "severity": "medium",
+        "verdict": "refuted_fp",
+        "detail": "Stage 2 injected pool-exhaustion error into deviceRuntimeState.upsert; safeUpsert immediately re-threw without calling update/create (guarded by P2002/P2025 check).",
+        "evidence": {
+          "rethrown": true,
+          "updateCalls": 0,
+          "createCalls": 0
+        },
+        "elapsedMs": 0.055530000000089785
+      }
+    ],
+    "dynamicConfirmedHotspots": [],
+    "dynamicOnlyFindings": [],
+    "cleanControls": [
+      {
+        "id": "PKI-CTRL-001",
+        "targetId": "ext-iot-service-hardened",
+        "file": "src/infrastructure/adapters/mqtt.adapter.ts",
+        "symbol": "MQTTAdapter.publish",
+        "category": "runtime_hanging_promise",
+        "severity": "low",
+        "verdict": "clean_control_pass",
+        "detail": "MQTTAdapter.publish settles cleanly on broker close without hanging.",
+        "evidence": {
+          "status": "rejected"
+        },
+        "elapsedMs": 0.32128899999997884
+      },
+      {
+        "id": "PKI-CTRL-002",
+        "targetId": "ext-iot-service-hardened",
+        "file": "src/infrastructure/adapters/mqtt.adapter.ts",
+        "symbol": "MQTTAdapter.subscribe",
+        "category": "runtime_hanging_promise",
+        "severity": "low",
+        "verdict": "clean_control_pass",
+        "detail": "MQTTAdapter.subscribe settles cleanly on broker close without hanging.",
+        "evidence": {
+          "status": "rejected"
+        },
+        "elapsedMs": 0.11110000000007858
+      },
+      {
+        "id": "PKI-CTRL-003",
+        "targetId": "ext-iot-service-hardened",
+        "file": "src/repos/revocation-list.repo.ts",
+        "symbol": "RevocationListRepository.isRevoked(uncached)",
+        "category": "runtime_fail_open",
+        "severity": "low",
+        "verdict": "clean_control_pass",
+        "detail": "Uncached revocation lookups accurately distinguish revoked vs clean certificates.",
+        "evidence": {
+          "revTrue": true,
+          "revFalse": false
+        },
+        "elapsedMs": 0.024374000000079832
+      },
+      {
+        "id": "PKI-CTRL-004",
+        "targetId": "ext-iot-service-hardened",
+        "file": "src/services/device-registry.service.ts",
+        "symbol": "DeviceRegistryService.validateDeviceIdentity(mismatch)",
+        "category": "runtime_input_validation",
+        "severity": "low",
+        "verdict": "clean_control_pass",
+        "detail": "Mismatched non-empty IMEI is cleanly rejected.",
+        "evidence": {
+          "result": false
+        },
+        "elapsedMs": 0.04555300000038187
+      },
+      {
+        "id": "PKI-CTRL-005",
+        "targetId": "ext-iot-service-hardened",
+        "file": "src/infrastructure/adapters/mssql-adapter.ts",
+        "symbol": "parseSqlServerUrl(valid)",
+        "category": "runtime_input_validation",
+        "severity": "low",
+        "verdict": "clean_control_pass",
+        "detail": "Valid SQL Server URL port 1433 parses cleanly.",
+        "evidence": {
+          "port": 1433
+        },
+        "elapsedMs": 0.02591500000016822
+      },
+      {
+        "id": "PKI-CTRL-006",
+        "targetId": "ext-iot-service-hardened",
+        "file": "src/infrastructure/cache/cache.service.ts",
+        "symbol": "CacheService.set/get(plain)",
+        "category": "runtime_data_corruption",
+        "severity": "low",
+        "verdict": "clean_control_pass",
+        "detail": "Plain JSON object cache set/get round-trips accurately.",
+        "evidence": {
+          "pass": true
+        },
+        "elapsedMs": 0.09681299999965631
+      },
+      {
+        "id": "PKI-CTRL-007",
+        "targetId": "ext-iot-service-hardened",
+        "file": "health-server.ts",
+        "symbol": "HealthServer.handleHealthCheck(healthy)",
+        "category": "runtime_fault_handling",
+        "severity": "low",
+        "verdict": "clean_control_pass",
+        "detail": "Healthy HealthServer responds HTTP 200 cleanly.",
+        "evidence": {
+          "statusCode": 200
+        },
+        "elapsedMs": 13.587489000000005
+      }
+    ],
+    "mockOnlySpecs": [
+      {
+        "specFile": "modules/pki-tests/src/acl-twin.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../pki-demo/src/acl-twin"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/common/color-logger.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/common/color-logger"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/common/pki-demo-ca-bundle-check.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-demo/src/ca-bundle-check"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 4,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/common/pki-fsm.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/common/pki-fsm"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/infrastructure/cache-service.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/cache/cache.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/infrastructure/cache-service.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/cache/cache.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/infrastructure/crypto-adapter.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/openssl-crypto.adapter"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 2,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/infrastructure/database-timeout-policy.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/database-timeout-policy",
+          "../../../pki-service/src/infrastructure/adapters/mssql-adapter"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 2,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/infrastructure/devices-api-adapter.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/devices-api.adapter",
+          "../../../pki-service/src/infrastructure/cache/cache.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 4,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/infrastructure/devices-api-adapter.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (every local import is mocked or a test helper)"
+        ],
+        "testCount": 1,
+        "flaggedMockOnly": true
+      },
+      {
+        "specFile": "modules/pki-tests/src/infrastructure/mqtt-adapter.e2e.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/mqtt.adapter"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 3,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/infrastructure/mqtt-adapter.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/mqtt.adapter"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 3,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/infrastructure/mqtt-adapter.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/mqtt.adapter"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 3,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/infrastructure/mssql-adapter.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/mssql-adapter"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/infrastructure/openssl-crypto.adapter.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/openssl-crypto.adapter"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 7,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/infrastructure/openssl-pool.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/openssl-pool"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/mosquitto-plugin/acl.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (every local import is mocked or a test helper)"
+        ],
+        "testCount": 2,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/mosquitto-plugin/revocation.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (every local import is mocked or a test helper)"
+        ],
+        "testCount": 2,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/protocol/certificate-issuance-response.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/repos/provisioning-session.repo",
+          "../../../pki-service/src/services/pki.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 7,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/protocol/challenge-demo-compliance.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (no local runtime imports)"
+        ],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/protocol/challenge-icd-demo.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (no local runtime imports)"
+        ],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/protocol/error-correlation.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (no local runtime imports)"
+        ],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/protocol/fsm-logon-transitions.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/common/pki-fsm"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/protocol/http-revocation-broadcast.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/health-server",
+          "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+          "../../../pki-service/src/services/pki.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 6,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/protocol/icd-message-compliance.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (no local runtime imports)"
+        ],
+        "testCount": 0,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/protocol/icd-pki-messages.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (no local runtime imports)"
+        ],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/protocol/icd-transport.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (no local runtime imports)"
+        ],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/protocol/icd-wire-format.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (no local runtime imports)"
+        ],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/protocol/logon-flow.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (no local runtime imports)"
+        ],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/protocol/prerelease-audit-regressions.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/mqtt.adapter",
+          "../../../pki-service/src/repos/provisioning-session.repo",
+          "../../../pki-service/src/services/challenge.service",
+          "../../../pki-service/src/services/pki.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 5,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/protocol/revocation-broadcast.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/services/pki.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 6,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/audit-log-repository.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/repos/audit-log.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 4,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/audit-log-repository.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (every local import is mocked or a test helper)"
+        ],
+        "testCount": 2,
+        "flaggedMockOnly": true
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/certificate-repository.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/repos/cert.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 4,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/certificate-repository.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+          "../../../pki-service/src/repos/cert.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 5,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/challenge-repository.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/repos/challenge.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 4,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/challenge-repository.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+          "../../../pki-service/src/repos/challenge.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 5,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/challenge-repository.sqlserver.e2e.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/repos/challenge.repo",
+          "../../../pki-service/src/repos/provisioning-session.repo",
+          "../../../pki-service/src/repos/revocation-list.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 6,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/device-repository.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/cache/cache.service",
+          "../../../pki-service/src/repos/device.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 5,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/device-repository.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/cache/cache.service",
+          "../../../pki-service/src/repos/device.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 5,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/device-runtime-repository.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/repos/device-runtime.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 4,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/device-runtime-repository.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (every local import is mocked or a test helper)"
+        ],
+        "testCount": 2,
+        "flaggedMockOnly": true
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/issuance-transaction.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+          "../../../pki-service/src/repos/cert.repo",
+          "../../../pki-service/src/repos/device-runtime.repo",
+          "../../../pki-service/src/repos/issuance-transaction",
+          "../../../pki-service/src/repos/provisioning-session.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 7,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/provisioning-session-repository.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/repos/provisioning-session.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 4,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/provisioning-session-repository.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/common/database-enums",
+          "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+          "../../../pki-service/src/repos/provisioning-session.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 7,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/revocation-list-repository.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/repos/revocation-list.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 4,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/revocation-list-repository.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+          "../../../pki-service/src/repos/revocation-list.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 5,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/tenant-repository.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/repos/tenant.repo"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 4,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/repos/tenant-repository.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (every local import is mocked or a test helper)"
+        ],
+        "testCount": 2,
+        "flaggedMockOnly": true
+      },
+      {
+        "specFile": "modules/pki-tests/src/scripts/bootstrap-eng-pki.spec.ts",
+        "importsProduction": false,
+        "productionImports": [],
+        "mockOnlyIndicators": [
+          "0% real production module imports (no local runtime imports)"
+        ],
+        "testCount": 4,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/scripts/issue-broker-certificate.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../test-helpers/pqc-ca"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 6,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/service-twin.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../pki-demo/src/service-twin"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/ca-bootstrap.service.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-demo/src/tls-twins",
+          "../../../pki-service/src/infrastructure/adapters/openssl-crypto.adapter",
+          "../../../pki-service/src/services/ca.service",
+          "../../../pki-service/src/services/certificate-validation.service",
+          "../test-helpers/pqc-ca"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 13,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/ca.service.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/openssl-crypto.adapter",
+          "../../../pki-service/src/repos/audit-log.repo",
+          "../../../pki-service/src/repos/cert.repo",
+          "../../../pki-service/src/repos/revocation-list.repo",
+          "../../../pki-service/src/repos/tenant.repo",
+          "../../../pki-service/src/services/ca.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 8,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/ca.service.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/services/ca.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 6,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/certificate-validation.service.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/openssl-crypto.adapter",
+          "../../../pki-service/src/repos/audit-log.repo",
+          "../../../pki-service/src/repos/cert.repo",
+          "../../../pki-service/src/repos/revocation-list.repo",
+          "../../../pki-service/src/services/ca.service",
+          "../../../pki-service/src/services/certificate-validation.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 8,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/certificate-validation.service.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/services/certificate-validation.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 4,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/challenge.service.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/repos/challenge.repo",
+          "../../../pki-service/src/services/challenge.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 5,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/challenge.service.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/services/challenge.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 4,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/device-registry.service.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/cache/cache.service",
+          "../../../pki-service/src/repos/device.repo",
+          "../../../pki-service/src/repos/device-runtime.repo",
+          "../../../pki-service/src/services/device-registry.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 8,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/device-registry.service.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/services/device-registry.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 5,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/pki.service.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/common/database-enums",
+          "../../../pki-service/src/services/pki.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 4,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/provisioning.service.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/infrastructure/adapters/openssl-crypto.adapter",
+          "../../../pki-service/src/infrastructure/adapters/prisma.adapter",
+          "../../../pki-service/src/repos/cert.repo",
+          "../../../pki-service/src/repos/challenge.repo",
+          "../../../pki-service/src/repos/device-runtime.repo",
+          "../../../pki-service/src/repos/provisioning-session.repo",
+          "../../../pki-service/src/repos/revocation-list.repo",
+          "../../../pki-service/src/services/ca.service",
+          "../../../pki-service/src/services/device-registry.service",
+          "../../../pki-service/src/services/provisioning.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 18,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/provisioning.service.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-demo/src/tls-twins",
+          "../../../pki-service/src/common/pki.types",
+          "../../../pki-service/src/services/device-registry.service",
+          "../../../pki-service/src/services/provisioning.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 19,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/tenant-isolation.service.integration.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/repos/audit-log.repo",
+          "../../../pki-service/src/repos/cert.repo",
+          "../../../pki-service/src/repos/tenant.repo",
+          "../../../pki-service/src/services/ca.service",
+          "../../../pki-service/src/services/tenant.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 10,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/services/tenant-isolation.service.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../../pki-service/src/services/tenant.service"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 5,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/telemetry-twin.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../pki-demo/src/telemetry-session",
+          "../../pki-demo/src/telemetry-twin"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 2,
+        "flaggedMockOnly": false
+      },
+      {
+        "specFile": "modules/pki-tests/src/tls-twins.spec.ts",
+        "importsProduction": true,
+        "productionImports": [
+          "../../pki-demo/src/tls-twins"
+        ],
+        "mockOnlyIndicators": [],
+        "testCount": 1,
+        "flaggedMockOnly": false
+      }
+    ],
+    "arms": {
+      "staticRawLegacy": {
+        "findingsReported": 12,
+        "truePositives": 9,
+        "falsePositives": 3,
+        "groundTruthTotal": 13,
+        "recallPct": 69.23,
+        "precisionPct": 75,
+        "falsePositiveRatePct": 25,
+        "cleanControlsPassed": 7,
+        "cleanControlsTotal": 7,
+        "elapsedMs": 233.39
+      },
+      "staticUpgraded": {
+        "findingsReported": 12,
+        "truePositives": 9,
+        "falsePositives": 3,
+        "groundTruthTotal": 13,
+        "recallPct": 69.23,
+        "precisionPct": 75,
+        "falsePositiveRatePct": 25,
+        "cleanControlsPassed": 7,
+        "cleanControlsTotal": 7,
+        "elapsedMs": 291.23
+      },
+      "dynamicOnly": {
+        "findingsReported": 4,
+        "truePositives": 4,
+        "falsePositives": 0,
+        "groundTruthTotal": 13,
+        "recallPct": 30.77,
+        "precisionPct": 100,
+        "falsePositiveRatePct": 0,
+        "cleanControlsPassed": 7,
+        "cleanControlsTotal": 7,
+        "elapsedMs": 375.57
+      },
+      "hybridTwoStage": {
+        "findingsReported": 13,
+        "truePositives": 13,
+        "falsePositives": 0,
+        "groundTruthTotal": 13,
+        "recallPct": 100,
+        "precisionPct": 100,
+        "falsePositiveRatePct": 0,
+        "cleanControlsPassed": 7,
+        "cleanControlsTotal": 7,
+        "elapsedMs": 666.8
+      }
+    }
+  },
+  "honestLimits": [
+    "Stage 2 dynamic witnesses still require wiring constructor/entry invocations for modules without executable integration fixtures (though Stage 1 hotspots narrow the search space from 36+ files to a handful of ranked methods).",
+    "Static-only WorldDB findings (such as key-alias-lookup-miss and uncertain-commit-no-reconcile on Prisma methods) remain statically verified unless a live/in-memory DB fault harness is attached; in H6.1, unrefuted Stage 1 WorldDB hotspots pass through into the hybrid report.",
+    "Mock-only spec detection (`scanSpecsForMockOnly`) inspects static import graphs unless paired with dynamic branch instrumentation; specs that import a production file solely for types or never reach its branches require dynamic execution to catch (as seen in `audit-log-repository.spec.ts` in Cycle 5)."
+  ]
+}

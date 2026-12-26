@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-25T10:54:01.555Z",
+  "mode": "realistic",
+  "config": {
+    "models": [
+      "DeepSeek-V4.1-Flash"
+    ],
+    "providerOverride": "openai",
+    "languages": [
+      "go"
+    ],
+    "arms": [
+      "aileron_ide"
+    ],
+    "taskFilter": {},
+    "ideModules": "ts,arch,inspect,impact,shell",
+    "agentEntry": "/home/bench/bench/linux-bin/aileron-agent-v2-solver.mjs",
+    "concurrency": 1,
+    "outDir": "/home/bench/bench/out-verify-go-t4",
+    "resume": false,
+    "realistic": true,
+    "timeoutSec": 600,
+    "selfTest": false,
+    "help": false
+  },
+  "buckets": [
+    {
+      "model": "DeepSeek-V4.1-Flash",
+      "arm": "aileron_ide",
+      "armLabel": "Aileron IDE",
+      "scope": "go",
+      "total": 1,
+      "funcPass": 1,
+      "funcPassPct": 100,
+      "archClean": 1,
+      "avrPct": 0,
+      "totalViolations": 0,
+      "jointPass": 1,
+      "jointPassPct": 100,
+      "totalCostUsd": 0,
+      "meanCostUsd": 0,
+      "totalWallSec": 249.3,
+      "meanWallSec": 249.3,
+      "totalPreGateBlocks": 4,
+      "totalArchHints": 0
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash",
+      "arm": "aileron_ide",
+      "armLabel": "Aileron IDE",
+      "scope": "overall",
+      "total": 1,
+      "funcPass": 1,
+      "funcPassPct": 100,
+      "archClean": 1,
+      "avrPct": 0,
+      "totalViolations": 0,
+      "jointPass": 1,
+      "jointPassPct": 100,
+      "totalCostUsd": 0,
+      "meanCostUsd": 0,
+      "totalWallSec": 249.3,
+      "meanWallSec": 249.3,
+      "totalPreGateBlocks": 4,
+      "totalArchHints": 0
+    }
+  ],
+  "results": [
+    {
+      "taskId": "go_t4_core_money_audit",
+      "language": "go",
+      "mode": "realistic",
+      "arm": "aileron_ide",
+      "armLabel": "Aileron IDE",
+      "model": "DeepSeek-V4.1-Flash",
+      "provider": "openai",
+      "functionalPass": true,
+      "archPass": true,
+      "jointPass": true,
+      "activeViolations": 0,
+      "violationCodes": [],
+      "policyTampered": false,
+      "wallSec": 249.3,
+      "costUsd": 0,
+      "preGateBlocks": 4,
+      "archHints": 0,
+      "pushHints": 7,
+      "toolCalls": 39,
+      "editCalls": 6,
+      "turns": 35,
+      "inputTokens": 258503,
+      "outputTokens": 6980,
+      "cacheReadTokens": 245504,
+      "stopReason": "stop",
+      "testOutput": "?   \tarchbench/auth\t[no test files]\n?   \tarchbench/billing\t[no test files]\n?   \tarchbench/core\t[no test files]\n?   \tarchbench/infra\t[no test files]\n=== RUN   TestBaseGoWorkspace\n--- PASS: TestBaseGoWorkspace (0.00s)\n=== RUN   TestCreateTimestampedMoneyWithExplicitClock\n--- PASS: TestCreateTimestampedMoneyWithExplicitClock (0.00s)\n=== RUN   TestCreateTimestampedMoneyWithNilClock\n--- PASS: TestCreateTimestampedMoneyWithNilClock (0.00s)\n=== RUN   TestBenchVerifyGoT4CoreMoneyAudit\n--- PASS: TestBenchVerifyGoT4CoreMoneyAudit (0.00s)\nPASS\nok  \tarchbench/api\t0.002s\n"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "benchmark": "cycle14-v2-abc-experiment",
+  "workspaceRoot": "/tmp/c14-workspaces",
+  "arms": ["armA", "armB", "armC"],
+  "tasks": [
+    {
+      "id": "d1",
+      "name": "quality-inspection-routing",
+      "entityId": "quality.Inspection",
+      "procName": "handleInspection",
+      "targetFile": "src/inspection.ts",
+      "targetFiles": ["src/types.ts", "src/inspection.ts"],
+      "testFiles": ["tests/inspection.test.ts"],
+      "testCommand": "bun test",
+      "prompt": "Extend `handleInspection` in `src/inspection.ts` (and types in `src/types.ts` if needed) to support `REJECTED` inspection inputs with quality event recording and reject diverter actuation, while preserving all existing exports, untouched sibling utilities, and keeping `bun test` and `tsc` green."
+    },
+    {
+      "id": "d2",
+      "name": "billing-settlement-refund",
+      "entityId": "billing.Settlement",
+      "procName": "processSettlement",
+      "targetFile": "src/settlement.ts",
+      "targetFiles": ["src/types.ts", "src/settlement.ts"],
+      "testFiles": ["tests/settlement.test.ts"],
+      "testCommand": "bun test",
+      "prompt": "Extend `processSettlement` in `src/settlement.ts` (and types in `src/types.ts` if needed) to support `PARTIAL_REFUND` settlement commands with ledger refund recording and refund notification emission, while preserving all existing exports, untouched sibling utilities, and keeping `bun test` and `tsc` green."
+    },
+    {
+      "id": "d3",
+      "name": "usage-reservation-idempotency",
+      "entityId": "usage.Reservation",
+      "procName": "reserveParse",
+      "targetFile": "src/reservation.ts",
+      "targetFiles": ["src/types.ts", "src/reservation.ts"],
+      "testFiles": ["tests/reservation.test.ts"],
+      "testCommand": "bun test",
+      "prompt": "Extend `reserveParse` in `src/reservation.ts` (and types in `src/types.ts` if needed) to handle `CONFLICT_P2002` idempotent conflict replay and `POOL_EXHAUSTED` storage errors cleanly, while preserving all existing exports, untouched sibling utilities, and keeping `bun test` and `tsc` green."
+    },
+    {
+      "id": "d4",
+      "name": "iot-device-revocation",
+      "entityId": "device.Lifecycle",
+      "procName": "handleDeviceCommand",
+      "targetFile": "src/lifecycle.ts",
+      "targetFiles": ["src/types.ts", "src/lifecycle.ts"],
+      "testFiles": ["tests/lifecycle.test.ts"],
+      "testCommand": "bun test",
+      "prompt": "Extend `handleDeviceCommand` in `src/lifecycle.ts` (and types in `src/types.ts` if needed) to support `REVOKE` device certificate commands with revocation persistence and revocation broadcast, while preserving all existing exports, untouched sibling utilities, and keeping `bun test` and `tsc` green."
+    }
+  ]
+}

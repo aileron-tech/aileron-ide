@@ -1,0 +1,174 @@
+{
+  "experiment": "Cycle12-Track12E-NonMCP-Prototype-Benchmark",
+  "reproductionCommand": "cd <archive>/docs/2026-12-24-twin-feasibility/cycle12-prototype-bench && tsc -p tsconfig.json && bun --no-install exp_c12_prototype_bench.ts",
+  "benchmark1ColdVsWarm": {
+    "repo": "opencode",
+    "commitsEvaluated": 100,
+    "cold": {
+      "p50Ms": 149.96,
+      "p95Ms": 265.27,
+      "maxMs": 424.23,
+      "totalWallMs": 16771.03,
+      "divergedCount": 33,
+      "errors": 0
+    },
+    "warmWorkerPool": {
+      "p50Ms": 31.15,
+      "p95Ms": 148.76,
+      "maxMs": 263.94,
+      "totalWallMs": 4996.52,
+      "divergedCount": 33,
+      "errors": 0,
+      "parityMatchedCount": 100,
+      "parityPct": 100,
+      "p50SpeedupX": 4.81,
+      "wallSpeedupX": 3.36
+    },
+    "warmDaemonHttp": {
+      "p50Ms": 43.76,
+      "p95Ms": 186.54,
+      "maxMs": 360.34,
+      "totalWallMs": 6513.32,
+      "divergedCount": 33,
+      "errors": 0,
+      "parityMatchedCount": 100,
+      "parityPct": 100,
+      "p50SpeedupX": 3.43,
+      "wallSpeedupX": 2.57
+    }
+  },
+  "benchmark2CliDaemon": {
+    "daemonEndpoint": "http://127.0.0.1:50935",
+    "skillWordCount": 128,
+    "skillZeroMcpMentions": true,
+    "runs": [
+      {
+        "label": "dwg-mcp-web audit (warm daemon #1)",
+        "command": "audit",
+        "exitCode": 0,
+        "wallMs": 792.56,
+        "validNdjson": true,
+        "eventTypes": [
+          "stage1",
+          "witness",
+          "witness",
+          "witness",
+          "witness",
+          "summary"
+        ],
+        "ttftStage1Ms": 81.33,
+        "summaryTsMs": 585.31
+      },
+      {
+        "label": "dwg-mcp-web audit (warm daemon #2 Merkle)",
+        "command": "audit",
+        "exitCode": 0,
+        "wallMs": 500.41,
+        "validNdjson": true,
+        "eventTypes": [
+          "stage1",
+          "witness",
+          "witness",
+          "witness",
+          "witness",
+          "summary"
+        ],
+        "ttftStage1Ms": 17.79,
+        "summaryTsMs": 293.09
+      },
+      {
+        "label": "aileron-agent audit (warm daemon)",
+        "command": "audit",
+        "exitCode": 0,
+        "wallMs": 345.02,
+        "validNdjson": true,
+        "eventTypes": [
+          "stage1",
+          "summary"
+        ],
+        "ttftStage1Ms": 35.78,
+        "summaryTsMs": 132.93
+      },
+      {
+        "label": "dwg-mcp-web what-if (warm daemon)",
+        "command": "what-if",
+        "exitCode": 0,
+        "wallMs": 217.08,
+        "validNdjson": true,
+        "eventTypes": [
+          "stage1",
+          "summary"
+        ],
+        "ttftStage1Ms": 3.33,
+        "summaryTsMs": 3.36
+      },
+      {
+        "label": "gate --pre-write (safe allow)",
+        "command": "gate",
+        "exitCode": 0,
+        "wallMs": 208.3,
+        "validNdjson": true,
+        "eventTypes": [
+          "stage1",
+          "summary"
+        ],
+        "ttftStage1Ms": 3.09,
+        "summaryTsMs": 3.13
+      },
+      {
+        "label": "gate --pre-write (regression block)",
+        "command": "gate",
+        "exitCode": 1,
+        "wallMs": 209.92,
+        "validNdjson": true,
+        "eventTypes": [
+          "stage1",
+          "witness",
+          "summary"
+        ],
+        "ttftStage1Ms": 4.78,
+        "summaryTsMs": 4.89
+      }
+    ],
+    "gateCleanAllowOk": true,
+    "gateRegressiveBlockOk": true,
+    "gateRollbackZeroDirtyDiskWrite": true
+  },
+  "benchmark3TwinUi": {
+    "htmlStatus": 200,
+    "htmlBytes": 16576,
+    "externalCdnUrlCount": 0,
+    "zeroCdnVerified": true,
+    "healthOk": true,
+    "daemonAttached": true,
+    "apiAuditStatus": 200,
+    "apiAuditElapsedMs": 194.13,
+    "apiAuditUnder500ms": true,
+    "whatIfSliderCalls": 5,
+    "whatIfP50Ms": 0.91,
+    "whatIfP95Ms": 1.21,
+    "whatIfMaxMs": 1.21,
+    "whatIfAllUnder20ms": true
+  },
+  "benchmark4Cycle9Guards": {
+    "holdout30ExitCode": 0,
+    "holdout30Caught": 26,
+    "holdout30Total": 30,
+    "holdout30Pct": 86.67,
+    "pageindex04Restored": true,
+    "specificity10ExitCode": 0,
+    "specificity10Clean": 10,
+    "specificity10Total": 10,
+    "specificity10FpRatePct": 0
+  },
+  "wrapperEvalSummary": {
+    "wrapperMigrationFpsTotal": 13,
+    "wrapperMigrationFpsEliminated": 7,
+    "wrapperMigrationFpsRemaining": 6,
+    "wrapperMigrationFpReductionPct": 53.85,
+    "caughtBugfixesTotal": 11,
+    "caughtBugfixesPreserved": 11,
+    "caughtBugfixesLost": 0,
+    "bugfixTpRetentionPct": 100
+  }
+}

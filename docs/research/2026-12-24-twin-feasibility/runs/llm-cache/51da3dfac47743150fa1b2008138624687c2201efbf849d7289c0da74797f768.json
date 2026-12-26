@@ -1,0 +1,10 @@
+{
+  "tag": "h3_12903_base2",
+  "text": "```diff\n<<<<<<< SEARCH\n    const output = part.output;\n    if (\n      !isToolPart ||\n      !readCappedToolResult(output) ||\n      !isRecord(output) ||\n      typeof output.content !== \"string\"\n    ) {\n      return part;\n    }\n    messageChanged = true;\n    return { ...part, output: output.content };\n  });\n  if (!messageChanged) return message;\n  changed = true;\n  return { ...message, parts };\n}\n=======\n    const output = part.output;\n    if (\n      !isToolPart ||\n      !readCappedToolResult(output) ||\n      !isRecord(output) ||\n      typeof output.content !== \"string\"\n    ) {\n      return part;\n    }\n    messageChanged = true;\n    return { ...part, output: output.content };\n  });\n  if (!messageChanged) return message;\n  changed = true;\n  return { ...message, parts };\n}\n>>>>>>> REPLACE\n```",
+  "promptHash": "587ce82a1888b3c192f756e575f8b646c5887e0a5bb1d2c612bc63af76bafd03",
+  "responseHash": "cc2f6e7ad7dc3ddc05a5a30c3a7af250f04752254a5808336c4efab21f34583a",
+  "ms": 114076,
+  "cached": false,
+  "maxTokens": 480,
+  "promptChars": 5366
+}

@@ -1,0 +1,2471 @@
+{
+  "repo": "t3code",
+  "repoPath": "<home>/src/t3code",
+  "headSha": "c7a3f02e3851923ced8ebd000db79f641e11b038",
+  "language": "ts",
+  "filter": {
+    "nonMergeOnly": true,
+    "minFiles": 1,
+    "maxFiles": 10,
+    "limitRequested": 100,
+    "commitsSelected": 100,
+    "nonMergeCommitsScanned": 113,
+    "perCommitTimeoutMs": 15000,
+    "concurrency": 4
+  },
+  "summary": {
+    "totalCommits": 100,
+    "totalDiverged": 38,
+    "totalDivergedPct": 38,
+    "totalErrors": 0,
+    "errorRatePct": 0,
+    "totalProcsCompared": 6588,
+    "totalDivergedProcs": 275,
+    "auditResolvedTotal": 0,
+    "auditAddedTotal": 2,
+    "latencyMs": {
+      "p50": 1078.2,
+      "p95": 2541.64,
+      "max": 4904.29,
+      "totalWallMs": 81096.98
+    },
+    "byClass": {
+      "bugfix": {
+        "total": 97,
+        "diverged": 36,
+        "divergedPct": 37.11,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 1
+      },
+      "refactor_chore": {
+        "total": 3,
+        "diverged": 2,
+        "divergedPct": 66.67,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 0
+      },
+      "feature": {
+        "total": 0,
+        "diverged": 0,
+        "divergedPct": 0,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 0
+      },
+      "other": {
+        "total": 0,
+        "diverged": 0,
+        "divergedPct": 0,
+        "errors": 0,
+        "auditResolvedCommits": 0,
+        "auditAddedCommits": 0
+      }
+    }
+  },
+  "commits": [
+    {
+      "sha": "c7a3f02e3851923ced8ebd000db79f641e11b038",
+      "date": "2026-11-13",
+      "subject": "fix(desktop): Local environment off survives an unreadable value in desktop-settings.json (#36168)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/desktop/src/settings/DesktopAppSettings.ts"
+      ],
+      "addedLines": 18,
+      "deletedLines": 13,
+      "procsCompared": 22,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 513.18,
+      "error": null
+    },
+    {
+      "sha": "2d8a843e6be9ca170f3bce98cc92ad76617b00c4",
+      "date": "2026-11-13",
+      "subject": "perf(server): shell reads of a worktree or family no longer parse every thread payload (#36146)",
+      "commitClass": "refactor_chore",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/server/src/orchestration-v2/ProjectionStore.ts",
+        "apps/server/src/persistence/Migrations.ts",
+        "apps/server/src/persistence/Migrations/089_ShellThreadReadIndexes.ts"
+      ],
+      "addedLines": 43,
+      "deletedLines": 10,
+      "procsCompared": 157,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1672.99,
+      "error": null
+    },
+    {
+      "sha": "4aec277f79b2d4dabd88f13cfab264d9f80cbcef",
+      "date": "2026-11-13",
+      "subject": "fix(server): t3_queue and handoff analytics no longer read a thread's whole history (#36130)",
+      "commitClass": "bugfix",
+      "filesChanged": 5,
+      "changedFiles": [
+        "apps/server/src/mcp/McpHttpServer.ts",
+        "apps/server/src/mcp/threadAccess.ts",
+        "apps/server/src/mcp/toolkits/thread/handlers.ts",
+        "apps/server/src/orchestration-v2/Orchestrator.ts",
+        "apps/server/src/orchestration-v2/ThreadManagementService.ts"
+      ],
+      "addedLines": 45,
+      "deletedLines": 17,
+      "procsCompared": 287,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 12,
+      "auditAfterCount": 12,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3474.88,
+      "error": null
+    },
+    {
+      "sha": "08be7829df166d6758ff651a993ee3e2ec2de422",
+      "date": "2026-11-13",
+      "subject": "fix(server): a link forgotten mid-resolve says it is not linked (#36132)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/peer/PeerLinks.ts"
+      ],
+      "addedLines": 7,
+      "deletedLines": 6,
+      "procsCompared": 25,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 572.38,
+      "error": null
+    },
+    {
+      "sha": "7903b487badeba1e53ba0cc5dc8be76a6c3ae0f4",
+      "date": "2026-11-13",
+      "subject": "fix(acp): Copilot runs end when its reply is done, not when its async shells exit (#36122)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "packages/provider-acp-registry/src/server/copilotAcp.ts",
+        "packages/provider-acp/src/server/AcpSessionRuntime.ts",
+        "packages/provider-acp/src/server/adapter.ts"
+      ],
+      "addedLines": 139,
+      "deletedLines": 61,
+      "procsCompared": 128,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 3,
+      "auditAfterCount": 3,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1629.85,
+      "error": null
+    },
+    {
+      "sha": "fa9d85fad55bf42c807e46e6a9a2e7ca44f4c161",
+      "date": "2026-11-13",
+      "subject": "fix(web): a server updated with the app reconnects as soon as it is ready (#35327)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/web/src/components/sidebar/updateEverythingRun.tsx"
+      ],
+      "addedLines": 23,
+      "deletedLines": 2,
+      "procsCompared": 18,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 547.04,
+      "error": null
+    },
+    {
+      "sha": "a044f0c0b30c216341fc144d01bb0c7892679c69",
+      "date": "2026-11-13",
+      "subject": "fix(mobile): a final answer followed by more work in the same run stays visible (#36116)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/mobile/src/lib/threadActivity.ts"
+      ],
+      "addedLines": 9,
+      "deletedLines": 13,
+      "procsCompared": 65,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1050.95,
+      "error": null
+    },
+    {
+      "sha": "ed7e5010baafd73d0164ee1d5adbd21e26f8f9cb",
+      "date": "2026-11-13",
+      "subject": "fix(web): terminal \"Add to chat\" now adds to a queued message being edited (#36117)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "apps/web/src/components/chat/useQueuedRunEdit.ts",
+        "apps/web/src/composerDraftStore.ts"
+      ],
+      "addedLines": 24,
+      "deletedLines": 10,
+      "procsCompared": 95,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 2,
+      "auditAfterCount": 2,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1105.41,
+      "error": null
+    },
+    {
+      "sha": "21b0b7a0573ea4d00b45c0346bec178f367d7550",
+      "date": "2026-11-13",
+      "subject": "fix(composer): keep reviews from different Git hosts in suggestions (#36104)",
+      "commitClass": "bugfix",
+      "filesChanged": 4,
+      "changedFiles": [
+        "apps/mobile/src/features/threads/use-composer-command-menu.ts",
+        "apps/mobile/src/state/queries.ts",
+        "apps/web/src/components/chat/useComposerMenuItems.ts",
+        "packages/shared/src/composerPullRequestMatches.ts"
+      ],
+      "addedLines": 42,
+      "deletedLines": 16,
+      "procsCompared": 24,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 934.09,
+      "error": null
+    },
+    {
+      "sha": "10fbff5ab6d31c494b5c6cfd759d78c12aa731f6",
+      "date": "2026-11-13",
+      "subject": "fix(server): deferred-steer check and queued cancel no longer read a thread's whole history (#36100)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/orchestration-v2/Orchestrator.ts"
+      ],
+      "addedLines": 10,
+      "deletedLines": 2,
+      "procsCompared": 180,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 12,
+      "auditAfterCount": 12,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2401.46,
+      "error": null
+    },
+    {
+      "sha": "bd7d264401e581687d0055891a8fb536f8ca9543",
+      "date": "2026-11-13",
+      "subject": "fix(server): a fresh-session scheduled run no longer takes over the thread's conversation (#36103)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/orchestration-v2/Orchestrator.ts"
+      ],
+      "addedLines": 85,
+      "deletedLines": 18,
+      "procsCompared": 177,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 12,
+      "auditAfterCount": 12,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2384.35,
+      "error": null
+    },
+    {
+      "sha": "ed05c0e43b64631f9780ad538fb4db1f0e0cd66d",
+      "date": "2026-11-13",
+      "subject": "fix(server): preview drag moves the mouse during the drag (#36096)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/preview/ServerBrowserPage.ts"
+      ],
+      "addedLines": 2,
+      "deletedLines": 1,
+      "procsCompared": 45,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 672.49,
+      "error": null
+    },
+    {
+      "sha": "74573fc29b901bafbf8f1dbb2eb29606da1fa448",
+      "date": "2026-11-13",
+      "subject": "fix(web): new project publish option tells screen readers whether it is on (#36090)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/web/src/components/CommandPalette.logic.ts",
+        "apps/web/src/components/CommandPalette.tsx",
+        "apps/web/src/components/CommandPaletteResults.tsx"
+      ],
+      "addedLines": 6,
+      "deletedLines": 0,
+      "procsCompared": 32,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1183.29,
+      "error": null
+    },
+    {
+      "sha": "eb7e63a82201171a905cbfe97b499b3d333286a2",
+      "date": "2026-11-13",
+      "subject": "fix(server): thread reads preview linked PRs and list_thread_pull_requests pages (#35858)",
+      "commitClass": "bugfix",
+      "filesChanged": 6,
+      "changedFiles": [
+        "apps/server/src/mcp/OrchestratorMcpService.ts",
+        "apps/server/src/mcp/toolkits/pullRequests/handlers.ts",
+        "apps/server/src/mcp/toolkits/pullRequests/tools.ts",
+        "evals/mcp-tool-use/run.ts",
+        "packages/contracts/src/orchestratorMcp.ts",
+        "packages/shared/src/threadPullRequests.ts"
+      ],
+      "addedLines": 70,
+      "deletedLines": 24,
+      "procsCompared": 215,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1868.21,
+      "error": null
+    },
+    {
+      "sha": "082a3e3c52ecda96cd52c72a0a2fec6d7c0a8be3",
+      "date": "2026-11-13",
+      "subject": "fix(web): narrow-window right panel dialog is named Workspace panel (#36085)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/web/src/components/RightPanelSheet.tsx"
+      ],
+      "addedLines": 4,
+      "deletedLines": 1,
+      "procsCompared": 0,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 471.24,
+      "error": null
+    },
+    {
+      "sha": "5f69cac5c91c85860dd3d2c471bdac6efa70241e",
+      "date": "2026-11-13",
+      "subject": "fix(web): turn diffs cut off at the size limit say changes are incomplete (#36079)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/server/src/checkpointing/CheckpointDiffQuery.ts",
+        "apps/web/src/components/DiffPanel.tsx",
+        "packages/contracts/src/checkpointDiff.ts"
+      ],
+      "addedLines": 17,
+      "deletedLines": 5,
+      "procsCompared": 19,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1021.24,
+      "error": null
+    },
+    {
+      "sha": "6790f85f53a060a3c322089c3fac5dfcecdfc8b1",
+      "date": "2026-11-13",
+      "subject": "fix(web): point pairing copy at Sharing & access (#27692)",
+      "commitClass": "bugfix",
+      "filesChanged": 4,
+      "changedFiles": [
+        "apps/mobile/src/features/threads/LinkRequestCard.tsx",
+        "apps/server/src/cli/environment.ts",
+        "apps/web/src/components/chat/LinkRequestCard.tsx",
+        "apps/web/src/components/settings/LinkedEnvironmentsSettings.tsx"
+      ],
+      "addedLines": 18,
+      "deletedLines": 20,
+      "procsCompared": 26,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1183.58,
+      "error": null
+    },
+    {
+      "sha": "290182dc83cc7e645c2c9961f07886c223ff08b7",
+      "date": "2026-11-13",
+      "subject": "fix(provider-core): Vite+ provider updates respect npm's release-age policy (#32340)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "packages/provider-core/src/server/maintenanceResolver.ts"
+      ],
+      "addedLines": 61,
+      "deletedLines": 10,
+      "procsCompared": 64,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 976.28,
+      "error": null
+    },
+    {
+      "sha": "4225c9dfaedec2ac25d0c10265fe36c6d78fc0f1",
+      "date": "2026-11-13",
+      "subject": "fix(server): a message sent after a stopped worktree setup waits instead of running in the project checkout (#23618)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/orchestration-v2/Orchestrator.ts"
+      ],
+      "addedLines": 3,
+      "deletedLines": 4,
+      "procsCompared": 177,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 12,
+      "auditAfterCount": 12,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2935.01,
+      "error": null
+    },
+    {
+      "sha": "84efa01f124a5369d56abb344746e3212328c369",
+      "date": "2026-11-13",
+      "subject": "fix(desktop): AppImage quit no longer leaves zygotes running on an unmounted image (#36057)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "apps/desktop/src/app/DesktopExitChildren.ts",
+        "apps/desktop/src/app/DesktopLifecycle.ts"
+      ],
+      "addedLines": 26,
+      "deletedLines": 1,
+      "procsCompared": 13,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 729,
+      "error": null
+    },
+    {
+      "sha": "08544ba3e59c7b5e718e2348e7bb5c44a7575fae",
+      "date": "2026-11-13",
+      "subject": "fix(web): open documents no longer reload after every agent command (#32693)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/web/src/components/files/FilePreviewPanel.tsx"
+      ],
+      "addedLines": 68,
+      "deletedLines": 17,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 927.35,
+      "error": null
+    },
+    {
+      "sha": "e4025c8528fce4c62615aaeded33b8c78ef33e5e",
+      "date": "2026-11-12",
+      "subject": "fix(server): reap recorded Linux Claude survivors before recovery (#22834)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+        "apps/server/src/process/agentScope.ts",
+        "apps/server/src/process/providerProcesses.ts"
+      ],
+      "addedLines": 177,
+      "deletedLines": 3,
+      "procsCompared": 211,
+      "divergedProcs": 211,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "postState"
+      ],
+      "auditBeforeCount": 1,
+      "auditAfterCount": 1,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2215.96,
+      "error": null
+    },
+    {
+      "sha": "0902adcc03de7c96ac8c0973e8f897c57bd75d73",
+      "date": "2026-11-12",
+      "subject": "fix(forgejo): tea API failures keep Gitea's reason (#32244)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "packages/source-control-forgejo/src/server/ForgejoCli.ts"
+      ],
+      "addedLines": 8,
+      "deletedLines": 2,
+      "procsCompared": 14,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 820.46,
+      "error": null
+    },
+    {
+      "sha": "dd7918e1e2c39d06d73c76096fc0c1129762cdb2",
+      "date": "2026-11-12",
+      "subject": "fix(web,mobile): MCP app calls keep their tool row and result beside the app card (#33347)",
+      "commitClass": "bugfix",
+      "filesChanged": 5,
+      "changedFiles": [
+        "apps/mobile/src/lib/threadActivity.ts",
+        "apps/server/src/orchestration-v2/WireProjection.ts",
+        "apps/web/src/session-logic.ts",
+        "packages/client-runtime/src/work-log/itemDetail.ts",
+        "packages/shared/src/toolOutput.ts"
+      ],
+      "addedLines": 97,
+      "deletedLines": 58,
+      "procsCompared": 146,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1801.13,
+      "error": null
+    },
+    {
+      "sha": "fb2e5a0128b8c688dd632b4aba35bbe513bd2f47",
+      "date": "2026-11-12",
+      "subject": "fix(client-runtime): imported threads that never ran no longer sit in Working as Waiting (#33042)",
+      "commitClass": "bugfix",
+      "filesChanged": 4,
+      "changedFiles": [
+        "apps/web/src/components/ChatView.logic.ts",
+        "apps/web/src/components/ChatView.tsx",
+        "packages/client-runtime/src/state/models.ts",
+        "packages/client-runtime/src/state/threadExecution.ts"
+      ],
+      "addedLines": 20,
+      "deletedLines": 10,
+      "procsCompared": 130,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1552.78,
+      "error": null
+    },
+    {
+      "sha": "8cb55fa5a4308550da8549d5e3ce7caf1d3319cf",
+      "date": "2026-11-12",
+      "subject": "fix(web): provider rows select from anywhere in the row (#32537)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/web/src/components/settings/ProviderInstanceCard.tsx"
+      ],
+      "addedLines": 3,
+      "deletedLines": 3,
+      "procsCompared": 28,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 796.81,
+      "error": null
+    },
+    {
+      "sha": "c28c6acaf8b00e239cce059097c9ec22acd9d89b",
+      "date": "2026-11-12",
+      "subject": "fix(server): a rejected non-fast-forward push explains itself under a translated Git (#35386)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/vcs/GitVcsDriverCore.ts"
+      ],
+      "addedLines": 6,
+      "deletedLines": 4,
+      "procsCompared": 154,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1657.62,
+      "error": null
+    },
+    {
+      "sha": "56e58a9866528e11119da38e450676947fae6b40",
+      "date": "2026-11-12",
+      "subject": "fix(server): repository identity honors the gh default remote (#21574)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/project/RepositoryIdentityResolver.ts"
+      ],
+      "addedLines": 54,
+      "deletedLines": 39,
+      "procsCompared": 11,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 604.47,
+      "error": null
+    },
+    {
+      "sha": "31b5549f98a9d1e139aa8c7756c9c93108c01c90",
+      "date": "2026-11-12",
+      "subject": "fix(web): pull request comment tooltips follow the Time format setting (#35396)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "apps/web/src/components/pullRequest/PullRequestSummaryTab.tsx",
+        "apps/web/src/timestampFormat.ts"
+      ],
+      "addedLines": 11,
+      "deletedLines": 1,
+      "procsCompared": 23,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 784.85,
+      "error": null
+    },
+    {
+      "sha": "b80531d6fbcb8e3451595c2ccd0900a5b6fc7792",
+      "date": "2026-11-12",
+      "subject": "fix(web): PR Code tab previews images the host sends no patch for (#36056)",
+      "commitClass": "bugfix",
+      "filesChanged": 4,
+      "changedFiles": [
+        "apps/web/src/components/pullRequest/PullRequestCodeTab.tsx",
+        "packages/source-control-core/src/shared/definition.ts",
+        "packages/source-control-github/src/shared/definition.ts",
+        "packages/source-control-github/src/shared/gitHubMedia.ts"
+      ],
+      "addedLines": 74,
+      "deletedLines": 3,
+      "procsCompared": 60,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1010.98,
+      "error": null
+    },
+    {
+      "sha": "60f70d98cdeb2c692db649b9ade3adf74dd62bf9",
+      "date": "2026-11-12",
+      "subject": "fix(scripts): scenarios reach the screen and say why they could not run (#36054)",
+      "commitClass": "bugfix",
+      "filesChanged": 4,
+      "changedFiles": [
+        "scripts/e2e.config.ts",
+        "scripts/prove-scenario.ts",
+        "scripts/scenarios/t3.ts",
+        "scripts/scenarios/thread-opens-by-link.e2e.ts"
+      ],
+      "addedLines": 135,
+      "deletedLines": 23,
+      "procsCompared": 18,
+      "divergedProcs": 6,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 1,
+      "auditAfterCount": 3,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 2,
+      "durationMs": 774.68,
+      "error": null
+    },
+    {
+      "sha": "5f85768394f417f5bd098ca7fe4fc41ef07a7cda",
+      "date": "2026-11-12",
+      "subject": "fix(codex): image items identified by fileId are no longer dropped (#35883)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "packages/effect-codex-app-server/scripts/generate.ts",
+        "packages/effect-codex-app-server/src/_generated/schema.gen.ts"
+      ],
+      "addedLines": 101,
+      "deletedLines": 37,
+      "procsCompared": 24,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 3041.64,
+      "error": null
+    },
+    {
+      "sha": "a2be070f30778bfb0502bd7453e130e897c8d4df",
+      "date": "2026-11-12",
+      "subject": "fix(server): speech worker no longer segfaults when the backend dies mid-dictation (#33624)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/speech/native.ts"
+      ],
+      "addedLines": 2,
+      "deletedLines": 1,
+      "procsCompared": 9,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 546.15,
+      "error": null
+    },
+    {
+      "sha": "2dd207aabc29d7852554a4b2939f646cd3a83e1c",
+      "date": "2026-11-12",
+      "subject": "fix(server): a decoded U+009C no longer ends an OSC string in terminal history (#36022)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/terminal/Manager.ts"
+      ],
+      "addedLines": 4,
+      "deletedLines": 11,
+      "procsCompared": 134,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1111.26,
+      "error": null
+    },
+    {
+      "sha": "3376c8da92a285ab4348f9fa2a3d92a18d3d7604",
+      "date": "2026-11-12",
+      "subject": "fix(desktop): AppImage t3 shim no longer grows the CLI compile cache on every call (#33885)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "apps/desktop/src/app/DesktopCliShim.ts",
+        "apps/server/src/cliCompileCache.ts"
+      ],
+      "addedLines": 16,
+      "deletedLines": 3,
+      "procsCompared": 6,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 497.59,
+      "error": null
+    },
+    {
+      "sha": "6237824a2c4c78a59188bda9845c5bd09ff5d52d",
+      "date": "2026-11-12",
+      "subject": "fix(server): t3_thread_read results fit MCP clients' output limit (#33455)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/mcp/OrchestratorMcpService.ts"
+      ],
+      "addedLines": 93,
+      "deletedLines": 39,
+      "procsCompared": 74,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 850.63,
+      "error": null
+    },
+    {
+      "sha": "0af8be3bb1ebde73e6f71aa05b0bfaa59a0728c2",
+      "date": "2026-11-12",
+      "subject": "fix(mobile): pasted images over the size limit attach instead of vanishing (#35845)",
+      "commitClass": "bugfix",
+      "filesChanged": 5,
+      "changedFiles": [
+        "apps/mobile/src/features/review/ReviewCommentComposerSheet.tsx",
+        "apps/mobile/src/features/threads/QuestionAttachments.tsx",
+        "apps/mobile/src/lib/composerImagePreview.ts",
+        "apps/mobile/src/lib/composerImages.ts",
+        "apps/mobile/src/state/use-composer-attachment-actions.ts"
+      ],
+      "addedLines": 63,
+      "deletedLines": 23,
+      "procsCompared": 33,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 1,
+      "auditAfterCount": 1,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1074.87,
+      "error": null
+    },
+    {
+      "sha": "73e49aa6cd605e27c0b9cd70ea8d26483220dc4c",
+      "date": "2026-11-12",
+      "subject": "fix(server): terminal history strips queries with embedded controls (#36027)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/terminal/Manager.ts"
+      ],
+      "addedLines": 18,
+      "deletedLines": 5,
+      "procsCompared": 134,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1321.12,
+      "error": null
+    },
+    {
+      "sha": "1acee5b8bef71e2a5b32e0e7bd8ffba5f4240fff",
+      "date": "2026-11-12",
+      "subject": "fix(web): terminal OSC 8 file URIs open the file they name (#36025)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "apps/web/src/components/ThreadTerminalDrawer.tsx",
+        "apps/web/src/terminal-links.ts"
+      ],
+      "addedLines": 24,
+      "deletedLines": 5,
+      "procsCompared": 40,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 966.71,
+      "error": null
+    },
+    {
+      "sha": "431e53f3226691f735d46f86c5c4e71665fd9579",
+      "date": "2026-11-12",
+      "subject": "fix(server): terminal history drops the ESC Z identity query (#36024)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/terminal/Manager.ts"
+      ],
+      "addedLines": 4,
+      "deletedLines": 1,
+      "procsCompared": 134,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1214.93,
+      "error": null
+    },
+    {
+      "sha": "c29c26afeb5789ac1260b8b75eeb39a876bbf6b1",
+      "date": "2026-11-12",
+      "subject": "fix(server): BEL inside a DCS no longer ends it in terminal history (#36020)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/terminal/Manager.ts"
+      ],
+      "addedLines": 12,
+      "deletedLines": 2,
+      "procsCompared": 134,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1181.01,
+      "error": null
+    },
+    {
+      "sha": "2cb56cbf56aa307e0ca67612f12f7aa8fdbd5295",
+      "date": "2026-11-12",
+      "subject": "fix(web): terminal paste keeps a leading U+FEFF without bracketed paste (#36018)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/web/src/terminal/ghostty/core.ts"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 53,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 5,
+      "auditAfterCount": 5,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1159.6,
+      "error": null
+    },
+    {
+      "sha": "0b0a61a01f2fd35319cfc55cb9a4145ec3c27593",
+      "date": "2026-11-13",
+      "subject": "perf(server): reduce allocation while reading usage history (#36009)",
+      "commitClass": "refactor_chore",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/usage/usageTranscriptReader.ts"
+      ],
+      "addedLines": 27,
+      "deletedLines": 10,
+      "procsCompared": 13,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 586.51,
+      "error": null
+    },
+    {
+      "sha": "f9cadccadf4f6d6e37b005b7fec143c70cadbd6c",
+      "date": "2026-11-12",
+      "subject": "fix(scripts): dev runner ignores the parent T3 server's port and host (#36019)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "scripts/dev-runner.ts"
+      ],
+      "addedLines": 14,
+      "deletedLines": 10,
+      "procsCompared": 24,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 627.46,
+      "error": null
+    },
+    {
+      "sha": "15d1ef5e090579c86aab1cd137b2c51f5394f15a",
+      "date": "2026-11-12",
+      "subject": "fix(server): Stop waits for the turn to settle instead of polling (#35948)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/server/src/orchestration-v2/ProviderTurnControlService.ts",
+        "apps/server/src/orchestration-v2/runtimeLayer.ts",
+        "apps/server/src/orchestration-v2/testkit/ProviderReplayHarness.ts"
+      ],
+      "addedLines": 49,
+      "deletedLines": 22,
+      "procsCompared": 7,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 754.53,
+      "error": null
+    },
+    {
+      "sha": "d06ba271669e035dd4094497b367072ccc8986be",
+      "date": "2026-11-12",
+      "subject": "fix(device): Simlock viewer stops retrying an ended lease and keeps its reason (#35994)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "packages/client-runtime/src/device/stream.ts"
+      ],
+      "addedLines": 15,
+      "deletedLines": 1,
+      "procsCompared": 54,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 794.29,
+      "error": null
+    },
+    {
+      "sha": "cc927400c7fdebb0ae4ca23cb297e5bd2b1843c8",
+      "date": "2026-11-12",
+      "subject": "fix(server): Simlock renewals no longer exceed the gateway's lease TTL cap (#35988)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/device/SimlockDeviceHost.ts"
+      ],
+      "addedLines": 2,
+      "deletedLines": 3,
+      "procsCompared": 36,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 1,
+      "auditAfterCount": 1,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 625.32,
+      "error": null
+    },
+    {
+      "sha": "939b2884f9e9617aab0b0c0ffda9357ef73ad0b9",
+      "date": "2026-11-12",
+      "subject": "fix(server): SSH device test rejects Node below agent-device's 22.12 floor (#35991)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/device/sshDeviceScript.ts"
+      ],
+      "addedLines": 2,
+      "deletedLines": 1,
+      "procsCompared": 2,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 461.38,
+      "error": null
+    },
+    {
+      "sha": "e01856366962ddaa6917a05b18c7431d39c88f0e",
+      "date": "2026-11-12",
+      "subject": "fix(desktop): keep WSL distros whose names start or end with a dot or hyphen (#35971)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/desktop/src/wsl/wslPathParsing.ts"
+      ],
+      "addedLines": 2,
+      "deletedLines": 1,
+      "procsCompared": 6,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 486.98,
+      "error": null
+    },
+    {
+      "sha": "a621be8d15428234bbbc9fc88a8b447c5c75774e",
+      "date": "2026-11-12",
+      "subject": "fix(web): open code blocks and diffs follow a changed word wrap default (#35922)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/web/src/components/DiffPanel.tsx",
+        "apps/web/src/components/chat/MarkdownCodeBlock.tsx",
+        "apps/web/src/components/pullRequest/PullRequestCodeTab.tsx"
+      ],
+      "addedLines": 12,
+      "deletedLines": 8,
+      "procsCompared": 33,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1188.89,
+      "error": null
+    },
+    {
+      "sha": "c54e5b31cebb524bda9ad787bba43a08d2488c8c",
+      "date": "2026-11-12",
+      "subject": "fix(cli): service.env updates keep quoted multiline values intact (#35976)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/cli/service.ts"
+      ],
+      "addedLines": 29,
+      "deletedLines": 6,
+      "procsCompared": 18,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 561.82,
+      "error": null
+    },
+    {
+      "sha": "8fe745d7afc6cfa5758c0b0614d03a242ba0ecc2",
+      "date": "2026-11-12",
+      "subject": "fix(server): Codex protocol records go to the log of the thread they belong to (#35975)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts"
+      ],
+      "addedLines": 73,
+      "deletedLines": 4,
+      "procsCompared": 63,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1064.34,
+      "error": null
+    },
+    {
+      "sha": "b7a224c7ddcebabac8088196f446a865b6301b63",
+      "date": "2026-11-12",
+      "subject": "perf(server): sending, editing and steering queued messages no longer read a long thread's whole history (#29521)",
+      "commitClass": "refactor_chore",
+      "filesChanged": 4,
+      "changedFiles": [
+        "apps/server/src/orchestration-v2/Orchestrator.ts",
+        "apps/server/src/orchestration-v2/ProjectionStore.ts",
+        "apps/server/src/persistence/Migrations.ts",
+        "apps/server/src/persistence/Migrations/088_TurnItemTypeStatusIndex.ts"
+      ],
+      "addedLines": 36,
+      "deletedLines": 23,
+      "procsCompared": 333,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 12,
+      "auditAfterCount": 12,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 4904.29,
+      "error": null
+    },
+    {
+      "sha": "0f5ecef91458454dc03b7d7e1adb43de414b20ee",
+      "date": "2026-11-12",
+      "subject": "fix(server): refuse a Linux service for a T3 home systemd cannot load (#35968)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/cloud/bootService.ts"
+      ],
+      "addedLines": 26,
+      "deletedLines": 0,
+      "procsCompared": 62,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 796.97,
+      "error": null
+    },
+    {
+      "sha": "99224f098d5d4d223ab1d04f02935288fe2651cc",
+      "date": "2026-11-12",
+      "subject": "fix(server): launcher repoints the unit the systemd manager loads (#35966)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/server/src/cloud/bootService.ts",
+        "apps/server/src/cloud/serviceProtocol.ts",
+        "apps/server/src/serviceLauncher.ts"
+      ],
+      "addedLines": 60,
+      "deletedLines": 21,
+      "procsCompared": 157,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 1,
+      "auditAfterCount": 1,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1826.4,
+      "error": null
+    },
+    {
+      "sha": "b2078c2d0a944119f9c854bf0f4769bd6d148f3a",
+      "date": "2026-11-12",
+      "subject": "fix(server): service launcher keeps a T3 home that ends in a space (#35958)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/serviceLauncher.ts"
+      ],
+      "addedLines": 2,
+      "deletedLines": 2,
+      "procsCompared": 72,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "status"
+      ],
+      "auditBeforeCount": 1,
+      "auditAfterCount": 1,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1120.81,
+      "error": null
+    },
+    {
+      "sha": "0b127678b125520080eaef5ddc4f53b311430b3b",
+      "date": "2026-11-12",
+      "subject": "fix(server): ACP threads accept a model change after their session detaches (#35951)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/orchestration-v2/ProviderSwitchService.ts"
+      ],
+      "addedLines": 8,
+      "deletedLines": 5,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 627.12,
+      "error": null
+    },
+    {
+      "sha": "ff1eead6f411e02a23288236ad7b16d72ff8b147",
+      "date": "2026-11-12",
+      "subject": "fix(web): zoom shortcuts work while a desktop browser page has focus (#35947)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/desktop/src/preview/Manager.ts",
+        "apps/web/src/components/ReopenClosedViewShortcut.tsx",
+        "apps/web/src/components/preview/PreviewView.tsx"
+      ],
+      "addedLines": 10,
+      "deletedLines": 1,
+      "procsCompared": 146,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1973.92,
+      "error": null
+    },
+    {
+      "sha": "ec918277f0a72b1e0c74a55f75f8a68e93405250",
+      "date": "2026-11-12",
+      "subject": "fix(server): unchanged-worktree cleanup waits for the thread to settle or archive (#35941)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/storageCleanup.ts"
+      ],
+      "addedLines": 17,
+      "deletedLines": 8,
+      "procsCompared": 34,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1086.36,
+      "error": null
+    },
+    {
+      "sha": "67d91a0390d0cc189b783187a081d792fe3a731f",
+      "date": "2026-11-12",
+      "subject": "fix(server): preview_navigate returns the committed page when load is slow (#26127)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/preview/ServerBrowser.ts"
+      ],
+      "addedLines": 38,
+      "deletedLines": 16,
+      "procsCompared": 102,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1340.66,
+      "error": null
+    },
+    {
+      "sha": "0c4b1d8f277db542ac0142699748e42b80540814",
+      "date": "2026-11-12",
+      "subject": "fix(server): new turns wait for overlapping checkpoint file restores (#23671)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/server/src/orchestration-v2/CheckpointRollbackService.ts",
+        "apps/server/src/orchestration-v2/ProviderTurnStartService.ts",
+        "apps/server/src/workspace/workspaceLease.ts"
+      ],
+      "addedLines": 122,
+      "deletedLines": 7,
+      "procsCompared": 9,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1078.2,
+      "error": null
+    },
+    {
+      "sha": "97cfc07759fed2a67edef22de4370ed74ff40030",
+      "date": "2026-11-12",
+      "subject": "fix(preview): remote viewers recover from stalled first captures (#25381)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "apps/mobile/src/features/browser/PreviewStreamWebView.tsx",
+        "apps/server/src/preview/ServerBrowser.ts"
+      ],
+      "addedLines": 17,
+      "deletedLines": 5,
+      "procsCompared": 104,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1813.48,
+      "error": null
+    },
+    {
+      "sha": "0a333a69e781be3208224006d344a5fb39355e76",
+      "date": "2026-11-12",
+      "subject": "fix(server): Codex shadow home shares the instance environment CODEX_HOME (#35912)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "apps/server/src/provider/Drivers/CodexDriver.ts",
+        "apps/server/src/provider/Drivers/codexUsage.ts"
+      ],
+      "addedLines": 6,
+      "deletedLines": 9,
+      "procsCompared": 17,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1018.94,
+      "error": null
+    },
+    {
+      "sha": "b62e80e0a3fa9ab09d8373a49b3f6fb0df88dff0",
+      "date": "2026-11-12",
+      "subject": "fix(web): copying an alert callout keeps its alert Markdown (#35932)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "apps/web/src/components/ChatMarkdown.tsx",
+        "apps/web/src/markdown-clipboard.ts"
+      ],
+      "addedLines": 37,
+      "deletedLines": 6,
+      "procsCompared": 55,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 1,
+      "auditAfterCount": 1,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1585.24,
+      "error": null
+    },
+    {
+      "sha": "bedc8658c313f4b870d826598b766408f9216ee6",
+      "date": "2026-11-12",
+      "subject": "fix(mobile): Files search no longer carries into another workspace (#35902)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/mobile/src/components/ui/AppBar.tsx",
+        "apps/mobile/src/features/files/thread-file-navigator-pane.tsx",
+        "apps/mobile/vite.config.ts"
+      ],
+      "addedLines": 25,
+      "deletedLines": 6,
+      "procsCompared": 3,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 887.43,
+      "error": null
+    },
+    {
+      "sha": "004f7a768f3f6bba8a4c435b076b7c826448d7ae",
+      "date": "2026-11-12",
+      "subject": "fix(server): interrupted SSH device bootstrap no longer leaks its forward (#35928)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/device/SshDeviceHost.ts"
+      ],
+      "addedLines": 12,
+      "deletedLines": 4,
+      "procsCompared": 15,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 1,
+      "auditAfterCount": 1,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 894.24,
+      "error": null
+    },
+    {
+      "sha": "ed5afae1792f5ef437b1970f98a8cb1046f63396",
+      "date": "2026-11-12",
+      "subject": "fix(acp): v2 tool updates clear nulled fields and replace raw input (#35869)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "packages/effect-acp/src/client.ts",
+        "packages/provider-acp/src/server/runtimeModel.ts",
+        "packages/shared/src/toolActivity.ts"
+      ],
+      "addedLines": 38,
+      "deletedLines": 10,
+      "procsCompared": 102,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1734.34,
+      "error": null
+    },
+    {
+      "sha": "5f7bfe565d25c7ef59e47486006598f186a6abdf",
+      "date": "2026-11-12",
+      "subject": "fix(azure-devops): TF400733 throttling fails diffs as rate-limited (#35929)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "packages/source-control-azure-devops/src/server/AzureDevOpsCli.ts"
+      ],
+      "addedLines": 2,
+      "deletedLines": 0,
+      "procsCompared": 26,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 853.72,
+      "error": null
+    },
+    {
+      "sha": "2e0bd97e86c700a59c9b5c35ea1b8bb85414161b",
+      "date": "2026-11-12",
+      "subject": "fix(server): Force stop no longer tears down a queued follow-up that started during cleanup (#31038)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/server/src/orchestration-v2/ProviderSessionManager.ts",
+        "apps/server/src/orchestration-v2/ThreadManagementService.ts",
+        "packages/contracts/src/orchestrationV2.ts"
+      ],
+      "addedLines": 102,
+      "deletedLines": 46,
+      "procsCompared": 142,
+      "divergedProcs": 4,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 6,
+      "auditAfterCount": 6,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2541.64,
+      "error": null
+    },
+    {
+      "sha": "75560474189031f3f5553aee56386230fdaeff36",
+      "date": "2026-11-12",
+      "subject": "fix(web): copying an image with a spaced path keeps it an image (#35914)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/web/src/components/chat/ChatMarkdownMedia.tsx"
+      ],
+      "addedLines": 13,
+      "deletedLines": 1,
+      "procsCompared": 8,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 857.44,
+      "error": null
+    },
+    {
+      "sha": "274474dd19b459b339628b5c427b12c6664d2cb3",
+      "date": "2026-11-12",
+      "subject": "fix(server): refresh sync status after agent merges (#35919)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "apps/server/src/git/GitWorkflowService.ts",
+        "apps/server/src/vcs/VcsStatusBroadcaster.ts"
+      ],
+      "addedLines": 54,
+      "deletedLines": 2,
+      "procsCompared": 47,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1109.74,
+      "error": null
+    },
+    {
+      "sha": "afff0d3efe6f9ad22df9aebb3acb07bb144b49cd",
+      "date": "2026-11-12",
+      "subject": "fix(clients): answer history no longer shows provider context from review comments (#35897)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "packages/client-runtime/src/work-log/userInput.ts",
+        "packages/shared/src/composerContextReferences.ts"
+      ],
+      "addedLines": 30,
+      "deletedLines": 1,
+      "procsCompared": 32,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 962.41,
+      "error": null
+    },
+    {
+      "sha": "f39d38bcc10ae3a31169ebd34a3d1664d491e716",
+      "date": "2026-11-12",
+      "subject": "fix(server): Codex question answers keep their native question id (#35886)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts"
+      ],
+      "addedLines": 15,
+      "deletedLines": 11,
+      "procsCompared": 63,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1483.52,
+      "error": null
+    },
+    {
+      "sha": "be03b93bac9b5f21ee1210e6e6f9faf5a551361a",
+      "date": "2026-11-12",
+      "subject": "fix(desktop): one preview viewer or recording stopping no longer freezes the others (#31051)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "apps/desktop/src/preview/CdpRelay.ts",
+        "apps/desktop/src/preview/DesktopBrowserHost.ts"
+      ],
+      "addedLines": 59,
+      "deletedLines": 15,
+      "procsCompared": 33,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1010.89,
+      "error": null
+    },
+    {
+      "sha": "6bc3726eb3ba9775dd912a5d76eaab234a64be24",
+      "date": "2026-11-12",
+      "subject": "fix(ssh): a slow reconnect no longer replaces a healthy port forward (#35874)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "packages/ssh/src/tunnel.ts"
+      ],
+      "addedLines": 4,
+      "deletedLines": 1,
+      "procsCompared": 37,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 998.53,
+      "error": null
+    },
+    {
+      "sha": "e726a0898a53b8bf3a119357b8d5e34a45392580",
+      "date": "2026-11-12",
+      "subject": "fix(opencode): /goal clear with no goal set finishes as a no-op (#35893)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "packages/provider-opencode/src/server/v2/adapter.ts"
+      ],
+      "addedLines": 10,
+      "deletedLines": 3,
+      "procsCompared": 44,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1306.75,
+      "error": null
+    },
+    {
+      "sha": "6f108e8556194e135a714604f4c37f2a99c271c7",
+      "date": "2026-11-12",
+      "subject": "fix(codex): accept hook event names newer than the pinned protocol (#35885)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "packages/effect-codex-app-server/scripts/generate.ts",
+        "packages/effect-codex-app-server/src/_generated/schema.gen.ts"
+      ],
+      "addedLines": 22,
+      "deletedLines": 135,
+      "procsCompared": 24,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 4107.38,
+      "error": null
+    },
+    {
+      "sha": "025942d76a53c739fa58e4e90a552c55606551f3",
+      "date": "2026-11-12",
+      "subject": "fix(desktop): an unreadable settings file is no longer overwritten by a bounds save (#35890)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/desktop/src/settings/DesktopAppSettings.ts"
+      ],
+      "addedLines": 39,
+      "deletedLines": 13,
+      "procsCompared": 22,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 770.58,
+      "error": null
+    },
+    {
+      "sha": "8a38c637069ff8c70f925dfc52220363f482944d",
+      "date": "2026-11-12",
+      "subject": "fix(web): thread navigation shortcuts work from the terminal and macOS composer (#26433)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/web/src/components/ComposerPromptEditorTiptap.tsx",
+        "apps/web/src/components/ThreadTerminalDrawer.tsx",
+        "apps/web/src/keybindings.ts"
+      ],
+      "addedLines": 31,
+      "deletedLines": 2,
+      "procsCompared": 76,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1733.49,
+      "error": null
+    },
+    {
+      "sha": "496856d8d7dadbc0e947b7d80ae40af1042c84fc",
+      "date": "2026-11-12",
+      "subject": "fix(server): migration 64 skips thread payloads that are not valid JSON (#35884)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/persistence/Migrations/064_CanonicalizeThreadPullRequestLinks.ts"
+      ],
+      "addedLines": 2,
+      "deletedLines": 0,
+      "procsCompared": 1,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 687.88,
+      "error": null
+    },
+    {
+      "sha": "b23f94e4a1684ba28b12357d6eeb756faefc5500",
+      "date": "2026-11-13",
+      "subject": "fix(server): preview resize and status report the real size of desktop tabs (#32854)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "apps/server/src/preview/ServerBrowser.ts",
+        "packages/contracts/src/previewAutomation.ts"
+      ],
+      "addedLines": 78,
+      "deletedLines": 11,
+      "procsCompared": 120,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1761.43,
+      "error": null
+    },
+    {
+      "sha": "1e96606cb26b381a08dab4981d13e832b3573b11",
+      "date": "2026-11-12",
+      "subject": "fix(client-runtime): reopened files show host edits instead of the first read (#29409)",
+      "commitClass": "bugfix",
+      "filesChanged": 4,
+      "changedFiles": [
+        "apps/web/src/state/revisionedQuery.ts",
+        "packages/client-runtime/src/state/assets.ts",
+        "packages/client-runtime/src/state/filesystem.ts",
+        "packages/client-runtime/src/state/runtime.ts"
+      ],
+      "addedLines": 63,
+      "deletedLines": 35,
+      "procsCompared": 55,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1186.86,
+      "error": null
+    },
+    {
+      "sha": "8a227eba4ea18917ebf56a5c4cece947424e7ee7",
+      "date": "2026-11-12",
+      "subject": "fix(terminal): show recovery guidance when a project folder is missing (#35849)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "packages/contracts/src/terminal.ts"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 11,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 700.26,
+      "error": null
+    },
+    {
+      "sha": "b1bc5ce20f33442daa194002f338fcf52f4dbb62",
+      "date": "2026-11-12",
+      "subject": "fix(server): linking says why each address failed discovery (#30884)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/peer/PeerLinks.ts"
+      ],
+      "addedLines": 58,
+      "deletedLines": 43,
+      "procsCompared": 22,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 782.01,
+      "error": null
+    },
+    {
+      "sha": "5e18314b88369981fb6cde7ebc51c0c76ff31d2d",
+      "date": "2026-11-12",
+      "subject": "fix(forgejo): fast-forward-only repositories can merge pull requests (#32738)",
+      "commitClass": "bugfix",
+      "filesChanged": 8,
+      "changedFiles": [
+        "apps/mobile/src/features/pull-requests/pullRequestActions.ts",
+        "apps/mobile/src/persistence/mobile-preferences.ts",
+        "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts",
+        "apps/web/src/uiStateStore.ts",
+        "packages/contracts/src/pullRequest.ts",
+        "packages/source-control-forgejo/src/server/ForgejoPullRequestProvider.ts",
+        "packages/source-control-forgejo/src/server/forgejoPullRequestJson.ts",
+        "packages/source-control-github/src/server/GitHubPullRequestApi.ts"
+      ],
+      "addedLines": 37,
+      "deletedLines": 20,
+      "procsCompared": 230,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 2389.24,
+      "error": null
+    },
+    {
+      "sha": "15cf8b122c64710a763c39a61fff4ce614529a02",
+      "date": "2026-11-12",
+      "subject": "fix(acp): root tool content replacements replace streamed output (#35862)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "packages/provider-acp/src/server/adapter.ts"
+      ],
+      "addedLines": 38,
+      "deletedLines": 19,
+      "procsCompared": 52,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1312.67,
+      "error": null
+    },
+    {
+      "sha": "c967d98cea57c6a2245c29115086b42ba5d0f60d",
+      "date": "2026-11-12",
+      "subject": "fix(acp): linked terminal output no longer reopens a completed tool call (#35844)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "packages/provider-acp/src/server/adapter.ts"
+      ],
+      "addedLines": 6,
+      "deletedLines": 5,
+      "procsCompared": 52,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1324.24,
+      "error": null
+    },
+    {
+      "sha": "87a772a3c6afc8780f1b85b40599278f70c739a5",
+      "date": "2026-11-12",
+      "subject": "fix(web): opening a thread on a touch tablet no longer focuses the composer (#29496)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/web/src/components/ChatView.tsx"
+      ],
+      "addedLines": 16,
+      "deletedLines": 3,
+      "procsCompared": 24,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1137.35,
+      "error": null
+    },
+    {
+      "sha": "1c44b29395e23bd1eb3a437443893b777b0e0a6d",
+      "date": "2026-11-12",
+      "subject": "fix(server): migrate-dev-db refuses unimported legacy threads (#23191)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/scripts/migrate-dev-db.ts"
+      ],
+      "addedLines": 79,
+      "deletedLines": 37,
+      "procsCompared": 23,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 733.73,
+      "error": null
+    },
+    {
+      "sha": "a000973ccb852ad4ab63aaf16b5bf7b226ac9eb2",
+      "date": "2026-11-12",
+      "subject": "fix(server): storage cleanup treats symlinked spellings of a worktree as one checkout (#25735)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/storageCleanup.ts"
+      ],
+      "addedLines": 72,
+      "deletedLines": 39,
+      "procsCompared": 34,
+      "divergedProcs": 3,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1329.59,
+      "error": null
+    },
+    {
+      "sha": "d7a0b5371fda4e5a3e4c02c3e6eceec3c594b5eb",
+      "date": "2026-11-13",
+      "subject": "fix(web,mobile): triage follows the draft when you switch machines (#33782)",
+      "commitClass": "bugfix",
+      "filesChanged": 7,
+      "changedFiles": [
+        "apps/mobile/src/features/threads/new-task-flow-provider.tsx",
+        "apps/mobile/src/features/triage/usePrepareTriage.ts",
+        "apps/mobile/src/features/triage/useStartTriage.ts",
+        "apps/web/src/components/chat/DraftHeroHeadline.tsx",
+        "apps/web/src/components/chat/useDraftEnvironmentRouting.ts",
+        "apps/web/src/hooks/useStartTriage.ts",
+        "packages/shared/src/triagePrompt.ts"
+      ],
+      "addedLines": 145,
+      "deletedLines": 30,
+      "procsCompared": 37,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1519.48,
+      "error": null
+    },
+    {
+      "sha": "d6fc871b5875df01c1e4cc7c2c6cac5d5cb6e246",
+      "date": "2026-11-13",
+      "subject": "fix(desktop): update browser tab titles without navigation (#29452)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/web/src/components/preview/usePreviewBridge.ts"
+      ],
+      "addedLines": 12,
+      "deletedLines": 3,
+      "procsCompared": 7,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "returnValue"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 767.57,
+      "error": null
+    },
+    {
+      "sha": "e079ad9a85946fb1a7ac32df99b1d951fe7777e5",
+      "date": "2026-11-13",
+      "subject": "fix(desktop): clicking inside the in-app browser closes open host menus (#23141)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/desktop/src/preview/GuestProtocol.ts",
+        "apps/desktop/src/preview/PickPreload.ts",
+        "apps/web/src/browser/HostedBrowserWebview.tsx"
+      ],
+      "addedLines": 17,
+      "deletedLines": 1,
+      "procsCompared": 72,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "status"
+      ],
+      "auditBeforeCount": 1,
+      "auditAfterCount": 1,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1664.89,
+      "error": null
+    },
+    {
+      "sha": "f999dc1018d987a8c73895f17b3c1275c592ea31",
+      "date": "2026-11-12",
+      "subject": "fix(web): preserve single tildes in sent user messages (#35859)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/web/src/components/chat/TimelineUserMessageRow.tsx",
+        "packages/shared/src/markdownPipeline.ts",
+        "packages/shared/src/threadFindText.ts"
+      ],
+      "addedLines": 16,
+      "deletedLines": 2,
+      "procsCompared": 40,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1210.3,
+      "error": null
+    },
+    {
+      "sha": "d20d535e32ca1d77f25b6562167aabb5af25bfbe",
+      "date": "2026-11-12",
+      "subject": "fix(server): show self-resumed Claude subagents as running (#23831)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts"
+      ],
+      "addedLines": 30,
+      "deletedLines": 19,
+      "procsCompared": 192,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 1,
+      "auditAfterCount": 1,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1946.81,
+      "error": null
+    },
+    {
+      "sha": "8b23382191ba7c7db69978d6a310a4244c566741",
+      "date": "2026-11-12",
+      "subject": "fix(kiro): compaction is refused when Kiro does not advertise _kiro/session/compact (#35866)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "packages/provider-acp/src/server/adapter.ts",
+        "packages/provider-kiro/src/server/adapter.ts",
+        "packages/provider-kiro/src/server/status.ts"
+      ],
+      "addedLines": 53,
+      "deletedLines": 29,
+      "procsCompared": 84,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1554.45,
+      "error": null
+    },
+    {
+      "sha": "ed2a319814c7e506fdf4645f6f84d206133e95c7",
+      "date": "2026-11-12",
+      "subject": "fix(web): arrow and page keys scroll the conversation again after a click or F6 (#27209)",
+      "commitClass": "bugfix",
+      "filesChanged": 3,
+      "changedFiles": [
+        "apps/web/src/components/ChatView.logic.ts",
+        "apps/web/src/components/chat/MessagesTimeline.tsx",
+        "apps/web/src/lib/workspaceFocus.ts"
+      ],
+      "addedLines": 28,
+      "deletedLines": 14,
+      "procsCompared": 114,
+      "divergedProcs": 2,
+      "diverged": true,
+      "divergenceKinds": [
+        "postState",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1364.42,
+      "error": null
+    },
+    {
+      "sha": "edd6fc3489353a768ea76b6d5b228ecbcb593f49",
+      "date": "2026-11-12",
+      "subject": "fix(server): ACP streamed chunks compare message ids exactly (#35836)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "packages/provider-acp/src/server/adapter.ts"
+      ],
+      "addedLines": 1,
+      "deletedLines": 1,
+      "procsCompared": 52,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 1166.49,
+      "error": null
+    },
+    {
+      "sha": "36371de9106921ac61c0a3a41d13f4f985518d41",
+      "date": "2026-11-12",
+      "subject": "fix(shared): read MCP event streams whatever the case of the content type (#35815)",
+      "commitClass": "bugfix",
+      "filesChanged": 1,
+      "changedFiles": [
+        "packages/shared/src/mcpResponsePayloads.ts"
+      ],
+      "addedLines": 2,
+      "deletedLines": 2,
+      "procsCompared": 2,
+      "divergedProcs": 1,
+      "diverged": true,
+      "divergenceKinds": [
+        "effects",
+        "returnValue",
+        "status"
+      ],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 527.29,
+      "error": null
+    },
+    {
+      "sha": "2755a951a18b7b1725cf165718d014c3b7261245",
+      "date": "2026-11-12",
+      "subject": "fix(web): \"Try again\" recovers from a failed page chunk load (#35806)",
+      "commitClass": "bugfix",
+      "filesChanged": 2,
+      "changedFiles": [
+        "apps/web/src/lib/chunkReloadGuard.ts",
+        "apps/web/src/routes/__root.tsx"
+      ],
+      "addedLines": 21,
+      "deletedLines": 1,
+      "procsCompared": 2,
+      "divergedProcs": 0,
+      "diverged": false,
+      "divergenceKinds": [],
+      "auditBeforeCount": 0,
+      "auditAfterCount": 0,
+      "auditResolvedCount": 0,
+      "auditAddedCount": 0,
+      "durationMs": 620.56,
+      "error": null
+    }
+  ]
+}

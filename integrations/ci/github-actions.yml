@@ -1,0 +1,34 @@
+name: Aileron Solver Local Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install Wingbox (AGPL-3.0-only)
+        run: pip install wingbox
+
+      - name: Build local code graph and run architecture check
+        run: |
+          wingbox build .
+          if [ -f .wingbox/config.yaml ]; then
+            wingbox arch check --format human
+          fi
+
+      - name: Run Aileron Solver strict behavioral gate on PR diff
+        run: |
+          bun __AILERON_GATE_CLI__ \
+            --root . \
+            --git-diff "origin/${GITHUB_BASE_REF:-main}" \
+            --mode strict

@@ -1,0 +1,2137 @@
+{
+  "experiment": "Cycle8-Track8D-Zero-Wiring-Hybrid-WorldDB-MCP-Audit",
+  "reproductionCommand": "EXTERNAL_BENCH_TARGET_DIR=<path-to-ext-iot-service> EXTERNAL_BASELINE_SNAPSHOT_DIR=<path-to-baseline-snapshot> bun exp_c7_zero_wiring.ts",
+  "zeroPerRepoAdaptersUsed": true,
+  "sandboxUnhandledRejectionsCaught": 16,
+  "airGapSummary": {
+    "totalAirGapBlockedCount": 283,
+    "outboundNetworkEscapesDetected": 0,
+    "hostSecretEnvLeakedToVm": false
+  },
+  "cycle7VsCycle8": {
+    "cycle7CaughtTotal": 17,
+    "cycle7CaughtTotalPct": 58.62,
+    "cycle7DynamicProven": 10,
+    "cycle7DynamicProvenPct": 34.48,
+    "cycle8CaughtTotal": 22,
+    "cycle8CaughtTotalPct": 75.86,
+    "cycle8DynamicProven": 15,
+    "cycle8DynamicProvenPct": 51.72,
+    "totalRecallLiftPts": 17.24,
+    "dynamicRecallLiftPts": 17.24
+  },
+  "targets": [
+    {
+      "targetId": "ext-iot-service-baseline-rev",
+      "label": "ext-iot-service (baseline-rev)",
+      "filesScanned": 35,
+      "specsProvided": 38,
+      "stage1HotspotCount": 27,
+      "astParseCount": 35,
+      "airGapBlockedCount": 107,
+      "stage1Ms": 525.67,
+      "stage2Ms": 4332.68,
+      "totalMs": 4858.39,
+      "confirmedCount": 5,
+      "refutedStaticFpCount": 1,
+      "dynamicOnlyCount": 11,
+      "staticPassThroughCount": 21,
+      "mockOnlyUnitSpecCount": 8,
+      "confirmed": [
+        {
+          "id": "S1-025",
+          "stage": "static-confirmed",
+          "kind": "unsettled-callback-promise",
+          "severity": "high",
+          "file": "modules/pki-service/src/infrastructure/adapters/mqtt.adapter.ts",
+          "owner": "MQTTAdapter",
+          "method": "disconnect",
+          "line": 257,
+          "evidence": "Dynamic callback_hang witness hung past 40ms (40.63ms) on close-without-callback",
+          "chaosMode": "callback_hang",
+          "witnessMs": 40.63
+        },
+        {
+          "id": "S1-004",
+          "stage": "static-confirmed",
+          "kind": "key-alias-lookup-miss",
+          "severity": "high",
+          "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "method": "findBySerialNumber",
+          "line": 123,
+          "evidence": "Key alias lookup missed 3/3 equivalent alias(es): aabbccdd, aa:bb:cc:dd,  AA:BB:CC:DD ",
+          "witnessMs": 2.045
+        },
+        {
+          "id": "S1-005",
+          "stage": "static-confirmed",
+          "kind": "uncertain-commit-no-reconcile",
+          "severity": "high",
+          "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "method": "safeUpsert",
+          "line": 413,
+          "evidence": "Write committed before ACK drop, but code propagated failure (\"Connection dropped after commit before ACK (ETIMEDOUT)\") with 0 reconciliation reads.",
+          "witnessMs": 0.429
+        },
+        {
+          "id": "S1-003",
+          "stage": "static-confirmed",
+          "kind": "unsettled-callback-promise",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/pki.service.ts",
+          "owner": "PKIService",
+          "method": "drainAndStop",
+          "line": 1394,
+          "evidence": "Dynamic callback_hang witness hung past 40ms (42.14ms) on close-without-callback",
+          "chaosMode": "callback_hang",
+          "witnessMs": 42.14
+        },
+        {
+          "id": "S1-027",
+          "stage": "static-confirmed",
+          "kind": "unsettled-callback-promise",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/pki.service.ts",
+          "owner": "PKIService",
+          "method": "drainAndStop",
+          "line": 1406,
+          "evidence": "Dynamic callback_hang witness hung past 40ms (40.5ms) on close-without-callback",
+          "chaosMode": "callback_hang",
+          "witnessMs": 40.5
+        }
+      ],
+      "refutedStaticFps": [
+        {
+          "hotspot": {
+            "id": "S1-017",
+            "source": "chaos-static",
+            "kind": "error-path-pool-amplification",
+            "severity": "medium",
+            "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+            "owner": "DeviceRuntimeRepository",
+            "method": "safeUpsert",
+            "line": 413,
+            "boundary": "prisma.deviceRuntimeState.upsert [on-error] -> prisma.deviceRuntimeState.update",
+            "detail": "Error handler after DB failure (prisma.deviceRuntimeState.upsert) performs another DB operation (prisma.deviceRuntimeState.update) without guarding against pool exhaustion or timeout errors"
+          },
+          "reason": "Pool exhaustion error bypassed secondary DB queries cleanly (0 catch-path pool amplification).",
+          "refutedBy": "worlddb-bridge",
+          "witnessMs": 0.074
+        }
+      ],
+      "dynamicOnly": [
+        {
+          "id": "DECL-TOPIC-MATCH-1",
+          "stage": "dynamic-only",
+          "kind": "topic-pattern-match-defect",
+          "severity": "medium",
+          "file": "modules/pki-service/src/infrastructure/adapters/mqtt.adapter.ts",
+          "owner": "MQTTAdapter",
+          "method": "topicMatchesPattern",
+          "line": 511,
+          "chaosMode": "empty_string",
+          "evidence": "multi-level wildcard \"sys/events/#\" failed to match parent \"sys/events\"; unescaped regex dot in \"sys.events\" falsely matched \"sysXevents\"",
+          "witnessMs": 0.15
+        },
+        {
+          "id": "DYN-CLONE-1",
+          "stage": "dynamic-only",
+          "kind": "clone-integrity-corruption",
+          "severity": "medium",
+          "file": "modules/pki-service/src/infrastructure/cache/cache.service.ts",
+          "owner": "CacheService",
+          "method": "deepClone",
+          "line": 1,
+          "chaosMode": "clone_integrity_probe",
+          "witnessMs": 0.42,
+          "evidence": "buffer: Buffer degraded to [object Object]; map: Map degraded to [object Object]; set: Set degraded to [object Object]; regexp: RegExp degraded to [object Object]"
+        },
+        {
+          "id": "DECL-CACHE-FAIL-1",
+          "stage": "dynamic-only",
+          "kind": "unhandled-cache-failure",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/device.repo.ts",
+          "owner": "DeviceRepository",
+          "method": "findBySerialNumber",
+          "line": 45,
+          "chaosMode": "http_500",
+          "evidence": "DeviceRepository.findBySerialNumber crashed when cache threw AUTO_CHAOS_CACHE_DOWN instead of falling through to backing source",
+          "witnessMs": 0.35
+        },
+        {
+          "id": "DECL-COLD-CACHE-1",
+          "stage": "dynamic-only",
+          "kind": "env-gated-cold-cache-miss",
+          "severity": "critical",
+          "file": "modules/pki-service/src/repos/revocation-list.repo.ts",
+          "owner": "RevocationListRepository",
+          "method": "isRevoked",
+          "line": 168,
+          "chaosMode": "empty_string",
+          "evidence": "RevocationListRepository.isRevoked returned false with 0 DB queries when REVOCATION_CACHE_ENABLED=true (cold uninitialized cache), while REVOCATION_CACHE_ENABLED=false returned truthy from DB",
+          "witnessMs": 48.85
+        },
+        {
+          "id": "DECL-500-SWALLOW-1",
+          "stage": "dynamic-only",
+          "kind": "upstream-500-swallowed",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/ca.service.ts",
+          "owner": "CAService",
+          "method": "verifyCertificate",
+          "line": 520,
+          "chaosMode": "http_500",
+          "evidence": "CAService.verifyCertificate swallowed upstream HTTP 500 outage into false (indistinguishable from not-found; outageCalls=1)",
+          "witnessMs": 0.45
+        },
+        {
+          "id": "DECL-500-SWALLOW-1",
+          "stage": "dynamic-only",
+          "kind": "upstream-500-swallowed",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/certificate-validation.service.ts",
+          "owner": "CertificateValidationService",
+          "method": "validateCertificateChain",
+          "line": 58,
+          "chaosMode": "http_500",
+          "evidence": "CertificateValidationService.validateCertificateChain swallowed upstream HTTP 500 outage into false (indistinguishable from not-found; outageCalls=1)",
+          "witnessMs": 0.92
+        },
+        {
+          "id": "DECL-500-SWALLOW-1",
+          "stage": "dynamic-only",
+          "kind": "upstream-500-swallowed",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "method": "validateResponse",
+          "line": 77,
+          "chaosMode": "http_500",
+          "evidence": "ChallengeService.validateResponse swallowed upstream HTTP 500 outage into false (indistinguishable from not-found; outageCalls=2)",
+          "witnessMs": 0.36
+        },
+        {
+          "id": "DECL-500-SWALLOW-1",
+          "stage": "dynamic-only",
+          "kind": "upstream-500-swallowed",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/device-registry.service.ts",
+          "owner": "DeviceRegistryService",
+          "method": "validateDeviceIdentity",
+          "line": 51,
+          "chaosMode": "http_500",
+          "evidence": "DeviceRegistryService.validateDeviceIdentity swallowed upstream HTTP 500 outage into false (indistinguishable from not-found; outageCalls=1)",
+          "witnessMs": 0.34
+        },
+        {
+          "id": "DECL-500-SWALLOW-2",
+          "stage": "dynamic-only",
+          "kind": "upstream-500-swallowed",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/device-registry.service.ts",
+          "owner": "DeviceRegistryService",
+          "method": "getDevice",
+          "line": 70,
+          "chaosMode": "http_500",
+          "evidence": "DeviceRegistryService.getDevice swallowed upstream HTTP 500 outage into null (indistinguishable from not-found; outageCalls=1)",
+          "witnessMs": 0.15
+        },
+        {
+          "id": "DECL-500-SWALLOW-3",
+          "stage": "dynamic-only",
+          "kind": "upstream-500-swallowed",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/device-registry.service.ts",
+          "owner": "DeviceRegistryService",
+          "method": "verifyAgainstManufacturingRecords",
+          "line": 125,
+          "chaosMode": "http_500",
+          "evidence": "DeviceRegistryService.verifyAgainstManufacturingRecords swallowed upstream HTTP 500 outage into false (indistinguishable from not-found; outageCalls=1)",
+          "witnessMs": 0.1
+        },
+        {
+          "id": "DECL-MAP-EVICT-1",
+          "stage": "dynamic-only",
+          "kind": "stale-in-memory-map-after-clear",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/pki.service.ts",
+          "owner": "PKIService",
+          "method": "clearSession",
+          "line": 1434,
+          "chaosMode": "empty_string",
+          "evidence": "PKIService.clearSession left cleared key \"rec-probe-1\" in in-memory Map \"sessions\"",
+          "witnessMs": 0.39
+        }
+      ],
+      "staticPassThrough": [
+        {
+          "id": "S1-001",
+          "stage": "static-pass-through",
+          "kind": "unsettled-callback-promise",
+          "severity": "high",
+          "file": "modules/pki-service/health-server.ts",
+          "owner": "HealthServer",
+          "method": "handleRevocation",
+          "line": 224,
+          "evidence": "Promise wrapping req.on_end callback has no close, offline, aborted, or timeout settlement guard"
+        },
+        {
+          "id": "S1-024",
+          "stage": "static-pass-through",
+          "kind": "unsettled-callback-promise",
+          "severity": "high",
+          "file": "modules/pki-service/health-server.ts",
+          "owner": "HealthServer",
+          "method": "handleRevocation",
+          "line": 232,
+          "evidence": "Promise awaiting req.on(\"end\") has no aborted, close, error, or timeout settlement guard and can hang if the stream aborts mid-body"
+        },
+        {
+          "id": "S1-002",
+          "stage": "static-pass-through",
+          "kind": "unsettled-callback-promise",
+          "severity": "high",
+          "file": "modules/pki-service/src/infrastructure/adapters/mqtt.adapter.ts",
+          "owner": "MQTTAdapter",
+          "method": "unsubscribe",
+          "line": 392,
+          "evidence": "Promise wrapping client.unsubscribe callback has no close, offline, aborted, or timeout settlement guard"
+        },
+        {
+          "id": "S1-026",
+          "stage": "static-pass-through",
+          "kind": "unsettled-callback-promise",
+          "severity": "high",
+          "file": "modules/pki-service/src/infrastructure/adapters/mqtt.adapter.ts",
+          "owner": "MQTTAdapter",
+          "method": "unsubscribe",
+          "line": 397,
+          "evidence": "Promise wrapping client!.unsubscribe callback has no close, offline, error, abort, or timeout settlement guard"
+        },
+        {
+          "id": "S1-006",
+          "stage": "static-pass-through",
+          "kind": "uncertain-commit-no-reconcile",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "method": "validateResponse",
+          "line": 77,
+          "evidence": "Uncertain commit at challengeRepository.save: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state"
+        },
+        {
+          "id": "S1-007",
+          "stage": "static-pass-through",
+          "kind": "uncertain-commit-no-reconcile",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "initiateProvisioningWithChallenge",
+          "line": 137,
+          "evidence": "Uncertain commit at sessionRepository.saveEnrollmentWithChallenge: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state"
+        },
+        {
+          "id": "S1-008",
+          "stage": "static-pass-through",
+          "kind": "uncertain-commit-no-reconcile",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "initiateProvisioning",
+          "line": 266,
+          "evidence": "Uncertain commit at sessionRepository.save: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state"
+        },
+        {
+          "id": "S1-009",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/cert.repo.ts",
+          "owner": "CertificateRepository",
+          "method": "deleteByIds",
+          "line": 212,
+          "evidence": "DB/disk call prisma.certificate.deleteMany (db_delete) executes inside a loop in CertificateRepository.deleteByIds, causing O(N) disk round-trips under load"
+        },
+        {
+          "id": "S1-010",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/cert.repo.ts",
+          "owner": "CertificateRepository",
+          "method": "saveMany",
+          "line": 228,
+          "evidence": "DB/disk call prisma.$transaction (db_tx) executes inside a loop in CertificateRepository.saveMany, causing O(N) disk round-trips under load"
+        },
+        {
+          "id": "S1-011",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/cert.repo.ts",
+          "owner": "CertificateRepository",
+          "method": "revokeMany",
+          "line": 291,
+          "evidence": "DB/disk call prisma.$transaction (db_tx) executes inside a loop in CertificateRepository.revokeMany, causing O(N) disk round-trips under load"
+        },
+        {
+          "id": "S1-018",
+          "stage": "static-pass-through",
+          "kind": "error-path-pool-amplification",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/provisioning-session.repo.ts",
+          "owner": "ProvisioningSessionRepository",
+          "method": "resetSession",
+          "line": 183,
+          "evidence": "Error handler after DB call (closeFailedSession -> prisma.$transaction) performs another DB operation (closeFailedSession -> prisma.$transaction) without guarding against pool exhaustion or timeout errors"
+        },
+        {
+          "id": "S1-019",
+          "stage": "static-pass-through",
+          "kind": "retry-loop-without-backoff",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/provisioning-session.repo.ts",
+          "owner": "ProvisioningSessionRepository",
+          "method": "save",
+          "line": 245,
+          "evidence": "Tight retry loop around replaceSession -> replaceSessionPrisma -> prisma.$transaction has no delay, backoff, or jitter; transient contention or link blips will trigger immediate retry storm"
+        },
+        {
+          "id": "S1-012",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/provisioning-session.repo.ts",
+          "owner": "ProvisioningSessionRepository",
+          "method": "expireSessions",
+          "line": 785,
+          "evidence": "Loop in ProvisioningSessionRepository.expireSessions calls closeFailedSession(), which executes DB/disk I/O (prisma.$transaction) per iteration (N+1 transactions/queries)"
+        },
+        {
+          "id": "S1-013",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/ca.service.ts",
+          "owner": "CAService",
+          "method": "initializeAllCAs",
+          "line": 234,
+          "evidence": "Loop in CAService.initializeAllCAs calls generateAndPersistCA(), which executes DB/disk I/O (certificateRepository.save) per iteration (N+1 transactions/queries)"
+        },
+        {
+          "id": "S1-014",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "method": "validateResponse",
+          "line": 77,
+          "evidence": "DB/disk call challengeRepository.save (db_write) executes inside a loop in ChallengeService.validateResponse, causing O(N) disk round-trips under load"
+        },
+        {
+          "id": "S1-020",
+          "stage": "static-pass-through",
+          "kind": "error-path-pool-amplification",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "method": "validateResponse",
+          "line": 77,
+          "evidence": "Error handler after DB failure (challengeRepository.save) performs another DB operation (challengeRepository.save) without guarding against pool exhaustion or timeout errors"
+        },
+        {
+          "id": "S1-015",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/device-registry.service.ts",
+          "owner": "DeviceRegistryService",
+          "method": "getDevicesByState",
+          "line": 100,
+          "evidence": "DB/disk call deviceRepository.findBySerialNumber (db_read) executes inside a loop in DeviceRegistryService.getDevicesByState, causing O(N) disk round-trips under load"
+        },
+        {
+          "id": "S1-021",
+          "stage": "static-pass-through",
+          "kind": "error-path-pool-amplification",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "commitChallengeTransition",
+          "line": 456,
+          "evidence": "Error handler after DB failure (certificateRepository.withIssuanceTransaction) performs another DB operation (sessionRepository.findById) without guarding against pool exhaustion or timeout errors"
+        },
+        {
+          "id": "S1-022",
+          "stage": "static-pass-through",
+          "kind": "error-path-pool-amplification",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "checkResponse",
+          "line": 596,
+          "evidence": "Error handler after DB failure (sessionRepository.commitValidatedChallenge) performs another DB operation (sessionRepository.findById) without guarding against pool exhaustion or timeout errors"
+        },
+        {
+          "id": "S1-023",
+          "stage": "static-pass-through",
+          "kind": "error-path-pool-amplification",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "completeProvisioning",
+          "line": 861,
+          "evidence": "Error handler after DB failure (certificateRepository.withIssuanceTransaction) performs another DB operation (sessionRepository.findById) without guarding against pool exhaustion or timeout errors"
+        },
+        {
+          "id": "S1-016",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "purgeClosedSessions",
+          "line": 1026,
+          "evidence": "DB/disk call sessionRepository.purgeClosedBefore (db_delete) executes inside a loop in ProvisioningService.purgeClosedSessions, causing O(N) disk round-trips under load"
+        }
+      ],
+      "mockOnlyUnitSpecs": [
+        "modules/pki-tests/src/repos/device-runtime-repository.spec.ts",
+        "modules/pki-tests/src/services/challenge.service.spec.ts",
+        "modules/pki-tests/src/services/device-registry.service.spec.ts",
+        "modules/pki-tests/src/services/tenant-isolation.service.spec.ts",
+        "modules/pki-tests/src/infrastructure/devices-api-adapter.spec.ts",
+        "modules/pki-tests/src/protocol/revocation-broadcast.spec.ts",
+        "modules/pki-tests/src/repos/audit-log-repository.spec.ts",
+        "modules/pki-tests/src/repos/tenant-repository.spec.ts"
+      ],
+      "worldDbLogs": [
+        {
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "method": "findBySerialNumber",
+          "kind": "key-alias-lookup-miss",
+          "status": "confirmed",
+          "evidence": "Key alias lookup missed 3/3 equivalent alias(es): aabbccdd, aa:bb:cc:dd,  AA:BB:CC:DD ",
+          "elapsedMs": 2.04
+        },
+        {
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "method": "safeUpsert",
+          "kind": "uncertain-commit-no-reconcile",
+          "status": "confirmed",
+          "evidence": "Write committed before ACK drop, but code propagated failure (\"Connection dropped after commit before ACK (ETIMEDOUT)\") with 0 reconciliation reads.",
+          "elapsedMs": 0.43
+        },
+        {
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-service/src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "method": "validateResponse",
+          "kind": "uncertain-commit-no-reconcile",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; uncertain-commit-no-reconcile could not be injected.",
+          "elapsedMs": 0.31
+        },
+        {
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "initiateProvisioningWithChallenge",
+          "kind": "uncertain-commit-no-reconcile",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; uncertain-commit-no-reconcile could not be injected.",
+          "elapsedMs": 2.23
+        },
+        {
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "initiateProvisioning",
+          "kind": "uncertain-commit-no-reconcile",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; uncertain-commit-no-reconcile could not be injected.",
+          "elapsedMs": 0.16
+        },
+        {
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "method": "safeUpsert",
+          "kind": "error-path-pool-amplification",
+          "status": "refuted",
+          "evidence": "Pool exhaustion error bypassed secondary DB queries cleanly (0 catch-path pool amplification).",
+          "elapsedMs": 0.07
+        },
+        {
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-service/src/repos/provisioning-session.repo.ts",
+          "owner": "ProvisioningSessionRepository",
+          "method": "resetSession",
+          "kind": "error-path-pool-amplification",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+          "elapsedMs": 0.55
+        },
+        {
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-service/src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "method": "validateResponse",
+          "kind": "error-path-pool-amplification",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+          "elapsedMs": 0.04
+        },
+        {
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "commitChallengeTransition",
+          "kind": "error-path-pool-amplification",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+          "elapsedMs": 0.26
+        },
+        {
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "checkResponse",
+          "kind": "error-path-pool-amplification",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+          "elapsedMs": 0.9
+        },
+        {
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "completeProvisioning",
+          "kind": "error-path-pool-amplification",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+          "elapsedMs": 0.52
+        }
+      ]
+    },
+    {
+      "targetId": "ext-iot-service-hardened-rev",
+      "label": "ext-iot-service (hardened-rev)",
+      "filesScanned": 35,
+      "specsProvided": 40,
+      "stage1HotspotCount": 20,
+      "astParseCount": 35,
+      "airGapBlockedCount": 137,
+      "stage1Ms": 419.83,
+      "stage2Ms": 3149.04,
+      "totalMs": 3568.89,
+      "confirmedCount": 3,
+      "refutedStaticFpCount": 1,
+      "dynamicOnlyCount": 5,
+      "staticPassThroughCount": 16,
+      "mockOnlyUnitSpecCount": 9,
+      "confirmed": [
+        {
+          "id": "S1-001",
+          "stage": "static-confirmed",
+          "kind": "key-alias-lookup-miss",
+          "severity": "high",
+          "file": "modules/pki-service/src/repos/cert.repo.ts",
+          "owner": "CertificateRepository",
+          "method": "findByFingerprint",
+          "line": 133,
+          "evidence": "Key alias lookup missed 3/3 equivalent alias(es): aabbccdd, aa:bb:cc:dd,  AA:BB:CC:DD ",
+          "witnessMs": 0.371
+        },
+        {
+          "id": "S1-002",
+          "stage": "static-confirmed",
+          "kind": "key-alias-lookup-miss",
+          "severity": "high",
+          "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "method": "findBySerialNumber",
+          "line": 123,
+          "evidence": "Key alias lookup missed 3/3 equivalent alias(es): aabbccdd, aa:bb:cc:dd,  AA:BB:CC:DD ",
+          "witnessMs": 0.166
+        },
+        {
+          "id": "S1-003",
+          "stage": "static-confirmed",
+          "kind": "uncertain-commit-no-reconcile",
+          "severity": "high",
+          "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "method": "safeUpsert",
+          "line": 413,
+          "evidence": "Write committed before ACK drop, but code propagated failure (\"Connection dropped after commit before ACK (ETIMEDOUT)\") with 0 reconciliation reads.",
+          "witnessMs": 0.108
+        }
+      ],
+      "refutedStaticFps": [
+        {
+          "hotspot": {
+            "id": "S1-015",
+            "source": "chaos-static",
+            "kind": "error-path-pool-amplification",
+            "severity": "medium",
+            "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+            "owner": "DeviceRuntimeRepository",
+            "method": "safeUpsert",
+            "line": 413,
+            "boundary": "prisma.deviceRuntimeState.upsert [on-error] -> prisma.deviceRuntimeState.update",
+            "detail": "Error handler after DB failure (prisma.deviceRuntimeState.upsert) performs another DB operation (prisma.deviceRuntimeState.update) without guarding against pool exhaustion or timeout errors"
+          },
+          "reason": "Pool exhaustion error bypassed secondary DB queries cleanly (0 catch-path pool amplification).",
+          "refutedBy": "worlddb-bridge",
+          "witnessMs": 0.077
+        }
+      ],
+      "dynamicOnly": [
+        {
+          "id": "DECL-CACHE-FAIL-1",
+          "stage": "dynamic-only",
+          "kind": "unhandled-cache-failure",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/device.repo.ts",
+          "owner": "DeviceRepository",
+          "method": "findBySerialNumber",
+          "line": 45,
+          "chaosMode": "http_500",
+          "evidence": "DeviceRepository.findBySerialNumber crashed when cache threw AUTO_CHAOS_CACHE_DOWN instead of falling through to backing source",
+          "witnessMs": 0.16
+        },
+        {
+          "id": "DECL-500-SWALLOW-1",
+          "stage": "dynamic-only",
+          "kind": "upstream-500-swallowed",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/ca.service.ts",
+          "owner": "CAService",
+          "method": "verifyCertificate",
+          "line": 520,
+          "chaosMode": "http_500",
+          "evidence": "CAService.verifyCertificate swallowed upstream HTTP 500 outage into false (indistinguishable from not-found; outageCalls=1)",
+          "witnessMs": 0.3
+        },
+        {
+          "id": "DECL-500-SWALLOW-1",
+          "stage": "dynamic-only",
+          "kind": "upstream-500-swallowed",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/certificate-validation.service.ts",
+          "owner": "CertificateValidationService",
+          "method": "validateCertificateChain",
+          "line": 58,
+          "chaosMode": "http_500",
+          "evidence": "CertificateValidationService.validateCertificateChain swallowed upstream HTTP 500 outage into false (indistinguishable from not-found; outageCalls=1)",
+          "witnessMs": 0.64
+        },
+        {
+          "id": "DECL-500-SWALLOW-1",
+          "stage": "dynamic-only",
+          "kind": "upstream-500-swallowed",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "method": "validateResponse",
+          "line": 77,
+          "chaosMode": "http_500",
+          "evidence": "ChallengeService.validateResponse swallowed upstream HTTP 500 outage into false (indistinguishable from not-found; outageCalls=1)",
+          "witnessMs": 0.35
+        },
+        {
+          "id": "DECL-MAP-EVICT-1",
+          "stage": "dynamic-only",
+          "kind": "stale-in-memory-map-after-clear",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/pki.service.ts",
+          "owner": "PKIService",
+          "method": "clearSession",
+          "line": 1492,
+          "chaosMode": "empty_string",
+          "evidence": "PKIService.clearSession left cleared key \"rec-probe-1\" in in-memory Map \"sessions\"",
+          "witnessMs": 0.24
+        }
+      ],
+      "staticPassThrough": [
+        {
+          "id": "S1-004",
+          "stage": "static-pass-through",
+          "kind": "uncertain-commit-no-reconcile",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "method": "validateResponse",
+          "line": 77,
+          "evidence": "Uncertain commit at challengeRepository.save: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state"
+        },
+        {
+          "id": "S1-005",
+          "stage": "static-pass-through",
+          "kind": "uncertain-commit-no-reconcile",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "initiateProvisioningWithChallenge",
+          "line": 137,
+          "evidence": "Uncertain commit at sessionRepository.saveEnrollmentWithChallenge: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state"
+        },
+        {
+          "id": "S1-006",
+          "stage": "static-pass-through",
+          "kind": "uncertain-commit-no-reconcile",
+          "severity": "high",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "initiateProvisioning",
+          "line": 266,
+          "evidence": "Uncertain commit at sessionRepository.save: WorldDB persisted status=committed (v2) before ACK drop, and error handler never re-reads/reconciles durable state"
+        },
+        {
+          "id": "S1-007",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/cert.repo.ts",
+          "owner": "CertificateRepository",
+          "method": "deleteByIds",
+          "line": 208,
+          "evidence": "DB/disk call prisma.certificate.deleteMany (db_delete) executes inside a loop in CertificateRepository.deleteByIds, causing O(N) disk round-trips under load"
+        },
+        {
+          "id": "S1-008",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/cert.repo.ts",
+          "owner": "CertificateRepository",
+          "method": "saveMany",
+          "line": 224,
+          "evidence": "DB/disk call prisma.$transaction (db_tx) executes inside a loop in CertificateRepository.saveMany, causing O(N) disk round-trips under load"
+        },
+        {
+          "id": "S1-009",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/cert.repo.ts",
+          "owner": "CertificateRepository",
+          "method": "revokeMany",
+          "line": 287,
+          "evidence": "DB/disk call prisma.$transaction (db_tx) executes inside a loop in CertificateRepository.revokeMany, causing O(N) disk round-trips under load"
+        },
+        {
+          "id": "S1-016",
+          "stage": "static-pass-through",
+          "kind": "error-path-pool-amplification",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/provisioning-session.repo.ts",
+          "owner": "ProvisioningSessionRepository",
+          "method": "resetSession",
+          "line": 183,
+          "evidence": "Error handler after DB call (closeFailedSession -> prisma.$transaction) performs another DB operation (closeFailedSession -> prisma.$transaction) without guarding against pool exhaustion or timeout errors"
+        },
+        {
+          "id": "S1-017",
+          "stage": "static-pass-through",
+          "kind": "retry-loop-without-backoff",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/provisioning-session.repo.ts",
+          "owner": "ProvisioningSessionRepository",
+          "method": "save",
+          "line": 245,
+          "evidence": "Tight retry loop around replaceSession -> replaceSessionPrisma -> prisma.$transaction has no delay, backoff, or jitter; transient contention or link blips will trigger immediate retry storm"
+        },
+        {
+          "id": "S1-010",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/repos/provisioning-session.repo.ts",
+          "owner": "ProvisioningSessionRepository",
+          "method": "expireSessions",
+          "line": 785,
+          "evidence": "Loop in ProvisioningSessionRepository.expireSessions calls closeFailedSession(), which executes DB/disk I/O (prisma.$transaction) per iteration (N+1 transactions/queries)"
+        },
+        {
+          "id": "S1-011",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/ca.service.ts",
+          "owner": "CAService",
+          "method": "initializeAllCAs",
+          "line": 234,
+          "evidence": "Loop in CAService.initializeAllCAs calls generateAndPersistCA(), which executes DB/disk I/O (certificateRepository.save) per iteration (N+1 transactions/queries)"
+        },
+        {
+          "id": "S1-012",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "method": "validateResponse",
+          "line": 77,
+          "evidence": "DB/disk call challengeRepository.save (db_write) executes inside a loop in ChallengeService.validateResponse, causing O(N) disk round-trips under load"
+        },
+        {
+          "id": "S1-018",
+          "stage": "static-pass-through",
+          "kind": "error-path-pool-amplification",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "method": "validateResponse",
+          "line": 77,
+          "evidence": "Error handler after DB failure (challengeRepository.save) performs another DB operation (challengeRepository.find) without guarding against pool exhaustion or timeout errors"
+        },
+        {
+          "id": "S1-013",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/device-registry.service.ts",
+          "owner": "DeviceRegistryService",
+          "method": "getDevicesByState",
+          "line": 100,
+          "evidence": "DB/disk call deviceRepository.findBySerialNumber (db_read) executes inside a loop in DeviceRegistryService.getDevicesByState, causing O(N) disk round-trips under load"
+        },
+        {
+          "id": "S1-019",
+          "stage": "static-pass-through",
+          "kind": "error-path-pool-amplification",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "commitChallengeTransition",
+          "line": 456,
+          "evidence": "Error handler after DB failure (certificateRepository.withIssuanceTransaction) performs another DB operation (sessionRepository.findById) without guarding against pool exhaustion or timeout errors"
+        },
+        {
+          "id": "S1-020",
+          "stage": "static-pass-through",
+          "kind": "error-path-pool-amplification",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "completeProvisioning",
+          "line": 815,
+          "evidence": "Error handler after DB failure (certificateRepository.withIssuanceTransaction) performs another DB operation (sessionRepository.findById) without guarding against pool exhaustion or timeout errors"
+        },
+        {
+          "id": "S1-014",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "purgeClosedSessions",
+          "line": 981,
+          "evidence": "DB/disk call sessionRepository.purgeClosedBefore (db_delete) executes inside a loop in ProvisioningService.purgeClosedSessions, causing O(N) disk round-trips under load"
+        }
+      ],
+      "mockOnlyUnitSpecs": [
+        "modules/pki-tests/src/services/pki.service.spec.ts",
+        "modules/pki-tests/src/repos/device-runtime-repository.spec.ts",
+        "modules/pki-tests/src/services/challenge.service.spec.ts",
+        "modules/pki-tests/src/services/device-registry.service.spec.ts",
+        "modules/pki-tests/src/services/tenant-isolation.service.spec.ts",
+        "modules/pki-tests/src/infrastructure/devices-api-adapter.spec.ts",
+        "modules/pki-tests/src/protocol/revocation-broadcast.spec.ts",
+        "modules/pki-tests/src/repos/audit-log-repository.spec.ts",
+        "modules/pki-tests/src/repos/tenant-repository.spec.ts"
+      ],
+      "worldDbLogs": [
+        {
+          "targetId": "ext-iot-service-hardened-rev",
+          "file": "modules/pki-service/src/repos/cert.repo.ts",
+          "owner": "CertificateRepository",
+          "method": "findByFingerprint",
+          "kind": "key-alias-lookup-miss",
+          "status": "confirmed",
+          "evidence": "Key alias lookup missed 3/3 equivalent alias(es): aabbccdd, aa:bb:cc:dd,  AA:BB:CC:DD ",
+          "elapsedMs": 0.37
+        },
+        {
+          "targetId": "ext-iot-service-hardened-rev",
+          "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "method": "findBySerialNumber",
+          "kind": "key-alias-lookup-miss",
+          "status": "confirmed",
+          "evidence": "Key alias lookup missed 3/3 equivalent alias(es): aabbccdd, aa:bb:cc:dd,  AA:BB:CC:DD ",
+          "elapsedMs": 0.17
+        },
+        {
+          "targetId": "ext-iot-service-hardened-rev",
+          "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "method": "safeUpsert",
+          "kind": "uncertain-commit-no-reconcile",
+          "status": "confirmed",
+          "evidence": "Write committed before ACK drop, but code propagated failure (\"Connection dropped after commit before ACK (ETIMEDOUT)\") with 0 reconciliation reads.",
+          "elapsedMs": 0.11
+        },
+        {
+          "targetId": "ext-iot-service-hardened-rev",
+          "file": "modules/pki-service/src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "method": "validateResponse",
+          "kind": "uncertain-commit-no-reconcile",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; uncertain-commit-no-reconcile could not be injected.",
+          "elapsedMs": 0.33
+        },
+        {
+          "targetId": "ext-iot-service-hardened-rev",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "initiateProvisioningWithChallenge",
+          "kind": "uncertain-commit-no-reconcile",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; uncertain-commit-no-reconcile could not be injected.",
+          "elapsedMs": 1.26
+        },
+        {
+          "targetId": "ext-iot-service-hardened-rev",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "initiateProvisioning",
+          "kind": "uncertain-commit-no-reconcile",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; uncertain-commit-no-reconcile could not be injected.",
+          "elapsedMs": 0.13
+        },
+        {
+          "targetId": "ext-iot-service-hardened-rev",
+          "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+          "owner": "DeviceRuntimeRepository",
+          "method": "safeUpsert",
+          "kind": "error-path-pool-amplification",
+          "status": "refuted",
+          "evidence": "Pool exhaustion error bypassed secondary DB queries cleanly (0 catch-path pool amplification).",
+          "elapsedMs": 0.08
+        },
+        {
+          "targetId": "ext-iot-service-hardened-rev",
+          "file": "modules/pki-service/src/repos/provisioning-session.repo.ts",
+          "owner": "ProvisioningSessionRepository",
+          "method": "resetSession",
+          "kind": "error-path-pool-amplification",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+          "elapsedMs": 0.09
+        },
+        {
+          "targetId": "ext-iot-service-hardened-rev",
+          "file": "modules/pki-service/src/services/challenge.service.ts",
+          "owner": "ChallengeService",
+          "method": "validateResponse",
+          "kind": "error-path-pool-amplification",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+          "elapsedMs": 0.03
+        },
+        {
+          "targetId": "ext-iot-service-hardened-rev",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "commitChallengeTransition",
+          "kind": "error-path-pool-amplification",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+          "elapsedMs": 0.23
+        },
+        {
+          "targetId": "ext-iot-service-hardened-rev",
+          "file": "modules/pki-service/src/services/provisioning.service.ts",
+          "owner": "ProvisioningService",
+          "method": "completeProvisioning",
+          "kind": "error-path-pool-amplification",
+          "status": "pass-through",
+          "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+          "elapsedMs": 0.41
+        }
+      ]
+    },
+    {
+      "targetId": "dwg-mcp-web-backend",
+      "label": "dwg-mcp-web/backend",
+      "filesScanned": 22,
+      "specsProvided": 12,
+      "stage1HotspotCount": 1,
+      "astParseCount": 22,
+      "airGapBlockedCount": 17,
+      "stage1Ms": 193.48,
+      "stage2Ms": 4001.91,
+      "totalMs": 4195.41,
+      "confirmedCount": 0,
+      "refutedStaticFpCount": 1,
+      "dynamicOnlyCount": 5,
+      "staticPassThroughCount": 0,
+      "mockOnlyUnitSpecCount": 0,
+      "confirmed": [],
+      "refutedStaticFps": [
+        {
+          "hotspot": {
+            "id": "S1-001",
+            "source": "chaos-static",
+            "kind": "error-path-pool-amplification",
+            "severity": "medium",
+            "file": "src/usage.ts",
+            "owner": "<module>",
+            "method": "reserveParse",
+            "line": 5,
+            "boundary": "db.$transaction [on-error] -> db.parseRequest.findUnique",
+            "detail": "Error handler after DB failure (db.$transaction) performs another DB operation (db.parseRequest.findUnique) without guarding against pool exhaustion or timeout errors"
+          },
+          "reason": "Pool exhaustion error bypassed secondary DB queries cleanly (0 catch-path pool amplification).",
+          "refutedBy": "worlddb-bridge",
+          "witnessMs": 0.345
+        }
+      ],
+      "dynamicOnly": [
+        {
+          "id": "DYN-CHAOS-1",
+          "stage": "dynamic-only",
+          "kind": "auto-chaos-hang:callback_hang",
+          "severity": "high",
+          "file": "src/rate-limit.ts",
+          "owner": "<module>",
+          "method": "admitRequest.arg1",
+          "line": 1,
+          "chaosMode": "callback_hang",
+          "evidence": "Boundary \"admitRequest.arg1\" hung under callback_hang in \"requires paid verification after ten attempts and denies attempt 101\" (virtualElapsedMs=0)"
+        },
+        {
+          "id": "DYN-CHAOS-2",
+          "stage": "dynamic-only",
+          "kind": "auto-chaos-hang:callback_hang",
+          "severity": "high",
+          "file": "src/wingbox-public-github.ts",
+          "owner": "<module>",
+          "method": "inspectPublicRepository.arg1.fetch",
+          "line": 1,
+          "chaosMode": "callback_hang",
+          "evidence": "Boundary \"inspectPublicRepository.arg1.fetch\" hung under callback_hang in \"inspection pins every source lookup to the resolved commit and records hashes\" (virtualElapsedMs=0)"
+        },
+        {
+          "id": "DYN-CHAOS-3",
+          "stage": "dynamic-only",
+          "kind": "auto-chaos-hang:callback_hang",
+          "severity": "high",
+          "file": "src/wingbox-public-github.ts",
+          "owner": "<module>",
+          "method": "revalidatePublicRepository.arg1.fetch",
+          "line": 1,
+          "chaosMode": "callback_hang",
+          "evidence": "Boundary \"revalidatePublicRepository.arg1.fetch\" hung under callback_hang in \"revalidation blocks a repository that became private or changed identity\" (virtualElapsedMs=0)"
+        },
+        {
+          "id": "DYN-CHAOS-4",
+          "stage": "dynamic-only",
+          "kind": "auto-chaos-hang:callback_hang",
+          "severity": "high",
+          "file": "src/wingbox-public-github.ts",
+          "owner": "<module>",
+          "method": "downloadPublicRepository.arg1.fetch",
+          "line": 1,
+          "chaosMode": "callback_hang",
+          "evidence": "Boundary \"downloadPublicRepository.arg1.fetch\" hung under callback_hang in \"archive download is bounded and never forwards the server token to codeload\" (virtualElapsedMs=0)"
+        },
+        {
+          "id": "DECL-STREAM-STALL-1",
+          "stage": "dynamic-only",
+          "kind": "stream-stall-infinite-hang",
+          "severity": "high",
+          "file": "src/playground-upload.ts",
+          "owner": "<module>",
+          "method": "readProcessingBody",
+          "line": 8,
+          "chaosMode": "stream_abort",
+          "evidence": "Stream reader \"readProcessingBody\" hung past 40ms on stalled/aborted body without read timeout",
+          "witnessMs": 44.54
+        }
+      ],
+      "staticPassThrough": [],
+      "mockOnlyUnitSpecs": [],
+      "worldDbLogs": [
+        {
+          "targetId": "dwg-mcp-web-backend",
+          "file": "src/usage.ts",
+          "owner": "<module>",
+          "method": "reserveParse",
+          "kind": "error-path-pool-amplification",
+          "status": "refuted",
+          "evidence": "Pool exhaustion error bypassed secondary DB queries cleanly (0 catch-path pool amplification).",
+          "elapsedMs": 0.34
+        }
+      ]
+    },
+    {
+      "targetId": "aileron-agent",
+      "label": "aileron-agent",
+      "filesScanned": 36,
+      "specsProvided": 25,
+      "stage1HotspotCount": 10,
+      "astParseCount": 36,
+      "airGapBlockedCount": 5,
+      "stage1Ms": 775.97,
+      "stage2Ms": 6108.41,
+      "totalMs": 6884.38,
+      "confirmedCount": 0,
+      "refutedStaticFpCount": 0,
+      "dynamicOnlyCount": 0,
+      "staticPassThroughCount": 10,
+      "mockOnlyUnitSpecCount": 1,
+      "confirmed": [],
+      "refutedStaticFps": [],
+      "dynamicOnly": [],
+      "staticPassThrough": [
+        {
+          "id": "S1-001",
+          "stage": "static-pass-through",
+          "kind": "destructive-effect-before-commit",
+          "severity": "high",
+          "file": "src/vfs/transaction-vfs.ts",
+          "owner": "TransactionVfs",
+          "method": "stageAndCommit",
+          "line": 902,
+          "evidence": "Destructive call nextTombstones.delete ran before fallible commit repo.commit with no transaction or rollback when repo.commit faults"
+        },
+        {
+          "id": "S1-002",
+          "stage": "static-pass-through",
+          "kind": "destructive-effect-before-commit",
+          "severity": "high",
+          "file": "src/vfs/transaction-vfs.ts",
+          "owner": "TransactionVfs",
+          "method": "commitOrRollbackDiskChanges",
+          "line": 1243,
+          "evidence": "Destructive call nextTree.delete ran before fallible commit repo.commit with no transaction or rollback when repo.commit faults"
+        },
+        {
+          "id": "S1-003",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "src/ide-bus.ts",
+          "owner": "IdeBus",
+          "method": "buildHeadTestOraclePreStopProblems",
+          "line": 3413,
+          "evidence": "Loop in IdeBus.buildHeadTestOraclePreStopProblems calls findPassingTestCommandForFile(), which executes DB/disk I/O (lastPassingTestCommandByFile.get) per iteration (N+1 transactions/queries)"
+        },
+        {
+          "id": "S1-004",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "src/vfs/transaction-vfs.ts",
+          "owner": "TransactionVfs",
+          "method": "flushChangesToDisk",
+          "line": 824,
+          "evidence": "Loop in TransactionVfs.flushChangesToDisk calls getBlobBytes(), which executes DB/disk I/O (store.get) per iteration (N+1 transactions/queries)"
+        },
+        {
+          "id": "S1-005",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "src/vfs/transaction-vfs.ts",
+          "owner": "TransactionVfs",
+          "method": "rollbackDiskChanges",
+          "line": 865,
+          "evidence": "Loop in TransactionVfs.rollbackDiskChanges calls getBlobBytes(), which executes DB/disk I/O (store.get) per iteration (N+1 transactions/queries)"
+        },
+        {
+          "id": "S1-006",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "src/vfs/transaction-vfs.ts",
+          "owner": "TransactionVfs",
+          "method": "stageAndCommit",
+          "line": 902,
+          "evidence": "Loop in TransactionVfs.stageAndCommit calls effectiveHash(), which executes DB/disk I/O (repo.getSnapshot) per iteration (N+1 transactions/queries)"
+        },
+        {
+          "id": "S1-007",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "src/vfs/transaction-vfs.ts",
+          "owner": "TransactionVfs",
+          "method": "commitOrRollbackDiskChanges",
+          "line": 1243,
+          "evidence": "DB/disk call store.put (db_write) executes inside a loop in TransactionVfs.commitOrRollbackDiskChanges, causing O(N) disk round-trips under load"
+        },
+        {
+          "id": "S1-008",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "src/vfs/transaction-vfs.ts",
+          "owner": "TransactionVfs",
+          "method": "syncDiskBetweenSnapshots",
+          "line": 1441,
+          "evidence": "Loop in TransactionVfs.syncDiskBetweenSnapshots calls getBlobBytes(), which executes DB/disk I/O (store.get) per iteration (N+1 transactions/queries)"
+        },
+        {
+          "id": "S1-009",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "src/vfs/transaction-vfs.ts",
+          "owner": "TransactionVfs",
+          "method": "diff",
+          "line": 1571,
+          "evidence": "Loop in TransactionVfs.diff calls effectiveHash(), which executes DB/disk I/O (repo.getSnapshot) per iteration (N+1 transactions/queries)"
+        },
+        {
+          "id": "S1-010",
+          "stage": "static-pass-through",
+          "kind": "disk-io-in-loop",
+          "severity": "medium",
+          "file": "src/vfs/transaction-vfs.ts",
+          "owner": "TransactionVfs",
+          "method": "restoreLastValidIfWiped",
+          "line": 1677,
+          "evidence": "Loop in TransactionVfs.restoreLastValidIfWiped calls getBlobBytes(), which executes DB/disk I/O (store.get) per iteration (N+1 transactions/queries)"
+        }
+      ],
+      "mockOnlyUnitSpecs": [
+        "tests/contract-check.test.ts"
+      ],
+      "worldDbLogs": []
+    },
+    {
+      "targetId": "archestra-backend-auth",
+      "label": "archestra/backend/src/auth (fresh unseen)",
+      "filesScanned": 29,
+      "specsProvided": 27,
+      "stage1HotspotCount": 0,
+      "astParseCount": 29,
+      "airGapBlockedCount": 0,
+      "stage1Ms": 208.01,
+      "stage2Ms": 4632.22,
+      "totalMs": 4840.24,
+      "confirmedCount": 0,
+      "refutedStaticFpCount": 0,
+      "dynamicOnlyCount": 0,
+      "staticPassThroughCount": 0,
+      "mockOnlyUnitSpecCount": 0,
+      "confirmed": [],
+      "refutedStaticFps": [],
+      "dynamicOnly": [],
+      "staticPassThrough": [],
+      "mockOnlyUnitSpecs": [],
+      "worldDbLogs": []
+    }
+  ],
+  "h61Comparison": {
+    "totalH61Findings": 29,
+    "caughtDynamicZeroWiring": 15,
+    "caughtStaticPassThrough": 7,
+    "caughtTotalZeroWiring": 22,
+    "missedNeedsFixtureHint": 7,
+    "zeroWiringTotalCatchPct": 75.86,
+    "zeroWiringDynamicProvenPct": 51.72,
+    "entries": [
+      {
+        "item": {
+          "id": "ST-IO-004",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/repos/device-runtime.repo.ts",
+          "symbol": "DeviceRuntimeRepository.findBySerialNumber",
+          "kind": "key-alias-lookup-miss",
+          "source": "h61-static-only"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "static-confirmed:key-alias-lookup-miss@modules/pki-service/src/repos/device-runtime.repo.ts:findBySerialNumber"
+      },
+      {
+        "item": {
+          "id": "ST-IO-005",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/repos/device-runtime.repo.ts",
+          "symbol": "DeviceRuntimeRepository.safeUpsert",
+          "kind": "uncertain-commit-no-reconcile",
+          "source": "h61-static-only"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "static-confirmed:uncertain-commit-no-reconcile@modules/pki-service/src/repos/device-runtime.repo.ts:safeUpsert"
+      },
+      {
+        "item": {
+          "id": "ST-IO-007",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/services/provisioning.service.ts",
+          "symbol": "ProvisioningService.initiateProvisioningWithChallenge",
+          "kind": "uncertain-commit-no-reconcile",
+          "source": "h61-static-only"
+        },
+        "bucket": "caught-static-pass-through",
+        "matchedBy": "static-pass-through:uncertain-commit-no-reconcile@modules/pki-service/src/services/provisioning.service.ts:initiateProvisioningWithChallenge"
+      },
+      {
+        "item": {
+          "id": "ST-IO-008",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/services/provisioning.service.ts",
+          "symbol": "ProvisioningService.initiateProvisioning",
+          "kind": "uncertain-commit-no-reconcile",
+          "source": "h61-static-only"
+        },
+        "bucket": "caught-static-pass-through",
+        "matchedBy": "static-pass-through:uncertain-commit-no-reconcile@modules/pki-service/src/services/provisioning.service.ts:initiateProvisioningWithChallenge"
+      },
+      {
+        "item": {
+          "id": "ST-IO-009",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/services/provisioning.service.ts",
+          "symbol": "ProvisioningService.checkResponse",
+          "kind": "uncertain-commit-no-reconcile",
+          "source": "h61-static-only"
+        },
+        "bucket": "missed-needs-fixture-hint",
+        "matchedBy": "requires multi-service / protocol fixture hint"
+      },
+      {
+        "item": {
+          "id": "ST-CH-012",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/repos/provisioning-session.repo.ts",
+          "symbol": "ProvisioningSessionRepository.resetSession",
+          "kind": "error-path-pool-amplification",
+          "source": "h61-static-only"
+        },
+        "bucket": "caught-static-pass-through",
+        "matchedBy": "static-pass-through:error-path-pool-amplification@modules/pki-service/src/repos/provisioning-session.repo.ts:resetSession"
+      },
+      {
+        "item": {
+          "id": "ST-CH-013",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/repos/provisioning-session.repo.ts",
+          "symbol": "ProvisioningSessionRepository.save",
+          "kind": "retry-loop-without-backoff",
+          "source": "h61-static-only"
+        },
+        "bucket": "caught-static-pass-through",
+        "matchedBy": "static-pass-through:retry-loop-without-backoff@modules/pki-service/src/repos/provisioning-session.repo.ts:save"
+      },
+      {
+        "item": {
+          "id": "ST-CH-014",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/services/provisioning.service.ts",
+          "symbol": "ProvisioningService.completeProvisioning",
+          "kind": "error-path-pool-amplification",
+          "source": "h61-static-only"
+        },
+        "bucket": "caught-static-pass-through",
+        "matchedBy": "static-pass-through:error-path-pool-amplification@modules/pki-service/src/services/provisioning.service.ts:completeProvisioning"
+      },
+      {
+        "item": {
+          "id": "DYN-001",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/repos/revocation-list.repo.ts",
+          "symbol": "RevocationListRepository.isRevoked",
+          "kind": "runtime_fail_open",
+          "source": "h61-confirmed-overlap"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "dynamic-only:env-gated-cold-cache-miss@modules/pki-service/src/repos/revocation-list.repo.ts:isRevoked"
+      },
+      {
+        "item": {
+          "id": "DYN-002",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/infrastructure/adapters/mqtt.adapter.ts",
+          "symbol": "MQTTAdapter.unsubscribe",
+          "kind": "runtime_hanging_promise",
+          "source": "h61-confirmed-overlap"
+        },
+        "bucket": "caught-static-pass-through",
+        "matchedBy": "static-pass-through:unsettled-callback-promise@modules/pki-service/src/infrastructure/adapters/mqtt.adapter.ts:unsubscribe"
+      },
+      {
+        "item": {
+          "id": "DYN-003",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/infrastructure/adapters/mqtt.adapter.ts",
+          "symbol": "MQTTAdapter.disconnect",
+          "kind": "runtime_hanging_promise",
+          "source": "h61-confirmed-overlap"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "static-confirmed:unsettled-callback-promise@modules/pki-service/src/infrastructure/adapters/mqtt.adapter.ts:disconnect"
+      },
+      {
+        "item": {
+          "id": "DYN-004",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/services/pki.service.ts",
+          "symbol": "PKIService.drainAndStop",
+          "kind": "runtime_hanging_promise",
+          "source": "h61-confirmed-overlap"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "static-confirmed:unsettled-callback-promise@modules/pki-service/src/services/pki.service.ts:drainAndStop"
+      },
+      {
+        "item": {
+          "id": "DYN-005",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "health-server.ts",
+          "symbol": "HealthServer.handleRevocation",
+          "kind": "runtime_hanging_promise",
+          "source": "h61-confirmed-overlap"
+        },
+        "bucket": "caught-static-pass-through",
+        "matchedBy": "static-pass-through:unsettled-callback-promise@modules/pki-service/health-server.ts:handleRevocation"
+      },
+      {
+        "item": {
+          "id": "DYN-013",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/services/challenge.service.ts",
+          "symbol": "ChallengeService.validateResponse",
+          "kind": "runtime_data_corruption",
+          "source": "h61-confirmed-overlap"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "dynamic-only:upstream-500-swallowed@modules/pki-service/src/services/challenge.service.ts:validateResponse"
+      },
+      {
+        "item": {
+          "id": "DYN-006",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "health-server.ts",
+          "symbol": "HealthServer.handleHealthCheck",
+          "kind": "runtime_fault_handling",
+          "source": "h61-dynamic-only"
+        },
+        "bucket": "missed-needs-fixture-hint",
+        "matchedBy": "requires multi-service / protocol fixture hint"
+      },
+      {
+        "item": {
+          "id": "DYN-007",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/services/device-registry.service.ts",
+          "symbol": "DeviceRegistryService.getDevice",
+          "kind": "runtime_fault_handling",
+          "source": "h61-dynamic-only"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "dynamic-only:upstream-500-swallowed@modules/pki-service/src/services/device-registry.service.ts:getDevice"
+      },
+      {
+        "item": {
+          "id": "DYN-008",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/services/device-registry.service.ts",
+          "symbol": "DeviceRegistryService.validateIdentityFields",
+          "kind": "runtime_input_validation",
+          "source": "h61-dynamic-only"
+        },
+        "bucket": "missed-needs-fixture-hint",
+        "matchedBy": "requires multi-service / protocol fixture hint"
+      },
+      {
+        "item": {
+          "id": "DYN-009",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/services/pki.service.ts",
+          "symbol": "PKIService.handleRevocation",
+          "kind": "runtime_data_corruption",
+          "source": "h61-dynamic-only"
+        },
+        "bucket": "missed-needs-fixture-hint",
+        "matchedBy": "requires multi-service / protocol fixture hint"
+      },
+      {
+        "item": {
+          "id": "DYN-010",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/infrastructure/adapters/mqtt.adapter.ts",
+          "symbol": "MQTTAdapter.unsubscribe/topicMatchesPattern",
+          "kind": "runtime_data_corruption",
+          "source": "h61-dynamic-only"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "dynamic-only:topic-pattern-match-defect@modules/pki-service/src/infrastructure/adapters/mqtt.adapter.ts:topicMatchesPattern"
+      },
+      {
+        "item": {
+          "id": "DYN-011",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/infrastructure/cache/cache.service.ts",
+          "symbol": "CacheService.deepClone",
+          "kind": "runtime_data_corruption",
+          "source": "h61-dynamic-only"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "dynamic-only:clone-integrity-corruption@modules/pki-service/src/infrastructure/cache/cache.service.ts:deepClone"
+      },
+      {
+        "item": {
+          "id": "DYN-012",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/services/pki.service.ts",
+          "symbol": "PKIService.clearSession",
+          "kind": "runtime_state_leak",
+          "source": "h61-dynamic-only"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "dynamic-only:stale-in-memory-map-after-clear@modules/pki-service/src/services/pki.service.ts:clearSession"
+      },
+      {
+        "item": {
+          "id": "DYN-014",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "src/infrastructure/adapters/devices-api.adapter.ts",
+          "symbol": "ExternalDevicesApiAdapter/TenantIsolationService/parseSqlServerUrl",
+          "kind": "runtime_fault_handling",
+          "source": "h61-dynamic-only"
+        },
+        "bucket": "missed-needs-fixture-hint",
+        "matchedBy": "requires multi-service / protocol fixture hint"
+      },
+      {
+        "item": {
+          "id": "MOCK:modules/pki-tests/src/infrastructure/devices-api-adapter.spec.ts",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-tests/src/infrastructure/devices-api-adapter.spec.ts",
+          "symbol": "modules/pki-tests/src/infrastructure/devices-api-adapter.spec.ts",
+          "kind": "mock_only_spec",
+          "source": "h61-mock-only"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "mockOnlySpecs:modules/pki-tests/src/infrastructure/devices-api-adapter.spec.ts"
+      },
+      {
+        "item": {
+          "id": "MOCK:modules/pki-tests/src/repos/audit-log-repository.spec.ts",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-tests/src/repos/audit-log-repository.spec.ts",
+          "symbol": "modules/pki-tests/src/repos/audit-log-repository.spec.ts",
+          "kind": "mock_only_spec",
+          "source": "h61-mock-only"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "mockOnlySpecs:modules/pki-tests/src/repos/audit-log-repository.spec.ts"
+      },
+      {
+        "item": {
+          "id": "MOCK:modules/pki-tests/src/repos/device-runtime-repository.spec.ts",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-tests/src/repos/device-runtime-repository.spec.ts",
+          "symbol": "modules/pki-tests/src/repos/device-runtime-repository.spec.ts",
+          "kind": "mock_only_spec",
+          "source": "h61-mock-only"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "mockOnlySpecs:modules/pki-tests/src/repos/device-runtime-repository.spec.ts"
+      },
+      {
+        "item": {
+          "id": "MOCK:modules/pki-tests/src/repos/tenant-repository.spec.ts",
+          "targetId": "ext-iot-service-baseline-rev",
+          "file": "modules/pki-tests/src/repos/tenant-repository.spec.ts",
+          "symbol": "modules/pki-tests/src/repos/tenant-repository.spec.ts",
+          "kind": "mock_only_spec",
+          "source": "h61-mock-only"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "mockOnlySpecs:modules/pki-tests/src/repos/tenant-repository.spec.ts"
+      },
+      {
+        "item": {
+          "id": "DWG-DYN-001",
+          "targetId": "dwg-mcp-web-backend",
+          "file": "playground-upload.ts",
+          "symbol": "readProcessingBody",
+          "kind": "runtime_fault_handling",
+          "source": "h61-dynamic-only"
+        },
+        "bucket": "missed-needs-fixture-hint",
+        "matchedBy": "requires multi-service / protocol fixture hint"
+      },
+      {
+        "item": {
+          "id": "DWG-DYN-002",
+          "targetId": "dwg-mcp-web-backend",
+          "file": "playground-upload.ts",
+          "symbol": "readProcessingBody",
+          "kind": "runtime_hanging_promise",
+          "source": "h61-dynamic-only"
+        },
+        "bucket": "caught-dynamic-zero-wiring",
+        "matchedBy": "dynamic-only:stream-stall-infinite-hang@src/playground-upload.ts:readProcessingBody"
+      },
+      {
+        "item": {
+          "id": "DWG-DYN-003",
+          "targetId": "dwg-mcp-web-backend",
+          "file": "playground-upload.ts",
+          "symbol": "registerPlaygroundUploads",
+          "kind": "runtime_fault_handling",
+          "source": "h61-dynamic-only"
+        },
+        "bucket": "missed-needs-fixture-hint",
+        "matchedBy": "requires multi-service / protocol fixture hint"
+      }
+    ]
+  },
+  "vitestParity": {
+    "targetId": "dwg-mcp-web-backend",
+    "totalVitestSpecs": 12,
+    "specsExecutedCleanly": 11,
+    "specsAllTestsPassed": 6,
+    "totalTestsExecuted": 128,
+    "totalTestsPassed": 55,
+    "totalAirGapBlockedCount": 17,
+    "specs": [
+      {
+        "specFile": "src/account-state.test.ts",
+        "executedCleanly": true,
+        "testsTotal": 17,
+        "testsPassed": 0,
+        "airGapBlockedCount": 17
+      },
+      {
+        "specFile": "src/accounts.test.ts",
+        "executedCleanly": true,
+        "testsTotal": 2,
+        "testsPassed": 2,
+        "airGapBlockedCount": 0
+      },
+      {
+        "specFile": "src/key-access.test.ts",
+        "executedCleanly": true,
+        "testsTotal": 1,
+        "testsPassed": 1,
+        "airGapBlockedCount": 0
+      },
+      {
+        "specFile": "src/mcp.test.ts",
+        "executedCleanly": false,
+        "testsTotal": 0,
+        "testsPassed": 0,
+        "airGapBlockedCount": 0,
+        "loadError": "Test load error: SyntaxError: Unexpected identifier 'upstream'. Expected ';' after variable declaration."
+      },
+      {
+        "specFile": "src/oauth-access.test.ts",
+        "executedCleanly": true,
+        "testsTotal": 1,
+        "testsPassed": 1,
+        "airGapBlockedCount": 0
+      },
+      {
+        "specFile": "src/playground-upload.test.ts",
+        "executedCleanly": true,
+        "testsTotal": 13,
+        "testsPassed": 0,
+        "airGapBlockedCount": 0
+      },
+      {
+        "specFile": "src/rate-limit-http.test.ts",
+        "executedCleanly": true,
+        "testsTotal": 3,
+        "testsPassed": 0,
+        "airGapBlockedCount": 0
+      },
+      {
+        "specFile": "src/rate-limit.test.ts",
+        "executedCleanly": true,
+        "testsTotal": 3,
+        "testsPassed": 3,
+        "airGapBlockedCount": 0
+      },
+      {
+        "specFile": "src/wingbox-hosted.test.ts",
+        "executedCleanly": true,
+        "testsTotal": 32,
+        "testsPassed": 1,
+        "airGapBlockedCount": 0
+      },
+      {
+        "specFile": "src/wingbox-public-github.test.ts",
+        "executedCleanly": true,
+        "testsTotal": 23,
+        "testsPassed": 23,
+        "airGapBlockedCount": 0
+      },
+      {
+        "specFile": "src/wingbox-public-policy.test.ts",
+        "executedCleanly": true,
+        "testsTotal": 24,
+        "testsPassed": 24,
+        "airGapBlockedCount": 0
+      },
+      {
+        "specFile": "src/wingbox-public-report.test.ts",
+        "executedCleanly": true,
+        "testsTotal": 9,
+        "testsPassed": 0,
+        "airGapBlockedCount": 0
+      }
+    ]
+  },
+  "worldDbSummary": {
+    "totalWorldDbHotspotsInvoked": 23,
+    "confirmed": 5,
+    "refuted": 3,
+    "passThroughInconclusive": 15,
+    "resolvedPct": 34.78,
+    "medianElapsedMs": 0.31,
+    "logs": [
+      {
+        "targetId": "ext-iot-service-baseline-rev",
+        "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "method": "findBySerialNumber",
+        "kind": "key-alias-lookup-miss",
+        "status": "confirmed",
+        "evidence": "Key alias lookup missed 3/3 equivalent alias(es): aabbccdd, aa:bb:cc:dd,  AA:BB:CC:DD ",
+        "elapsedMs": 2.04
+      },
+      {
+        "targetId": "ext-iot-service-baseline-rev",
+        "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "method": "safeUpsert",
+        "kind": "uncertain-commit-no-reconcile",
+        "status": "confirmed",
+        "evidence": "Write committed before ACK drop, but code propagated failure (\"Connection dropped after commit before ACK (ETIMEDOUT)\") with 0 reconciliation reads.",
+        "elapsedMs": 0.43
+      },
+      {
+        "targetId": "ext-iot-service-baseline-rev",
+        "file": "modules/pki-service/src/services/challenge.service.ts",
+        "owner": "ChallengeService",
+        "method": "validateResponse",
+        "kind": "uncertain-commit-no-reconcile",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; uncertain-commit-no-reconcile could not be injected.",
+        "elapsedMs": 0.31
+      },
+      {
+        "targetId": "ext-iot-service-baseline-rev",
+        "file": "modules/pki-service/src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "method": "initiateProvisioningWithChallenge",
+        "kind": "uncertain-commit-no-reconcile",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; uncertain-commit-no-reconcile could not be injected.",
+        "elapsedMs": 2.23
+      },
+      {
+        "targetId": "ext-iot-service-baseline-rev",
+        "file": "modules/pki-service/src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "method": "initiateProvisioning",
+        "kind": "uncertain-commit-no-reconcile",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; uncertain-commit-no-reconcile could not be injected.",
+        "elapsedMs": 0.16
+      },
+      {
+        "targetId": "ext-iot-service-baseline-rev",
+        "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "method": "safeUpsert",
+        "kind": "error-path-pool-amplification",
+        "status": "refuted",
+        "evidence": "Pool exhaustion error bypassed secondary DB queries cleanly (0 catch-path pool amplification).",
+        "elapsedMs": 0.07
+      },
+      {
+        "targetId": "ext-iot-service-baseline-rev",
+        "file": "modules/pki-service/src/repos/provisioning-session.repo.ts",
+        "owner": "ProvisioningSessionRepository",
+        "method": "resetSession",
+        "kind": "error-path-pool-amplification",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+        "elapsedMs": 0.55
+      },
+      {
+        "targetId": "ext-iot-service-baseline-rev",
+        "file": "modules/pki-service/src/services/challenge.service.ts",
+        "owner": "ChallengeService",
+        "method": "validateResponse",
+        "kind": "error-path-pool-amplification",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+        "elapsedMs": 0.04
+      },
+      {
+        "targetId": "ext-iot-service-baseline-rev",
+        "file": "modules/pki-service/src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "method": "commitChallengeTransition",
+        "kind": "error-path-pool-amplification",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+        "elapsedMs": 0.26
+      },
+      {
+        "targetId": "ext-iot-service-baseline-rev",
+        "file": "modules/pki-service/src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "method": "checkResponse",
+        "kind": "error-path-pool-amplification",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+        "elapsedMs": 0.9
+      },
+      {
+        "targetId": "ext-iot-service-baseline-rev",
+        "file": "modules/pki-service/src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "method": "completeProvisioning",
+        "kind": "error-path-pool-amplification",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+        "elapsedMs": 0.52
+      },
+      {
+        "targetId": "ext-iot-service-hardened-rev",
+        "file": "modules/pki-service/src/repos/cert.repo.ts",
+        "owner": "CertificateRepository",
+        "method": "findByFingerprint",
+        "kind": "key-alias-lookup-miss",
+        "status": "confirmed",
+        "evidence": "Key alias lookup missed 3/3 equivalent alias(es): aabbccdd, aa:bb:cc:dd,  AA:BB:CC:DD ",
+        "elapsedMs": 0.37
+      },
+      {
+        "targetId": "ext-iot-service-hardened-rev",
+        "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "method": "findBySerialNumber",
+        "kind": "key-alias-lookup-miss",
+        "status": "confirmed",
+        "evidence": "Key alias lookup missed 3/3 equivalent alias(es): aabbccdd, aa:bb:cc:dd,  AA:BB:CC:DD ",
+        "elapsedMs": 0.17
+      },
+      {
+        "targetId": "ext-iot-service-hardened-rev",
+        "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "method": "safeUpsert",
+        "kind": "uncertain-commit-no-reconcile",
+        "status": "confirmed",
+        "evidence": "Write committed before ACK drop, but code propagated failure (\"Connection dropped after commit before ACK (ETIMEDOUT)\") with 0 reconciliation reads.",
+        "elapsedMs": 0.11
+      },
+      {
+        "targetId": "ext-iot-service-hardened-rev",
+        "file": "modules/pki-service/src/services/challenge.service.ts",
+        "owner": "ChallengeService",
+        "method": "validateResponse",
+        "kind": "uncertain-commit-no-reconcile",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; uncertain-commit-no-reconcile could not be injected.",
+        "elapsedMs": 0.33
+      },
+      {
+        "targetId": "ext-iot-service-hardened-rev",
+        "file": "modules/pki-service/src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "method": "initiateProvisioningWithChallenge",
+        "kind": "uncertain-commit-no-reconcile",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; uncertain-commit-no-reconcile could not be injected.",
+        "elapsedMs": 1.26
+      },
+      {
+        "targetId": "ext-iot-service-hardened-rev",
+        "file": "modules/pki-service/src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "method": "initiateProvisioning",
+        "kind": "uncertain-commit-no-reconcile",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; uncertain-commit-no-reconcile could not be injected.",
+        "elapsedMs": 0.13
+      },
+      {
+        "targetId": "ext-iot-service-hardened-rev",
+        "file": "modules/pki-service/src/repos/device-runtime.repo.ts",
+        "owner": "DeviceRuntimeRepository",
+        "method": "safeUpsert",
+        "kind": "error-path-pool-amplification",
+        "status": "refuted",
+        "evidence": "Pool exhaustion error bypassed secondary DB queries cleanly (0 catch-path pool amplification).",
+        "elapsedMs": 0.08
+      },
+      {
+        "targetId": "ext-iot-service-hardened-rev",
+        "file": "modules/pki-service/src/repos/provisioning-session.repo.ts",
+        "owner": "ProvisioningSessionRepository",
+        "method": "resetSession",
+        "kind": "error-path-pool-amplification",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+        "elapsedMs": 0.09
+      },
+      {
+        "targetId": "ext-iot-service-hardened-rev",
+        "file": "modules/pki-service/src/services/challenge.service.ts",
+        "owner": "ChallengeService",
+        "method": "validateResponse",
+        "kind": "error-path-pool-amplification",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+        "elapsedMs": 0.03
+      },
+      {
+        "targetId": "ext-iot-service-hardened-rev",
+        "file": "modules/pki-service/src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "method": "commitChallengeTransition",
+        "kind": "error-path-pool-amplification",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+        "elapsedMs": 0.23
+      },
+      {
+        "targetId": "ext-iot-service-hardened-rev",
+        "file": "modules/pki-service/src/services/provisioning.service.ts",
+        "owner": "ProvisioningService",
+        "method": "completeProvisioning",
+        "kind": "error-path-pool-amplification",
+        "status": "pass-through",
+        "evidence": "Target invocation did not execute a DB write matching fault ordinal; error-path-pool-amplification could not be injected.",
+        "elapsedMs": 0.41
+      },
+      {
+        "targetId": "dwg-mcp-web-backend",
+        "file": "src/usage.ts",
+        "owner": "<module>",
+        "method": "reserveParse",
+        "kind": "error-path-pool-amplification",
+        "status": "refuted",
+        "evidence": "Pool exhaustion error bypassed secondary DB queries cleanly (0 catch-path pool amplification).",
+        "elapsedMs": 0.34
+      }
+    ]
+  },
+  "mcpChecks": [
+    {
+      "label": "dwg-mcp-web/backend",
+      "workspaceLabel": "dwg-mcp-web/backend",
+      "toolsListHasHybridTools": true,
+      "behavioralAuditHybrid": {
+        "ok": true,
+        "elapsedMs": 326.91,
+        "mode": "hybrid",
+        "airGapBlockedCount": 0,
+        "confirmedCount": 0,
+        "refutedStaticFpCount": 0,
+        "dynamicOnlyCount": 2,
+        "staticPassThroughCount": 1,
+        "mockOnlySpecCount": 0,
+        "under2s": true
+      },
+      "twinVerifyDynamicCold": {
+        "ok": true,
+        "elapsedMs": 2.86,
+        "executedTargets": 1,
+        "reusedTargets": 0,
+        "astParseCount": 0,
+        "under2s": true
+      },
+      "twinVerifyDynamicWarmReuse": {
+        "ok": true,
+        "elapsedMs": 2.2,
+        "executedTargets": 0,
+        "reusedTargets": 1,
+        "astParseCount": 1,
+        "under2s": true
+      }
+    },
+    {
+      "label": "aileron-agent",
+      "workspaceLabel": "research/aileron-ide/aileron-agent",
+      "toolsListHasHybridTools": true,
+      "behavioralAuditHybrid": {
+        "ok": true,
+        "elapsedMs": 134.05,
+        "mode": "hybrid",
+        "airGapBlockedCount": 0,
+        "confirmedCount": 0,
+        "refutedStaticFpCount": 0,
+        "dynamicOnlyCount": 0,
+        "staticPassThroughCount": 0,
+        "mockOnlySpecCount": 0,
+        "under2s": true
+      },
+      "twinVerifyDynamicCold": {
+        "ok": true,
+        "elapsedMs": 15.55,
+        "executedTargets": 1,
+        "reusedTargets": 0,
+        "astParseCount": 0,
+        "under2s": true
+      },
+      "twinVerifyDynamicWarmReuse": {
+        "ok": true,
+        "elapsedMs": 3.66,
+        "executedTargets": 0,
+        "reusedTargets": 1,
+        "astParseCount": 1,
+        "under2s": true
+      }
+    },
+    {
+      "label": "ext-iot-service (baseline-rev)",
+      "workspaceLabel": "<EXTERNAL_BASELINE_SNAPSHOT_DIR>",
+      "toolsListHasHybridTools": true,
+      "behavioralAuditHybrid": {
+        "ok": true,
+        "elapsedMs": 476.02,
+        "mode": "hybrid",
+        "airGapBlockedCount": 4,
+        "confirmedCount": 1,
+        "refutedStaticFpCount": 0,
+        "dynamicOnlyCount": 2,
+        "staticPassThroughCount": 4,
+        "mockOnlySpecCount": 1,
+        "under2s": true
+      },
+      "twinVerifyDynamicCold": {
+        "ok": true,
+        "elapsedMs": 3.72,
+        "executedTargets": 1,
+        "reusedTargets": 0,
+        "astParseCount": 0,
+        "under2s": true
+      },
+      "twinVerifyDynamicWarmReuse": {
+        "ok": true,
+        "elapsedMs": 5.78,
+        "executedTargets": 0,
+        "reusedTargets": 1,
+        "astParseCount": 1,
+        "under2s": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "tag": "h1_5433_call1",
+  "text": "```json\n[\n  {\n    \"kind\": \"bug\",\n    \"input\": \"ALTER TABLE \\\"agents\\\" ADD FOREIGN KEY (\\\"org_id\\\") REFERENCES \\\"org\\\"(\\\"id\\\");\",\n    \"op\": \"lacks\",\n    \"value\": \"add-validating-constraint\"\n  },\n  {\n    \"kind\": \"bug\",\n    \"input\": \"ALTER TABLE \\\"agents\\\" ADD CHECK (\\\"age\\\" >= 18);\",\n    \"op\": \"lacks\",\n    \"value\": \"add-validating-constraint\"\n  },\n  {\n    \"kind\": \"control\",\n    \"input\": \"ALTER TABLE \\\"agents\\\" ADD CONSTRAINT \\\"fk_org_id\\\" FOREIGN KEY (\\\"org_id\\\") REFERENCES \\\"org\\\"(\\\"id\\\");\",\n    \"op\": \"has\",\n    \"value\": \"add-validating-constraint\"\n  },\n  {\n    \"kind\": \"control\",\n    \"input\": \"ALTER TABLE \\\"agents\\\" ADD CONSTRAINT \\\"ck_age\\\" CHECK (\\\"age\\\" >= 18);\",\n    \"op\": \"has\",\n    \"value\": \"add-validating-constraint\"\n  }\n]\n```",
+  "promptHash": "3d3f26d3fafe288a3a9e80f6ba501b42920ec54f47899c89dde3118f17d6ae99",
+  "responseHash": "537c61356a2c3b3e0ff261924cce0660d794d18ad3424e96c9bd22d3f892bdce",
+  "ms": 314627,
+  "cached": false,
+  "maxTokens": 380,
+  "promptChars": 1600
+}

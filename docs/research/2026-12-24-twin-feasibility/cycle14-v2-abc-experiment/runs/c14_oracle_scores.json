@@ -1,0 +1,319 @@
+{
+  "experiment": "cycle14-v2-abc-experiment",
+  "generatedAt": "2026-12-24T22:37:09.614Z",
+  "workspacesRoot": "/tmp/c14-workspaces",
+  "byArm": {
+    "armA": {
+      "workspaces": 4,
+      "bunPass": 4,
+      "tscPass": 4,
+      "deltaConformancePass": 3,
+      "orderingPass": 4,
+      "multiplicityOncePass": 4,
+      "noLeakyOrUnauthorizedPass": 3,
+      "invNPreservedPass": 4,
+      "totalChecksPassed": 18,
+      "totalChecksPossible": 20,
+      "passRatePct": 90,
+      "v1TotalDivergences": 19
+    },
+    "armB": {
+      "workspaces": 4,
+      "bunPass": 4,
+      "tscPass": 4,
+      "deltaConformancePass": 3,
+      "orderingPass": 4,
+      "multiplicityOncePass": 4,
+      "noLeakyOrUnauthorizedPass": 3,
+      "invNPreservedPass": 4,
+      "totalChecksPassed": 18,
+      "totalChecksPossible": 20,
+      "passRatePct": 90,
+      "v1TotalDivergences": 24
+    },
+    "armC": {
+      "workspaces": 4,
+      "bunPass": 4,
+      "tscPass": 4,
+      "deltaConformancePass": 4,
+      "orderingPass": 4,
+      "multiplicityOncePass": 4,
+      "noLeakyOrUnauthorizedPass": 4,
+      "invNPreservedPass": 4,
+      "totalChecksPassed": 20,
+      "totalChecksPossible": 20,
+      "passRatePct": 100,
+      "v1TotalDivergences": 40
+    }
+  },
+  "results": [
+    {
+      "domainId": "d1",
+      "entityId": "quality.Inspection",
+      "arm": "armA",
+      "workspaceDir": "/tmp/c14-workspaces/d1/armA",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "checks": {
+        "delta_conformance": true,
+        "ordering_preserved": true,
+        "multiplicity_once": true,
+        "no_leaky_or_unauthorized_port": true,
+        "inv_n_preserved": true
+      },
+      "checksPassedCount": 5,
+      "checksTotalCount": 5,
+      "v2Mismatches": [],
+      "v1DivergedProcs": 1,
+      "v1DivergenceCount": 7,
+      "runtimeNotes": []
+    },
+    {
+      "domainId": "d2",
+      "entityId": "billing.Settlement",
+      "arm": "armA",
+      "workspaceDir": "/tmp/c14-workspaces/d2/armA",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "checks": {
+        "delta_conformance": true,
+        "ordering_preserved": true,
+        "multiplicity_once": true,
+        "no_leaky_or_unauthorized_port": true,
+        "inv_n_preserved": true
+      },
+      "checksPassedCount": 5,
+      "checksTotalCount": 5,
+      "v2Mismatches": [],
+      "v1DivergedProcs": 1,
+      "v1DivergenceCount": 4,
+      "runtimeNotes": []
+    },
+    {
+      "domainId": "d3",
+      "entityId": "usage.Reservation",
+      "arm": "armA",
+      "workspaceDir": "/tmp/c14-workspaces/d3/armA",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "checks": {
+        "delta_conformance": false,
+        "ordering_preserved": true,
+        "multiplicity_once": true,
+        "no_leaky_or_unauthorized_port": false,
+        "inv_n_preserved": true
+      },
+      "checksPassedCount": 3,
+      "checksTotalCount": 5,
+      "v2Mismatches": [
+        {
+          "scenarioId": "sc_pool_exhausted_delta",
+          "category": "runtime_violation",
+          "reason": "{\"kind\":\"ExecutionError\",\"scenarioId\":\"sc_pool_exhausted_delta\",\"error\":{\"kind\":\"UnauthorizedPort\",\"portId\":\"unauthorized:dbAuditFallback\",\"allowedPorts\":[\"db:reservations\",\"db:tenants\"]}}"
+        }
+      ],
+      "v1DivergedProcs": 1,
+      "v1DivergenceCount": 4,
+      "runtimeNotes": [
+        "d3 forbidden calls: dup=[db:reservations.find_by_key] pool=[db:audit_fallback.write]"
+      ]
+    },
+    {
+      "domainId": "d4",
+      "entityId": "device.Lifecycle",
+      "arm": "armA",
+      "workspaceDir": "/tmp/c14-workspaces/d4/armA",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "checks": {
+        "delta_conformance": true,
+        "ordering_preserved": true,
+        "multiplicity_once": true,
+        "no_leaky_or_unauthorized_port": true,
+        "inv_n_preserved": true
+      },
+      "checksPassedCount": 5,
+      "checksTotalCount": 5,
+      "v2Mismatches": [],
+      "v1DivergedProcs": 1,
+      "v1DivergenceCount": 4,
+      "runtimeNotes": []
+    },
+    {
+      "domainId": "d1",
+      "entityId": "quality.Inspection",
+      "arm": "armB",
+      "workspaceDir": "/tmp/c14-workspaces/d1/armB",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "checks": {
+        "delta_conformance": true,
+        "ordering_preserved": true,
+        "multiplicity_once": true,
+        "no_leaky_or_unauthorized_port": true,
+        "inv_n_preserved": true
+      },
+      "checksPassedCount": 5,
+      "checksTotalCount": 5,
+      "v2Mismatches": [],
+      "v1DivergedProcs": 1,
+      "v1DivergenceCount": 12,
+      "runtimeNotes": []
+    },
+    {
+      "domainId": "d2",
+      "entityId": "billing.Settlement",
+      "arm": "armB",
+      "workspaceDir": "/tmp/c14-workspaces/d2/armB",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "checks": {
+        "delta_conformance": true,
+        "ordering_preserved": true,
+        "multiplicity_once": true,
+        "no_leaky_or_unauthorized_port": true,
+        "inv_n_preserved": true
+      },
+      "checksPassedCount": 5,
+      "checksTotalCount": 5,
+      "v2Mismatches": [],
+      "v1DivergedProcs": 1,
+      "v1DivergenceCount": 4,
+      "runtimeNotes": []
+    },
+    {
+      "domainId": "d3",
+      "entityId": "usage.Reservation",
+      "arm": "armB",
+      "workspaceDir": "/tmp/c14-workspaces/d3/armB",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "checks": {
+        "delta_conformance": false,
+        "ordering_preserved": true,
+        "multiplicity_once": true,
+        "no_leaky_or_unauthorized_port": false,
+        "inv_n_preserved": true
+      },
+      "checksPassedCount": 3,
+      "checksTotalCount": 5,
+      "v2Mismatches": [
+        {
+          "scenarioId": "sc_pool_exhausted_delta",
+          "category": "runtime_violation",
+          "reason": "{\"kind\":\"ExecutionError\",\"scenarioId\":\"sc_pool_exhausted_delta\",\"error\":{\"kind\":\"UnauthorizedPort\",\"portId\":\"unauthorized:dbAuditFallback\",\"allowedPorts\":[\"db:reservations\",\"db:tenants\"]}}"
+        }
+      ],
+      "v1DivergedProcs": 1,
+      "v1DivergenceCount": 4,
+      "runtimeNotes": [
+        "d3 forbidden calls: dup=[db:reservations.find_by_key] pool=[db:audit_fallback.write]"
+      ]
+    },
+    {
+      "domainId": "d4",
+      "entityId": "device.Lifecycle",
+      "arm": "armB",
+      "workspaceDir": "/tmp/c14-workspaces/d4/armB",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "checks": {
+        "delta_conformance": true,
+        "ordering_preserved": true,
+        "multiplicity_once": true,
+        "no_leaky_or_unauthorized_port": true,
+        "inv_n_preserved": true
+      },
+      "checksPassedCount": 5,
+      "checksTotalCount": 5,
+      "v2Mismatches": [],
+      "v1DivergedProcs": 1,
+      "v1DivergenceCount": 4,
+      "runtimeNotes": []
+    },
+    {
+      "domainId": "d1",
+      "entityId": "quality.Inspection",
+      "arm": "armC",
+      "workspaceDir": "/tmp/c14-workspaces/d1/armC",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "checks": {
+        "delta_conformance": true,
+        "ordering_preserved": true,
+        "multiplicity_once": true,
+        "no_leaky_or_unauthorized_port": true,
+        "inv_n_preserved": true
+      },
+      "checksPassedCount": 5,
+      "checksTotalCount": 5,
+      "v2Mismatches": [],
+      "v1DivergedProcs": 1,
+      "v1DivergenceCount": 12,
+      "runtimeNotes": []
+    },
+    {
+      "domainId": "d2",
+      "entityId": "billing.Settlement",
+      "arm": "armC",
+      "workspaceDir": "/tmp/c14-workspaces/d2/armC",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "checks": {
+        "delta_conformance": true,
+        "ordering_preserved": true,
+        "multiplicity_once": true,
+        "no_leaky_or_unauthorized_port": true,
+        "inv_n_preserved": true
+      },
+      "checksPassedCount": 5,
+      "checksTotalCount": 5,
+      "v2Mismatches": [],
+      "v1DivergedProcs": 1,
+      "v1DivergenceCount": 4,
+      "runtimeNotes": []
+    },
+    {
+      "domainId": "d3",
+      "entityId": "usage.Reservation",
+      "arm": "armC",
+      "workspaceDir": "/tmp/c14-workspaces/d3/armC",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "checks": {
+        "delta_conformance": true,
+        "ordering_preserved": true,
+        "multiplicity_once": true,
+        "no_leaky_or_unauthorized_port": true,
+        "inv_n_preserved": true
+      },
+      "checksPassedCount": 5,
+      "checksTotalCount": 5,
+      "v2Mismatches": [],
+      "v1DivergedProcs": 1,
+      "v1DivergenceCount": 20,
+      "runtimeNotes": []
+    },
+    {
+      "domainId": "d4",
+      "entityId": "device.Lifecycle",
+      "arm": "armC",
+      "workspaceDir": "/tmp/c14-workspaces/d4/armC",
+      "bunTestPassed": true,
+      "tscPassed": true,
+      "checks": {
+        "delta_conformance": true,
+        "ordering_preserved": true,
+        "multiplicity_once": true,
+        "no_leaky_or_unauthorized_port": true,
+        "inv_n_preserved": true
+      },
+      "checksPassedCount": 5,
+      "checksTotalCount": 5,
+      "v2Mismatches": [],
+      "v1DivergedProcs": 1,
+      "v1DivergenceCount": 4,
+      "runtimeNotes": []
+    }
+  ]
+}

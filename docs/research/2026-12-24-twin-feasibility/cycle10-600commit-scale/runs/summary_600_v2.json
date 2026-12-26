@@ -1,0 +1,1407 @@
+{
+  "experiment": "Cycle11-600Commit-Paired-V1-vs-V2-Evaluation",
+  "shaParityVerified": true,
+  "totalCommits": 600,
+  "uniqueCommitCount": 600,
+  "extractionCoverage": {
+    "v1Extracted": 465,
+    "v1ZeroProc": 135,
+    "v1Pct": 77.5,
+    "v2Extracted": 558,
+    "v2ZeroProc": 42,
+    "v2Pct": 93,
+    "liftPts": 15.5,
+    "recoveredZeroProcCommits": 93
+  },
+  "overall": {
+    "v1Diverged": 186,
+    "v2Diverged": 239,
+    "gained": 70,
+    "lost": 17,
+    "netDelta": 53,
+    "v1Ci": {
+      "k": 186,
+      "n": 600,
+      "pct": 31,
+      "low95Pct": 27.43,
+      "high95Pct": 34.81
+    },
+    "v2Ci": {
+      "k": 239,
+      "n": 600,
+      "pct": 39.83,
+      "low95Pct": 35.99,
+      "high95Pct": 43.8
+    }
+  },
+  "byClass": {
+    "bugfix": {
+      "v1Diverged": 75,
+      "v2Diverged": 99,
+      "gained": 30,
+      "lost": 6,
+      "netDelta": 24,
+      "v1Ci": {
+        "k": 75,
+        "n": 233,
+        "pct": 32.19,
+        "low95Pct": 26.52,
+        "high95Pct": 38.43
+      },
+      "v2Ci": {
+        "k": 99,
+        "n": 233,
+        "pct": 42.49,
+        "low95Pct": 36.31,
+        "high95Pct": 48.91
+      },
+      "v1ZeroProc": 46,
+      "v2ZeroProc": 8,
+      "v2ExtractedOnly": {
+        "k": 99,
+        "n": 225,
+        "pct": 44,
+        "low95Pct": 37.67,
+        "high95Pct": 50.53
+      }
+    },
+    "refactor_chore": {
+      "v1Diverged": 12,
+      "v2Diverged": 24,
+      "gained": 14,
+      "lost": 2,
+      "netDelta": 12,
+      "v1Ci": {
+        "k": 12,
+        "n": 53,
+        "pct": 22.64,
+        "low95Pct": 13.45,
+        "high95Pct": 35.53
+      },
+      "v2Ci": {
+        "k": 24,
+        "n": 53,
+        "pct": 45.28,
+        "low95Pct": 32.66,
+        "high95Pct": 58.55
+      },
+      "v1ZeroProc": 18,
+      "v2ZeroProc": 1,
+      "v2ExtractedOnly": {
+        "k": 24,
+        "n": 52,
+        "pct": 46.15,
+        "low95Pct": 33.34,
+        "high95Pct": 59.5
+      }
+    },
+    "feature": {
+      "v1Diverged": 38,
+      "v2Diverged": 41,
+      "gained": 6,
+      "lost": 3,
+      "netDelta": 3,
+      "v1Ci": {
+        "k": 38,
+        "n": 99,
+        "pct": 38.38,
+        "low95Pct": 29.41,
+        "high95Pct": 48.23
+      },
+      "v2Ci": {
+        "k": 41,
+        "n": 99,
+        "pct": 41.41,
+        "low95Pct": 32.21,
+        "high95Pct": 51.26
+      },
+      "v1ZeroProc": 14,
+      "v2ZeroProc": 6,
+      "v2ExtractedOnly": {
+        "k": 41,
+        "n": 93,
+        "pct": 44.09,
+        "low95Pct": 34.43,
+        "high95Pct": 54.21
+      }
+    },
+    "other": {
+      "v1Diverged": 61,
+      "v2Diverged": 75,
+      "gained": 20,
+      "lost": 6,
+      "netDelta": 14,
+      "v1Ci": {
+        "k": 61,
+        "n": 215,
+        "pct": 28.37,
+        "low95Pct": 22.77,
+        "high95Pct": 34.74
+      },
+      "v2Ci": {
+        "k": 75,
+        "n": 215,
+        "pct": 34.88,
+        "low95Pct": 28.83,
+        "high95Pct": 41.47
+      },
+      "v1ZeroProc": 57,
+      "v2ZeroProc": 27,
+      "v2ExtractedOnly": {
+        "k": 75,
+        "n": 188,
+        "pct": 39.89,
+        "low95Pct": 33.16,
+        "high95Pct": 47.03
+      }
+    }
+  },
+  "byLanguage": {
+    "ts": {
+      "total": 200,
+      "v1ZeroProc": 34,
+      "v2ZeroProc": 3,
+      "overall": {
+        "v1Diverged": 48,
+        "v2Diverged": 75,
+        "gained": 29,
+        "lost": 2,
+        "netDelta": 27,
+        "v1Ci": {
+          "k": 48,
+          "n": 200,
+          "pct": 24,
+          "low95Pct": 18.61,
+          "high95Pct": 30.37
+        },
+        "v2Ci": {
+          "k": 75,
+          "n": 200,
+          "pct": 37.5,
+          "low95Pct": 31.09,
+          "high95Pct": 44.39
+        }
+      },
+      "bugfix": {
+        "v1Diverged": 41,
+        "v2Diverged": 51,
+        "gained": 12,
+        "lost": 2,
+        "netDelta": 10,
+        "v1Ci": {
+          "k": 41,
+          "n": 124,
+          "pct": 33.06,
+          "low95Pct": 25.4,
+          "high95Pct": 41.74
+        },
+        "v2Ci": {
+          "k": 51,
+          "n": 124,
+          "pct": 41.13,
+          "low95Pct": 32.86,
+          "high95Pct": 49.93
+        }
+      },
+      "refactorChore": {
+        "v1Diverged": 5,
+        "v2Diverged": 19,
+        "gained": 14,
+        "lost": 0,
+        "netDelta": 14,
+        "v1Ci": {
+          "k": 5,
+          "n": 39,
+          "pct": 12.82,
+          "low95Pct": 5.6,
+          "high95Pct": 26.71
+        },
+        "v2Ci": {
+          "k": 19,
+          "n": 39,
+          "pct": 48.72,
+          "low95Pct": 33.87,
+          "high95Pct": 63.8
+        }
+      },
+      "v2Errors": 1,
+      "v2P50Ms": 2282.23,
+      "v2P95Ms": 6792.35
+    },
+    "js": {
+      "total": 100,
+      "v1ZeroProc": 65,
+      "v2ZeroProc": 3,
+      "overall": {
+        "v1Diverged": 5,
+        "v2Diverged": 32,
+        "gained": 27,
+        "lost": 0,
+        "netDelta": 27,
+        "v1Ci": {
+          "k": 5,
+          "n": 100,
+          "pct": 5,
+          "low95Pct": 2.15,
+          "high95Pct": 11.18
+        },
+        "v2Ci": {
+          "k": 32,
+          "n": 100,
+          "pct": 32,
+          "low95Pct": 23.67,
+          "high95Pct": 41.66
+        }
+      },
+      "bugfix": {
+        "v1Diverged": 2,
+        "v2Diverged": 17,
+        "gained": 15,
+        "lost": 0,
+        "netDelta": 15,
+        "v1Ci": {
+          "k": 2,
+          "n": 46,
+          "pct": 4.35,
+          "low95Pct": 1.2,
+          "high95Pct": 14.53
+        },
+        "v2Ci": {
+          "k": 17,
+          "n": 46,
+          "pct": 36.96,
+          "low95Pct": 24.52,
+          "high95Pct": 51.4
+        }
+      },
+      "refactorChore": {
+        "v1Diverged": 0,
+        "v2Diverged": 0,
+        "gained": 0,
+        "lost": 0,
+        "netDelta": 0,
+        "v1Ci": {
+          "k": 0,
+          "n": 0,
+          "pct": 0,
+          "low95Pct": 0,
+          "high95Pct": 0
+        },
+        "v2Ci": {
+          "k": 0,
+          "n": 0,
+          "pct": 0,
+          "low95Pct": 0,
+          "high95Pct": 0
+        }
+      },
+      "v2Errors": 0,
+      "v2P50Ms": 2020.95,
+      "v2P95Ms": 4483.47
+    },
+    "py": {
+      "total": 200,
+      "v1ZeroProc": 35,
+      "v2ZeroProc": 35,
+      "overall": {
+        "v1Diverged": 49,
+        "v2Diverged": 60,
+        "gained": 14,
+        "lost": 3,
+        "netDelta": 11,
+        "v1Ci": {
+          "k": 49,
+          "n": 200,
+          "pct": 24.5,
+          "low95Pct": 19.06,
+          "high95Pct": 30.9
+        },
+        "v2Ci": {
+          "k": 60,
+          "n": 200,
+          "pct": 30,
+          "low95Pct": 24.07,
+          "high95Pct": 36.68
+        }
+      },
+      "bugfix": {
+        "v1Diverged": 10,
+        "v2Diverged": 13,
+        "gained": 3,
+        "lost": 0,
+        "netDelta": 3,
+        "v1Ci": {
+          "k": 10,
+          "n": 38,
+          "pct": 26.32,
+          "low95Pct": 14.97,
+          "high95Pct": 42.01
+        },
+        "v2Ci": {
+          "k": 13,
+          "n": 38,
+          "pct": 34.21,
+          "low95Pct": 21.21,
+          "high95Pct": 50.11
+        }
+      },
+      "refactorChore": {
+        "v1Diverged": 2,
+        "v2Diverged": 2,
+        "gained": 0,
+        "lost": 0,
+        "netDelta": 0,
+        "v1Ci": {
+          "k": 2,
+          "n": 8,
+          "pct": 25,
+          "low95Pct": 7.15,
+          "high95Pct": 59.07
+        },
+        "v2Ci": {
+          "k": 2,
+          "n": 8,
+          "pct": 25,
+          "low95Pct": 7.15,
+          "high95Pct": 59.07
+        }
+      },
+      "v2Errors": 0,
+      "v2P50Ms": 1651.61,
+      "v2P95Ms": 2834.92
+    },
+    "go": {
+      "total": 100,
+      "v1ZeroProc": 1,
+      "v2ZeroProc": 1,
+      "overall": {
+        "v1Diverged": 84,
+        "v2Diverged": 72,
+        "gained": 0,
+        "lost": 12,
+        "netDelta": -12,
+        "v1Ci": {
+          "k": 84,
+          "n": 100,
+          "pct": 84,
+          "low95Pct": 75.58,
+          "high95Pct": 89.9
+        },
+        "v2Ci": {
+          "k": 72,
+          "n": 100,
+          "pct": 72,
+          "low95Pct": 62.51,
+          "high95Pct": 79.86
+        }
+      },
+      "bugfix": {
+        "v1Diverged": 22,
+        "v2Diverged": 18,
+        "gained": 0,
+        "lost": 4,
+        "netDelta": -4,
+        "v1Ci": {
+          "k": 22,
+          "n": 25,
+          "pct": 88,
+          "low95Pct": 70.04,
+          "high95Pct": 95.83
+        },
+        "v2Ci": {
+          "k": 18,
+          "n": 25,
+          "pct": 72,
+          "low95Pct": 52.42,
+          "high95Pct": 85.72
+        }
+      },
+      "refactorChore": {
+        "v1Diverged": 5,
+        "v2Diverged": 3,
+        "gained": 0,
+        "lost": 2,
+        "netDelta": -2,
+        "v1Ci": {
+          "k": 5,
+          "n": 6,
+          "pct": 83.33,
+          "low95Pct": 43.65,
+          "high95Pct": 96.99
+        },
+        "v2Ci": {
+          "k": 3,
+          "n": 6,
+          "pct": 50,
+          "low95Pct": 18.76,
+          "high95Pct": 81.24
+        }
+      },
+      "v2Errors": 0,
+      "v2P50Ms": 1794.57,
+      "v2P95Ms": 3118.84
+    }
+  },
+  "byRepo": [
+    {
+      "repo": "opencode",
+      "language": "ts",
+      "totalCommits": 100,
+      "v1ZeroProc": 33,
+      "v2ZeroProc": 2,
+      "overall": {
+        "v1Diverged": 10,
+        "v2Diverged": 33,
+        "gained": 23,
+        "lost": 0,
+        "netDelta": 23,
+        "v1Ci": {
+          "k": 10,
+          "n": 100,
+          "pct": 10,
+          "low95Pct": 5.52,
+          "high95Pct": 17.44
+        },
+        "v2Ci": {
+          "k": 33,
+          "n": 100,
+          "pct": 33,
+          "low95Pct": 24.56,
+          "high95Pct": 42.69
+        }
+      },
+      "bugfix": {
+        "v1Diverged": 5,
+        "v2Diverged": 11,
+        "gained": 6,
+        "lost": 0,
+        "netDelta": 6,
+        "v1Ci": {
+          "k": 5,
+          "n": 27,
+          "pct": 18.52,
+          "low95Pct": 8.18,
+          "high95Pct": 36.7
+        },
+        "v2Ci": {
+          "k": 11,
+          "n": 27,
+          "pct": 40.74,
+          "low95Pct": 24.51,
+          "high95Pct": 59.27
+        }
+      },
+      "bugfixV2ExtractedOnly": {
+        "k": 11,
+        "n": 26,
+        "pct": 42.31,
+        "low95Pct": 25.54,
+        "high95Pct": 61.05
+      },
+      "refactorChore": {
+        "v1Diverged": 3,
+        "v2Diverged": 17,
+        "gained": 14,
+        "lost": 0,
+        "netDelta": 14,
+        "v1Ci": {
+          "k": 3,
+          "n": 36,
+          "pct": 8.33,
+          "low95Pct": 2.87,
+          "high95Pct": 21.83
+        },
+        "v2Ci": {
+          "k": 17,
+          "n": 36,
+          "pct": 47.22,
+          "low95Pct": 31.99,
+          "high95Pct": 62.99
+        }
+      },
+      "feature": {
+        "v1Diverged": 1,
+        "v2Diverged": 2,
+        "gained": 1,
+        "lost": 0,
+        "netDelta": 1,
+        "v1Ci": {
+          "k": 1,
+          "n": 8,
+          "pct": 12.5,
+          "low95Pct": 2.24,
+          "high95Pct": 47.09
+        },
+        "v2Ci": {
+          "k": 2,
+          "n": 8,
+          "pct": 25,
+          "low95Pct": 7.15,
+          "high95Pct": 59.07
+        }
+      },
+      "other": {
+        "v1Diverged": 1,
+        "v2Diverged": 3,
+        "gained": 2,
+        "lost": 0,
+        "netDelta": 2,
+        "v1Ci": {
+          "k": 1,
+          "n": 29,
+          "pct": 3.45,
+          "low95Pct": 0.61,
+          "high95Pct": 17.18
+        },
+        "v2Ci": {
+          "k": 3,
+          "n": 29,
+          "pct": 10.34,
+          "low95Pct": 3.58,
+          "high95Pct": 26.39
+        }
+      },
+      "v2Errors": 0,
+      "v2P50Ms": 1980.58,
+      "v2P95Ms": 4103.17,
+      "v2MaxMs": 6144.58
+    },
+    {
+      "repo": "t3code",
+      "language": "ts",
+      "totalCommits": 100,
+      "v1ZeroProc": 1,
+      "v2ZeroProc": 1,
+      "overall": {
+        "v1Diverged": 38,
+        "v2Diverged": 42,
+        "gained": 6,
+        "lost": 2,
+        "netDelta": 4,
+        "v1Ci": {
+          "k": 38,
+          "n": 100,
+          "pct": 38,
+          "low95Pct": 29.1,
+          "high95Pct": 47.79
+        },
+        "v2Ci": {
+          "k": 42,
+          "n": 100,
+          "pct": 42,
+          "low95Pct": 32.8,
+          "high95Pct": 51.79
+        }
+      },
+      "bugfix": {
+        "v1Diverged": 36,
+        "v2Diverged": 40,
+        "gained": 6,
+        "lost": 2,
+        "netDelta": 4,
+        "v1Ci": {
+          "k": 36,
+          "n": 97,
+          "pct": 37.11,
+          "low95Pct": 28.16,
+          "high95Pct": 47.05
+        },
+        "v2Ci": {
+          "k": 40,
+          "n": 97,
+          "pct": 41.24,
+          "low95Pct": 31.96,
+          "high95Pct": 51.18
+        }
+      },
+      "bugfixV2ExtractedOnly": {
+        "k": 40,
+        "n": 97,
+        "pct": 41.24,
+        "low95Pct": 31.96,
+        "high95Pct": 51.18
+      },
+      "refactorChore": {
+        "v1Diverged": 2,
+        "v2Diverged": 2,
+        "gained": 0,
+        "lost": 0,
+        "netDelta": 0,
+        "v1Ci": {
+          "k": 2,
+          "n": 3,
+          "pct": 66.67,
+          "low95Pct": 20.77,
+          "high95Pct": 93.85
+        },
+        "v2Ci": {
+          "k": 2,
+          "n": 3,
+          "pct": 66.67,
+          "low95Pct": 20.77,
+          "high95Pct": 93.85
+        }
+      },
+      "feature": {
+        "v1Diverged": 0,
+        "v2Diverged": 0,
+        "gained": 0,
+        "lost": 0,
+        "netDelta": 0,
+        "v1Ci": {
+          "k": 0,
+          "n": 0,
+          "pct": 0,
+          "low95Pct": 0,
+          "high95Pct": 0
+        },
+        "v2Ci": {
+          "k": 0,
+          "n": 0,
+          "pct": 0,
+          "low95Pct": 0,
+          "high95Pct": 0
+        }
+      },
+      "other": {
+        "v1Diverged": 0,
+        "v2Diverged": 0,
+        "gained": 0,
+        "lost": 0,
+        "netDelta": 0,
+        "v1Ci": {
+          "k": 0,
+          "n": 0,
+          "pct": 0,
+          "low95Pct": 0,
+          "high95Pct": 0
+        },
+        "v2Ci": {
+          "k": 0,
+          "n": 0,
+          "pct": 0,
+          "low95Pct": 0,
+          "high95Pct": 0
+        }
+      },
+      "v2Errors": 1,
+      "v2P50Ms": 3091.11,
+      "v2P95Ms": 8991.13,
+      "v2MaxMs": 15049.48
+    },
+    {
+      "repo": "bluebird",
+      "language": "js",
+      "totalCommits": 100,
+      "v1ZeroProc": 65,
+      "v2ZeroProc": 3,
+      "overall": {
+        "v1Diverged": 5,
+        "v2Diverged": 32,
+        "gained": 27,
+        "lost": 0,
+        "netDelta": 27,
+        "v1Ci": {
+          "k": 5,
+          "n": 100,
+          "pct": 5,
+          "low95Pct": 2.15,
+          "high95Pct": 11.18
+        },
+        "v2Ci": {
+          "k": 32,
+          "n": 100,
+          "pct": 32,
+          "low95Pct": 23.67,
+          "high95Pct": 41.66
+        }
+      },
+      "bugfix": {
+        "v1Diverged": 2,
+        "v2Diverged": 17,
+        "gained": 15,
+        "lost": 0,
+        "netDelta": 15,
+        "v1Ci": {
+          "k": 2,
+          "n": 46,
+          "pct": 4.35,
+          "low95Pct": 1.2,
+          "high95Pct": 14.53
+        },
+        "v2Ci": {
+          "k": 17,
+          "n": 46,
+          "pct": 36.96,
+          "low95Pct": 24.52,
+          "high95Pct": 51.4
+        }
+      },
+      "bugfixV2ExtractedOnly": {
+        "k": 17,
+        "n": 43,
+        "pct": 39.53,
+        "low95Pct": 26.37,
+        "high95Pct": 54.42
+      },
+      "refactorChore": {
+        "v1Diverged": 0,
+        "v2Diverged": 0,
+        "gained": 0,
+        "lost": 0,
+        "netDelta": 0,
+        "v1Ci": {
+          "k": 0,
+          "n": 0,
+          "pct": 0,
+          "low95Pct": 0,
+          "high95Pct": 0
+        },
+        "v2Ci": {
+          "k": 0,
+          "n": 0,
+          "pct": 0,
+          "low95Pct": 0,
+          "high95Pct": 0
+        }
+      },
+      "feature": {
+        "v1Diverged": 1,
+        "v2Diverged": 2,
+        "gained": 1,
+        "lost": 0,
+        "netDelta": 1,
+        "v1Ci": {
+          "k": 1,
+          "n": 12,
+          "pct": 8.33,
+          "low95Pct": 1.49,
+          "high95Pct": 35.39
+        },
+        "v2Ci": {
+          "k": 2,
+          "n": 12,
+          "pct": 16.67,
+          "low95Pct": 4.7,
+          "high95Pct": 44.8
+        }
+      },
+      "other": {
+        "v1Diverged": 2,
+        "v2Diverged": 13,
+        "gained": 11,
+        "lost": 0,
+        "netDelta": 11,
+        "v1Ci": {
+          "k": 2,
+          "n": 42,
+          "pct": 4.76,
+          "low95Pct": 1.32,
+          "high95Pct": 15.79
+        },
+        "v2Ci": {
+          "k": 13,
+          "n": 42,
+          "pct": 30.95,
+          "low95Pct": 19.07,
+          "high95Pct": 46.03
+        }
+      },
+      "v2Errors": 0,
+      "v2P50Ms": 2020.95,
+      "v2P95Ms": 4483.47,
+      "v2MaxMs": 5801.7
+    },
+    {
+      "repo": "llama_index",
+      "language": "py",
+      "totalCommits": 100,
+      "v1ZeroProc": 11,
+      "v2ZeroProc": 11,
+      "overall": {
+        "v1Diverged": 31,
+        "v2Diverged": 34,
+        "gained": 6,
+        "lost": 3,
+        "netDelta": 3,
+        "v1Ci": {
+          "k": 31,
+          "n": 100,
+          "pct": 31,
+          "low95Pct": 22.78,
+          "high95Pct": 40.63
+        },
+        "v2Ci": {
+          "k": 34,
+          "n": 100,
+          "pct": 34,
+          "low95Pct": 25.46,
+          "high95Pct": 43.72
+        }
+      },
+      "bugfix": {
+        "v1Diverged": 5,
+        "v2Diverged": 7,
+        "gained": 2,
+        "lost": 0,
+        "netDelta": 2,
+        "v1Ci": {
+          "k": 5,
+          "n": 20,
+          "pct": 25,
+          "low95Pct": 11.19,
+          "high95Pct": 46.87
+        },
+        "v2Ci": {
+          "k": 7,
+          "n": 20,
+          "pct": 35,
+          "low95Pct": 18.12,
+          "high95Pct": 56.71
+        }
+      },
+      "bugfixV2ExtractedOnly": {
+        "k": 7,
+        "n": 20,
+        "pct": 35,
+        "low95Pct": 18.12,
+        "high95Pct": 56.71
+      },
+      "refactorChore": {
+        "v1Diverged": 2,
+        "v2Diverged": 2,
+        "gained": 0,
+        "lost": 0,
+        "netDelta": 0,
+        "v1Ci": {
+          "k": 2,
+          "n": 7,
+          "pct": 28.57,
+          "low95Pct": 8.22,
+          "high95Pct": 64.11
+        },
+        "v2Ci": {
+          "k": 2,
+          "n": 7,
+          "pct": 28.57,
+          "low95Pct": 8.22,
+          "high95Pct": 64.11
+        }
+      },
+      "feature": {
+        "v1Diverged": 13,
+        "v2Diverged": 13,
+        "gained": 2,
+        "lost": 2,
+        "netDelta": 0,
+        "v1Ci": {
+          "k": 13,
+          "n": 36,
+          "pct": 36.11,
+          "low95Pct": 22.48,
+          "high95Pct": 52.42
+        },
+        "v2Ci": {
+          "k": 13,
+          "n": 36,
+          "pct": 36.11,
+          "low95Pct": 22.48,
+          "high95Pct": 52.42
+        }
+      },
+      "other": {
+        "v1Diverged": 11,
+        "v2Diverged": 12,
+        "gained": 2,
+        "lost": 1,
+        "netDelta": 1,
+        "v1Ci": {
+          "k": 11,
+          "n": 37,
+          "pct": 29.73,
+          "low95Pct": 17.49,
+          "high95Pct": 45.78
+        },
+        "v2Ci": {
+          "k": 12,
+          "n": 37,
+          "pct": 32.43,
+          "low95Pct": 19.63,
+          "high95Pct": 48.54
+        }
+      },
+      "v2Errors": 0,
+      "v2P50Ms": 1773.94,
+      "v2P95Ms": 3129.7,
+      "v2MaxMs": 5411.91
+    },
+    {
+      "repo": "netaddr",
+      "language": "py",
+      "totalCommits": 100,
+      "v1ZeroProc": 24,
+      "v2ZeroProc": 24,
+      "overall": {
+        "v1Diverged": 18,
+        "v2Diverged": 26,
+        "gained": 8,
+        "lost": 0,
+        "netDelta": 8,
+        "v1Ci": {
+          "k": 18,
+          "n": 100,
+          "pct": 18,
+          "low95Pct": 11.7,
+          "high95Pct": 26.67
+        },
+        "v2Ci": {
+          "k": 26,
+          "n": 100,
+          "pct": 26,
+          "low95Pct": 18.4,
+          "high95Pct": 35.37
+        }
+      },
+      "bugfix": {
+        "v1Diverged": 5,
+        "v2Diverged": 6,
+        "gained": 1,
+        "lost": 0,
+        "netDelta": 1,
+        "v1Ci": {
+          "k": 5,
+          "n": 18,
+          "pct": 27.78,
+          "low95Pct": 12.5,
+          "high95Pct": 50.87
+        },
+        "v2Ci": {
+          "k": 6,
+          "n": 18,
+          "pct": 33.33,
+          "low95Pct": 16.28,
+          "high95Pct": 56.25
+        }
+      },
+      "bugfixV2ExtractedOnly": {
+        "k": 6,
+        "n": 14,
+        "pct": 42.86,
+        "low95Pct": 21.38,
+        "high95Pct": 67.41
+      },
+      "refactorChore": {
+        "v1Diverged": 0,
+        "v2Diverged": 0,
+        "gained": 0,
+        "lost": 0,
+        "netDelta": 0,
+        "v1Ci": {
+          "k": 0,
+          "n": 1,
+          "pct": 0,
+          "low95Pct": 0,
+          "high95Pct": 79.35
+        },
+        "v2Ci": {
+          "k": 0,
+          "n": 1,
+          "pct": 0,
+          "low95Pct": 0,
+          "high95Pct": 79.35
+        }
+      },
+      "feature": {
+        "v1Diverged": 4,
+        "v2Diverged": 6,
+        "gained": 2,
+        "lost": 0,
+        "netDelta": 2,
+        "v1Ci": {
+          "k": 4,
+          "n": 19,
+          "pct": 21.05,
+          "low95Pct": 8.51,
+          "high95Pct": 43.33
+        },
+        "v2Ci": {
+          "k": 6,
+          "n": 19,
+          "pct": 31.58,
+          "low95Pct": 15.36,
+          "high95Pct": 53.99
+        }
+      },
+      "other": {
+        "v1Diverged": 9,
+        "v2Diverged": 14,
+        "gained": 5,
+        "lost": 0,
+        "netDelta": 5,
+        "v1Ci": {
+          "k": 9,
+          "n": 62,
+          "pct": 14.52,
+          "low95Pct": 7.83,
+          "high95Pct": 25.34
+        },
+        "v2Ci": {
+          "k": 14,
+          "n": 62,
+          "pct": 22.58,
+          "low95Pct": 13.96,
+          "high95Pct": 34.41
+        }
+      },
+      "v2Errors": 0,
+      "v2P50Ms": 1533.09,
+      "v2P95Ms": 2713.31,
+      "v2MaxMs": 2879.29
+    },
+    {
+      "repo": "redmine-cli",
+      "language": "go",
+      "totalCommits": 100,
+      "v1ZeroProc": 1,
+      "v2ZeroProc": 1,
+      "overall": {
+        "v1Diverged": 84,
+        "v2Diverged": 72,
+        "gained": 0,
+        "lost": 12,
+        "netDelta": -12,
+        "v1Ci": {
+          "k": 84,
+          "n": 100,
+          "pct": 84,
+          "low95Pct": 75.58,
+          "high95Pct": 89.9
+        },
+        "v2Ci": {
+          "k": 72,
+          "n": 100,
+          "pct": 72,
+          "low95Pct": 62.51,
+          "high95Pct": 79.86
+        }
+      },
+      "bugfix": {
+        "v1Diverged": 22,
+        "v2Diverged": 18,
+        "gained": 0,
+        "lost": 4,
+        "netDelta": -4,
+        "v1Ci": {
+          "k": 22,
+          "n": 25,
+          "pct": 88,
+          "low95Pct": 70.04,
+          "high95Pct": 95.83
+        },
+        "v2Ci": {
+          "k": 18,
+          "n": 25,
+          "pct": 72,
+          "low95Pct": 52.42,
+          "high95Pct": 85.72
+        }
+      },
+      "bugfixV2ExtractedOnly": {
+        "k": 18,
+        "n": 25,
+        "pct": 72,
+        "low95Pct": 52.42,
+        "high95Pct": 85.72
+      },
+      "refactorChore": {
+        "v1Diverged": 5,
+        "v2Diverged": 3,
+        "gained": 0,
+        "lost": 2,
+        "netDelta": -2,
+        "v1Ci": {
+          "k": 5,
+          "n": 6,
+          "pct": 83.33,
+          "low95Pct": 43.65,
+          "high95Pct": 96.99
+        },
+        "v2Ci": {
+          "k": 3,
+          "n": 6,
+          "pct": 50,
+          "low95Pct": 18.76,
+          "high95Pct": 81.24
+        }
+      },
+      "feature": {
+        "v1Diverged": 19,
+        "v2Diverged": 18,
+        "gained": 0,
+        "lost": 1,
+        "netDelta": -1,
+        "v1Ci": {
+          "k": 19,
+          "n": 24,
+          "pct": 79.17,
+          "low95Pct": 59.53,
+          "high95Pct": 90.76
+        },
+        "v2Ci": {
+          "k": 18,
+          "n": 24,
+          "pct": 75,
+          "low95Pct": 55.1,
+          "high95Pct": 88
+        }
+      },
+      "other": {
+        "v1Diverged": 38,
+        "v2Diverged": 33,
+        "gained": 0,
+        "lost": 5,
+        "netDelta": -5,
+        "v1Ci": {
+          "k": 38,
+          "n": 45,
+          "pct": 84.44,
+          "low95Pct": 71.22,
+          "high95Pct": 92.25
+        },
+        "v2Ci": {
+          "k": 33,
+          "n": 45,
+          "pct": 73.33,
+          "low95Pct": 58.96,
+          "high95Pct": 84.04
+        }
+      },
+      "v2Errors": 0,
+      "v2P50Ms": 1794.57,
+      "v2P95Ms": 3118.84,
+      "v2MaxMs": 4933.24
+    }
+  ],
+  "errors": {
+    "v1Errors": 0,
+    "v2Errors": 1,
+    "v2Timeouts": 1,
+    "v2ErrorRate": {
+      "k": 1,
+      "n": 600,
+      "pct": 0.17,
+      "low95Pct": 0.03,
+      "high95Pct": 0.94
+    }
+  },
+  "latencyMs": {
+    "v1P50": 1007.53,
+    "v1P95": 1813.48,
+    "v1Max": 4904.29,
+    "v2P50": 1928.5,
+    "v2P95": 4574.61,
+    "v2P99": 8531.54,
+    "v2Max": 15049.48
+  },
+  "manualAuditV1Summary": {
+    "bugfixDivergedAudit": {
+      "sampleSize": 15,
+      "trueBehavioralDivergence": 15,
+      "truePrecisionPct": 100,
+      "noiseOnlyDivergence": 0,
+      "secondaryNewModulePostStateArtifactNoted": 1,
+      "wilson95CI": [
+        79.61,
+        100
+      ]
+    },
+    "refactorChoreDivergedAudit": {
+      "totalRefactorChoreIn600": 53,
+      "rawDiverged": 12,
+      "auditedExhaustively": 12,
+      "misclassifiedRealBehaviorChange": 8,
+      "trueEngineFalsePositives": 4,
+      "trueFpRateOverAllRefactorChorePct": 7.55,
+      "trueFpRateOverBehaviorPreservingRefactorChorePct": 8.89,
+      "trueSpecificityOverAllRefactorChorePct": 92.45,
+      "trueSpecificityOverBehaviorPreservingRefactorChorePct": 91.11,
+      "trueFpRateWilson95CIOverAll53": [
+        2.98,
+        17.86
+      ],
+      "trueFpCategories": {
+        "sql_query_optimization_verbatim_template": 1,
+        "low_level_io_implementation_swap_perf": 1,
+        "cosmetic_stdout_whitespace_format": 1,
+        "new_module_poststate_linker_artifact_on_rename": 1
+      }
+    },
+    "bugfixMissedTaxonomy": {
+      "sampleSize": 15,
+      "buckets": {
+        "unextracted_language_or_module_idiom": {
+          "count": 5,
+          "pct": 33.33,
+          "examples": [
+            "bluebird@08be978695 (CJS module.exports = function(...) IIFE wrapper)",
+            "bluebird@40ed56c319 (ES5 Prototype.x = function(...) assignment)",
+            "opencode@93615bef28 (TypeScript export namespace blocks)",
+            "opencode@1a1437e78b (builder-call object literal cmd({ handler }))",
+            "opencode@1de12604cf (.tsx parsed with non-TSX TS grammar dropping helper)"
+          ]
+        },
+        "unmodeled_string_collection_or_embedded_script": {
+          "count": 3,
+          "pct": 20,
+          "examples": [
+            "bluebird@ffc198c9fa (contents.split('\\n') -> split(os.EOL))",
+            "llama_index@f4248afba9 (dict['content'] -> dict.get/pop default, no KeyError model)",
+            "t3code@939b2884f9 (embedded shell/JS script string + split('.').map(Number))"
+          ]
+        },
+        "unmodeled_python_kwargs_or_jsx_render_expression": {
+          "count": 3,
+          "pct": 20,
+          "examples": [
+            "llama_index@4baa442ef9 (nested call inside Python keyword arg chat_stream -> achat_stream)",
+            "netaddr@7b664e593a (Python setup(**setup_options) kwargs dict)",
+            "t3code@5f69cac5c9 (cross-file constant move + React JSX conditional prop)"
+          ]
+        },
+        "purely_additive_new_method_not_in_shared_procs": {
+          "count": 1,
+          "pct": 6.67,
+          "examples": [
+            "netaddr@fc79e03cb2 (new __nonzero__/__bool__ methods added with no modified shared caller)"
+          ]
+        },
+        "intentional_formatting_precision_tradeoff": {
+          "count": 1,
+          "pct": 6.67,
+          "examples": [
+            "redmine-cli@6f5a76c523 (fmt.Sprintf / text.Sprint display formatting + new util.TimeAgo)"
+          ]
+        },
+        "deep_guard_or_ternary_yield_reachability": {
+          "count": 2,
+          "pct": 13.33,
+          "examples": [
+            "redmine-cli@012705c750 (early-exit guard chain before new json.Unmarshal/print.OK)",
+            "t3code@0c4b1d8f27 (ternary yield* concurrency reservation wrapper)"
+          ]
+        }
+      }
+    },
+    "engineArtifactDiagnostic": {
+      "description": "diffBehaviorProgram compares modulePostStates across union of before+after modules; commits adding/renaming files with struct initialState cause synthetic linked-module postState diffs across sibling procs.",
+      "postStateOnlyCommitsAcross600": 11,
+      "byRepoPostStateOnly": {
+        "opencode": 1,
+        "t3code": 0,
+        "bluebird": 1,
+        "llama_index": 3,
+        "netaddr": 0,
+        "redmine-cli": 6
+      }
+    }
+  },
+  "manualAuditV2Summary": {
+    "newlyCaughtBugfixAudit": {
+      "poolSize": 30,
+      "sampleSize": 15,
+      "trueBehavioralDivergence": 15,
+      "noiseOnlyDivergence": 0,
+      "truePrecisionPct": 100,
+      "wilson95CI": [
+        79.61,
+        100
+      ]
+    },
+    "lostBugfixAudit": {
+      "totalLost": 6,
+      "v1SpuriousPostStateArtifact": 1,
+      "intentionalPrintfPurityTradeoff": 2,
+      "realRecallTradeoffOrRegression": 3
+    },
+    "refactorChoreV2ExhaustiveAudit": {
+      "totalRefactorChoreIn600": 53,
+      "v1RawDiverged": 12,
+      "v2RawDiverged": 24,
+      "v1TrueEngineFalsePositives": 4,
+      "v1TrueFpsEliminatedByV2": 2,
+      "v1TrueFpsSurvivingInV2": 2,
+      "v2NewlyDivergedAuditedExhaustively": 14,
+      "v2NewlyDivergedMisclassifiedRealBehaviorChange": 1,
+      "v2NewlyDivergedApiWrapperMigrationFp": 13,
+      "v2TotalMisclassifiedRealBehaviorChange": 9,
+      "v2BehaviorPreservingRefactorChoreDenominator": 44,
+      "v2TotalTrueEngineFalsePositives": 15,
+      "v2ClassicNonApiMigrationTrueFp": 2,
+      "v2ApiWrapperMigrationClusterFp": 13,
+      "v1TrueFpRateOverAll53Pct": 7.55,
+      "v2TrueFpRateOverAll53Pct": 28.3,
+      "v2TrueFpRateOverAll53Wilson95CI": [
+        17.97,
+        41.57
+      ],
+      "v2TrueFpRateOverBehaviorPreserving44Pct": 34.09,
+      "v2TrueFpRateOverBehaviorPreserving44Wilson95CI": [
+        21.88,
+        48.86
+      ],
+      "v2ClassicTrueFpRateOverAll53Pct": 3.77,
+      "v2ClassicTrueFpRateOverAll53Wilson95CI": [
+        1.04,
+        12.75
+      ],
+      "v2ClassicTrueFpRateOverBehaviorPreserving44Pct": 4.55,
+      "v2ClassicTrueFpRateOverBehaviorPreserving44Wilson95CI": [
+        1.26,
+        15.13
+      ],
+      "nonOpencode5ReposRefactorTotal": 17,
+      "nonOpencode5ReposV1TrueFp": 4,
+      "nonOpencode5ReposV2TrueFp": 2,
+      "nonOpencode5ReposV1TrueFpPct": 23.53,
+      "nonOpencode5ReposV2TrueFpPct": 11.76,
+      "v2TrueFpCategories": {
+        "api_wrapper_migration_external_callee_swap": 13,
+        "sql_query_optimization_verbatim_template": 1,
+        "low_level_io_implementation_swap_perf": 1,
+        "cosmetic_stdout_whitespace_format": 0,
+        "new_module_poststate_linker_artifact_on_rename": 0
+      }
+    }
+  },
+  "cycle9Specificity10": {
+    "totalCleanCommits": 10,
+    "jsTsCommitsEvaluatedDynamically": 6,
+    "staticDiffFalsePositives": 0,
+    "staticDiffFalsePositiveRatePct": 0,
+    "staticAuditDeltaFalsePositives": 0,
+    "staticAuditDeltaFalsePositiveRatePct": 0,
+    "dynamicHybridFalsePositives": 0,
+    "dynamicHybridFalsePositiveRatePct": 0,
+    "overallFalsePositives": 0,
+    "overallFalsePositiveRatePct": 0,
+    "specificityPct": 100,
+    "totalAirGapBlockedCount": 0,
+    "totalElapsedMs": 56626.89
+  },
+  "cycle9Holdout30Scores": {
+    "arm1StaticTotal": 25,
+    "arm1StaticPct": 83.33,
+    "arm1StaticJsTs": 12,
+    "arm1StaticPyGo": 13,
+    "arm2aPreFixJsTs": 0,
+    "arm2bPostFixJsTs": 1,
+    "arm3DynamicZeroNewJsTs": 0,
+    "arm4UnionZeroNewTotal": 25,
+    "arm4UnionZeroNewPct": 83.33,
+    "arm4UnionZeroNewJsTs": 12,
+    "arm4UnionWithPostFixTotal": 25,
+    "arm4UnionWithPostFixPct": 83.33,
+    "t3codeStaticStayedFps": 2,
+    "t3codeStaticFpsRefutedByStage2": 0
+  }
+}

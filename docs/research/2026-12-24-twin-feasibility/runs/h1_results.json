@@ -1,0 +1,657 @@
+{
+  "summary": {
+    "all": {
+      "baseline": {
+        "cases": 6,
+        "validExecutableSuites": 1,
+        "reproducesBugCases": 3,
+        "zeroContradictionCases": 5,
+        "totalProbes": 15,
+        "invalidProbes": 5,
+        "invalidRate": 0.3333
+      },
+      "twin": {
+        "cases": 6,
+        "validExecutableSuites": 3,
+        "reproducesBugCases": 4,
+        "zeroContradictionCases": 6,
+        "totalProbes": 14,
+        "invalidProbes": 0,
+        "invalidRate": 0
+      }
+    },
+    "dev": {
+      "baseline": {
+        "cases": 3,
+        "validExecutableSuites": 1,
+        "reproducesBugCases": 1,
+        "zeroContradictionCases": 3,
+        "totalProbes": 8,
+        "invalidProbes": 2,
+        "invalidRate": 0.25
+      },
+      "twin": {
+        "cases": 3,
+        "validExecutableSuites": 2,
+        "reproducesBugCases": 2,
+        "zeroContradictionCases": 3,
+        "totalProbes": 8,
+        "invalidProbes": 0,
+        "invalidRate": 0
+      }
+    },
+    "blind": {
+      "baseline": {
+        "cases": 3,
+        "validExecutableSuites": 0,
+        "reproducesBugCases": 2,
+        "zeroContradictionCases": 2,
+        "totalProbes": 7,
+        "invalidProbes": 3,
+        "invalidRate": 0.4286
+      },
+      "twin": {
+        "cases": 3,
+        "validExecutableSuites": 1,
+        "reproducesBugCases": 2,
+        "zeroContradictionCases": 3,
+        "totalProbes": 6,
+        "invalidProbes": 0,
+        "invalidRate": 0
+      }
+    }
+  },
+  "perCase": [
+    {
+      "id": 5433,
+      "split": "dev",
+      "title": "bug(drizzle-migration-linter): add-validating-constraint misses constraints without explicit CONSTRAINT keyword",
+      "baseline": {
+        "totalProbes": 4,
+        "validBugRepro": 2,
+        "validControl": 2,
+        "vacuousBugs": 0,
+        "contradictoryControls": 0,
+        "runtimeErrors": 0,
+        "reproducesBug": true,
+        "zeroContradictions": true,
+        "validExecutableSuite": true,
+        "invalidRate": 0,
+        "llmMs": 434044,
+        "audited": [
+          {
+            "probe": {
+              "kind": "bug",
+              "input": "ALTER TABLE \"agents\" ADD FOREIGN KEY (\"org_id\") REFERENCES \"org\"(\"id\");",
+              "op": "has",
+              "value": "add-validating-constraint"
+            },
+            "status": "VALID_BUG_REPRO",
+            "observedVisible": "[]"
+          },
+          {
+            "probe": {
+              "kind": "bug",
+              "input": "ALTER TABLE \"agents\" ADD CHECK (\"age\" >= 18);",
+              "op": "has",
+              "value": "add-validating-constraint"
+            },
+            "status": "VALID_BUG_REPRO",
+            "observedVisible": "[]"
+          },
+          {
+            "probe": {
+              "kind": "control",
+              "input": "ALTER TABLE \"agents\" ADD CONSTRAINT \"fk_org_id\" FOREIGN KEY (\"org_id\") REFERENCES \"org\"(\"id\");",
+              "op": "has",
+              "value": "add-validating-constraint"
+            },
+            "status": "VALID_CONTROL",
+            "observedVisible": "[\"add-validating-constraint\"]"
+          },
+          {
+            "probe": {
+              "kind": "control",
+              "input": "ALTER TABLE \"agents\" ADD CONSTRAINT \"ck_age\" CHECK (\"age\" >= 18);",
+              "op": "has",
+              "value": "add-validating-constraint"
+            },
+            "status": "VALID_CONTROL",
+            "observedVisible": "[\"add-validating-constraint\"]"
+          }
+        ]
+      },
+      "twin": {
+        "totalProbes": 4,
+        "validBugRepro": 2,
+        "validControl": 2,
+        "vacuousBugs": 0,
+        "contradictoryControls": 0,
+        "runtimeErrors": 0,
+        "reproducesBug": true,
+        "zeroContradictions": true,
+        "validExecutableSuite": true,
+        "invalidRate": 0,
+        "llmMs": 432382,
+        "audited": [
+          {
+            "probe": {
+              "kind": "bug",
+              "input": "ALTER TABLE \"agents\" ADD FOREIGN KEY (\"org_id\") REFERENCES \"org\"(\"id\");",
+              "op": "has",
+              "value": "add-validating-constraint"
+            },
+            "status": "VALID_BUG_REPRO",
+            "observedVisible": "[]"
+          },
+          {
+            "probe": {
+              "kind": "bug",
+              "input": "ALTER TABLE \"agents\" ADD CHECK (\"age\" >= 18);",
+              "op": "has",
+              "value": "add-validating-constraint"
+            },
+            "status": "VALID_BUG_REPRO",
+            "observedVisible": "[]"
+          },
+          {
+            "probe": {
+              "kind": "control",
+              "input": "ALTER TABLE \"agents\" ADD CONSTRAINT \"fk_org_id\" FOREIGN KEY (\"org_id\") REFERENCES \"org\"(\"id\");",
+              "op": "has",
+              "value": "add-validating-constraint"
+            },
+            "status": "VALID_CONTROL",
+            "observedVisible": "[\"add-validating-constraint\"]"
+          },
+          {
+            "probe": {
+              "kind": "control",
+              "input": "ALTER TABLE \"agents\" ADD CONSTRAINT \"ck_age\" CHECK (\"age\" >= 18);",
+              "op": "has",
+              "value": "add-validating-constraint"
+            },
+            "status": "VALID_CONTROL",
+            "observedVisible": "[\"add-validating-constraint\"]"
+          }
+        ]
+      }
+    },
+    {
+      "id": 6537,
+      "split": "dev",
+      "title": "Bug: Agent skills can't be run in Claude Code because of whitespaces in names",
+      "baseline": {
+        "totalProbes": 4,
+        "validBugRepro": 0,
+        "validControl": 2,
+        "vacuousBugs": 2,
+        "contradictoryControls": 0,
+        "runtimeErrors": 0,
+        "reproducesBug": false,
+        "zeroContradictions": true,
+        "validExecutableSuite": false,
+        "invalidRate": 0.5,
+        "llmMs": 186629,
+        "audited": [
+          {
+            "probe": {
+              "kind": "bug",
+              "input": "Build App",
+              "op": "lacks",
+              "value": "BuildApp"
+            },
+            "status": "VACUOUS_BUG_ALREADY_PASSES",
+            "observedVisible": "Build App"
+          },
+          {
+            "probe": {
+              "kind": "bug",
+              "input": "Archestra Platform Operations",
+              "op": "lacks",
+              "value": "ArchestraPlatformOperations"
+            },
+            "status": "VACUOUS_BUG_ALREADY_PASSES",
+            "observedVisible": "Archestra Platform Operations"
+          },
+          {
+            "probe": {
+              "kind": "control",
+              "input": "BuildApp",
+              "op": "has",
+              "value": "BuildApp"
+            },
+            "status": "VALID_CONTROL",
+            "observedVisible": "BuildApp"
+          },
+          {
+            "probe": {
+              "kind": "control",
+              "input": "ArchestraPlatformOperations",
+              "op": "has",
+              "value": "ArchestraPlatformOperations"
+            },
+            "status": "VALID_CONTROL",
+            "observedVisible": "ArchestraPlatformOperations"
+          }
+        ]
+      },
+      "twin": {
+        "totalProbes": 4,
+        "validBugRepro": 2,
+        "validControl": 2,
+        "vacuousBugs": 0,
+        "contradictoryControls": 0,
+        "runtimeErrors": 0,
+        "reproducesBug": true,
+        "zeroContradictions": true,
+        "validExecutableSuite": true,
+        "invalidRate": 0,
+        "llmMs": 82791,
+        "audited": [
+          {
+            "probe": {
+              "kind": "bug",
+              "input": "Build App",
+              "op": "lacks",
+              "value": "Build App"
+            },
+            "status": "VALID_BUG_REPRO",
+            "observedVisible": "Build App"
+          },
+          {
+            "probe": {
+              "kind": "bug",
+              "input": "Archestra Platform Operations",
+              "op": "lacks",
+              "value": "Archestra Platform Operations"
+            },
+            "status": "VALID_BUG_REPRO",
+            "observedVisible": "Archestra Platform Operations"
+          },
+          {
+            "probe": {
+              "kind": "control",
+              "input": "BuildApp",
+              "op": "has",
+              "value": "BuildApp"
+            },
+            "status": "VALID_CONTROL",
+            "observedVisible": "BuildApp"
+          },
+          {
+            "probe": {
+              "kind": "control",
+              "input": "ArchestraPlatformOperations",
+              "op": "has",
+              "value": "ArchestraPlatformOperations"
+            },
+            "status": "VALID_CONTROL",
+            "observedVisible": "ArchestraPlatformOperations"
+          }
+        ]
+      }
+    },
+    {
+      "id": 12907,
+      "split": "dev",
+      "title": "The Notion connector drops tables, link URLs, bookmarks and database properties without a notice",
+      "baseline": {
+        "totalProbes": 0,
+        "validBugRepro": 0,
+        "validControl": 0,
+        "vacuousBugs": 0,
+        "contradictoryControls": 0,
+        "runtimeErrors": 0,
+        "reproducesBug": false,
+        "zeroContradictions": true,
+        "validExecutableSuite": false,
+        "invalidRate": 1,
+        "llmMs": 285961,
+        "audited": []
+      },
+      "twin": {
+        "totalProbes": 0,
+        "validBugRepro": 0,
+        "validControl": 0,
+        "vacuousBugs": 0,
+        "contradictoryControls": 0,
+        "runtimeErrors": 0,
+        "reproducesBug": false,
+        "zeroContradictions": true,
+        "validExecutableSuite": false,
+        "invalidRate": 1,
+        "llmMs": 293057,
+        "audited": []
+      }
+    },
+    {
+      "id": 12908,
+      "split": "blind",
+      "title": "OAuth sign-in fails for a remote MCP server whose URL has a query string",
+      "baseline": {
+        "totalProbes": 2,
+        "validBugRepro": 1,
+        "validControl": 0,
+        "vacuousBugs": 1,
+        "contradictoryControls": 0,
+        "runtimeErrors": 0,
+        "reproducesBug": true,
+        "zeroContradictions": true,
+        "validExecutableSuite": false,
+        "invalidRate": 0.5,
+        "llmMs": 300492,
+        "audited": [
+          {
+            "probe": {
+              "kind": "bug",
+              "input": {
+                "serverUrl": "https://mcp.example.com/mcp?feature=x",
+                "responses": {
+                  "https://mcp.example.com/.well-known/oauth-protected-resource/mcp": {
+                    "status": 200,
+                    "body": {
+                      "resource": "https://mcp.example.com/mcp?feature=x",
+                      "authorization_servers": [
+                        "https://auth.example.com"
+                      ]
+                    }
+                  }
+                }
+              },
+              "op": "has",
+              "value": "200"
+            },
+            "status": "VALID_BUG_REPRO",
+            "observedVisible": "{\"ok\":true,\"resource\":\"https://mcp.example.com/mcp?feature=x\"}"
+          },
+          {
+            "probe": {
+              "kind": "bug",
+              "input": {
+                "serverUrl": "https://mcp.example.com/mcp?feature=x",
+                "responses": {
+                  "https://mcp.example.com/.well-known/oauth-protected-resource/mcp": {
+                    "status": 200,
+                    "body": {
+                      "resource": "https://mcp.example.com/mcp?feature=x",
+                      "authorization_servers": [
+                        "https://auth.example.com"
+                      ]
+                    }
+                  }
+                }
+              },
+              "op": "lacks",
+              "value": "Protected resource metadata resource does not match the requested resource"
+            },
+            "status": "VACUOUS_BUG_ALREADY_PASSES",
+            "observedVisible": "{\"ok\":true,\"resource\":\"https://mcp.example.com/mcp?feature=x\"}"
+          }
+        ]
+      },
+      "twin": {
+        "totalProbes": 1,
+        "validBugRepro": 1,
+        "validControl": 0,
+        "vacuousBugs": 0,
+        "contradictoryControls": 0,
+        "runtimeErrors": 0,
+        "reproducesBug": true,
+        "zeroContradictions": true,
+        "validExecutableSuite": false,
+        "invalidRate": 0,
+        "llmMs": 314945,
+        "audited": [
+          {
+            "probe": {
+              "kind": "bug",
+              "input": {
+                "serverUrl": "https://mcp.example.com/mcp?feature=x",
+                "responses": {
+                  "https://mcp.example.com/.well-known/oauth-protected-resource/mcp": {
+                    "status": 200,
+                    "body": {
+                      "resource": "https://mcp.example.com/mcp",
+                      "authorization_servers": [
+                        "https://auth.example.com"
+                      ]
+                    }
+                  }
+                }
+              },
+              "op": "lacks",
+              "value": "Protected resource metadata resource does not match the requested resource"
+            },
+            "status": "VALID_BUG_REPRO",
+            "observedVisible": "{\"ok\":false,\"status\":502,\"error\":\"Protected resource metadata resource does not match the requested resource\"}"
+          }
+        ]
+      }
+    },
+    {
+      "id": 12903,
+      "split": "blind",
+      "title": "The chat tool-result cap cuts the citation instruction and the lowest hits from a knowledge search",
+      "baseline": {
+        "totalProbes": 4,
+        "validBugRepro": 1,
+        "validControl": 1,
+        "vacuousBugs": 1,
+        "contradictoryControls": 1,
+        "runtimeErrors": 0,
+        "reproducesBug": true,
+        "zeroContradictions": false,
+        "validExecutableSuite": false,
+        "invalidRate": 0.5,
+        "llmMs": 247053,
+        "audited": [
+          {
+            "probe": {
+              "kind": "bug",
+              "input": {
+                "knowledgeHits": 10,
+                "chunkSize": 4500,
+                "citationInstruction": "Always quote exact spans and cite document IDs.",
+                "path": null,
+                "suffix": ""
+              },
+              "op": "lacks",
+              "value": "citationInstruction"
+            },
+            "status": "VACUOUS_BUG_ALREADY_PASSES",
+            "observedVisible": "{\"withinLimit\":true,\"validJson\":false,\"hasCitation\":false,\"keptHits\":-1,\"hasNotice\":true,\"hasSuffix\":true}"
+          },
+          {
+            "probe": {
+              "kind": "bug",
+              "input": {
+                "knowledgeHits": 10,
+                "chunkSize": 4500,
+                "citationInstruction": "Always quote exact spans and cite document IDs.",
+                "path": null,
+                "suffix": ""
+              },
+              "op": "has",
+              "value": "invalid JSON"
+            },
+            "status": "VALID_BUG_REPRO",
+            "observedVisible": "{\"withinLimit\":true,\"validJson\":false,\"hasCitation\":false,\"keptHits\":-1,\"hasNotice\":true,\"hasSuffix\":true}"
+          },
+          {
+            "probe": {
+              "kind": "control",
+              "input": {
+                "knowledgeHits": 10,
+                "chunkSize": 4500,
+                "citationInstruction": "Always quote exact spans and cite document IDs.",
+                "path": null,
+                "suffix": ""
+              },
+              "op": "has",
+              "value": "citationInstruction"
+            },
+            "status": "CONTRADICTORY_CONTROL",
+            "observedVisible": "{\"withinLimit\":true,\"validJson\":false,\"hasCitation\":false,\"keptHits\":-1,\"hasNotice\":true,\"hasSuffix\":true}"
+          },
+          {
+            "probe": {
+              "kind": "control",
+              "input": {
+                "knowledgeHits": 10,
+                "chunkSize": 4500,
+                "citationInstruction": "Always quote exact spans and cite document IDs.",
+                "path": null,
+                "suffix": ""
+              },
+              "op": "lacks",
+              "value": "invalid JSON"
+            },
+            "status": "VALID_CONTROL",
+            "observedVisible": "{\"withinLimit\":true,\"validJson\":false,\"hasCitation\":false,\"keptHits\":-1,\"hasNotice\":true,\"hasSuffix\":true}"
+          }
+        ]
+      },
+      "twin": {
+        "totalProbes": 3,
+        "validBugRepro": 2,
+        "validControl": 1,
+        "vacuousBugs": 0,
+        "contradictoryControls": 0,
+        "runtimeErrors": 0,
+        "reproducesBug": true,
+        "zeroContradictions": true,
+        "validExecutableSuite": true,
+        "invalidRate": 0,
+        "llmMs": 281443,
+        "audited": [
+          {
+            "probe": {
+              "kind": "bug",
+              "input": {
+                "knowledgeHits": 10,
+                "chunkSize": 4500,
+                "citationInstruction": "Always quote exact spans and cite document IDs.",
+                "path": null,
+                "suffix": ""
+              },
+              "op": "has",
+              "value": "citationInstruction"
+            },
+            "status": "VALID_BUG_REPRO",
+            "observedVisible": "{\"withinLimit\":true,\"validJson\":false,\"hasCitation\":false,\"keptHits\":-1,\"hasNotice\":true,\"hasSuffix\":true}"
+          },
+          {
+            "probe": {
+              "kind": "bug",
+              "input": {
+                "knowledgeHits": 10,
+                "chunkSize": 4500,
+                "citationInstruction": "Always quote exact spans and cite document IDs.",
+                "path": null,
+                "suffix": ""
+              },
+              "op": "has",
+              "value": "invalid JSON"
+            },
+            "status": "VALID_BUG_REPRO",
+            "observedVisible": "{\"withinLimit\":true,\"validJson\":false,\"hasCitation\":false,\"keptHits\":-1,\"hasNotice\":true,\"hasSuffix\":true}"
+          },
+          {
+            "probe": {
+              "kind": "control",
+              "input": {
+                "knowledgeHits": 10,
+                "chunkSize": 4500,
+                "citationInstruction": "Always quote exact spans and cite document IDs.",
+                "path": null,
+                "suffix": ""
+              },
+              "op": "lacks",
+              "value": "invalid JSON"
+            },
+            "status": "VALID_CONTROL",
+            "observedVisible": "{\"withinLimit\":true,\"validJson\":false,\"hasCitation\":false,\"keptHits\":-1,\"hasNotice\":true,\"hasSuffix\":true}"
+          }
+        ]
+      }
+    },
+    {
+      "id": 12905,
+      "split": "blind",
+      "title": "An instance in a private network cannot point remote MCP sign-in at a public copy of its client metadata document",
+      "baseline": {
+        "totalProbes": 1,
+        "validBugRepro": 0,
+        "validControl": 1,
+        "vacuousBugs": 0,
+        "contradictoryControls": 0,
+        "runtimeErrors": 0,
+        "reproducesBug": false,
+        "zeroContradictions": true,
+        "validExecutableSuite": false,
+        "invalidRate": 0,
+        "llmMs": 250393,
+        "audited": [
+          {
+            "probe": {
+              "kind": "control",
+              "input": {
+                "frontendBaseUrl": "http://archestra.internal:3000",
+                "mcpOAuthClientMetadataUrl": "",
+                "redirectUri": "http://archestra.internal:3000/oauth-callback"
+              },
+              "op": "same",
+              "value": ""
+            },
+            "status": "VALID_CONTROL",
+            "observedVisible": "{\"url\":\"http://archestra.internal:3000/.well-known/oauth-client-metadata.json\",\"unavailableReason\":\"its URL http://archestra.internal:3000/.well-known/oauth-cli"
+          }
+        ]
+      },
+      "twin": {
+        "totalProbes": 2,
+        "validBugRepro": 0,
+        "validControl": 2,
+        "vacuousBugs": 0,
+        "contradictoryControls": 0,
+        "runtimeErrors": 0,
+        "reproducesBug": false,
+        "zeroContradictions": true,
+        "validExecutableSuite": false,
+        "invalidRate": 0,
+        "llmMs": 247169,
+        "audited": [
+          {
+            "probe": {
+              "kind": "control",
+              "input": {
+                "frontendBaseUrl": "http://archestra.internal:3000",
+                "mcpOAuthClientMetadataUrl": "",
+                "redirectUri": "http://archestra.internal:3000/oauth-callback"
+              },
+              "op": "same",
+              "value": ""
+            },
+            "status": "VALID_CONTROL",
+            "observedVisible": "{\"url\":\"http://archestra.internal:3000/.well-known/oauth-client-metadata.json\",\"unavailableReason\":\"its URL http://archestra.internal:3000/.well-known/oauth-cli"
+          },
+          {
+            "probe": {
+              "kind": "control",
+              "input": {
+                "frontendBaseUrl": "http://archestra.internal:3000",
+                "mcpOAuthClientMetadataUrl": "https://public.example.com/oauth-client.json",
+                "redirectUri": "http://archestra.internal:3000/oauth-callback"
+              },
+              "op": "same",
+              "value": ""
+            },
+            "status": "VALID_CONTROL",
+            "observedVisible": "{\"url\":\"http://archestra.internal:3000/.well-known/oauth-client-metadata.json\",\"unavailableReason\":\"its URL http://archestra.internal:3000/.well-known/oauth-cli"
+          }
+        ]
+      }
+    }
+  ]
+}

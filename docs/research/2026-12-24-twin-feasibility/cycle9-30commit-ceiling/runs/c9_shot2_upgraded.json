@@ -1,0 +1,2193 @@
+{
+  "shot": "shot2-upgraded",
+  "totalCommits": 30,
+  "totalElapsedMs": 102841.81,
+  "airGap": {
+    "totalAirGapBlockedCount": 4,
+    "outboundNetworkEscapes": 0,
+    "unhandledRejectionsCaught": 0
+  },
+  "scores": {
+    "arm1StaticTotal": 26,
+    "arm1StaticPct": 86.67,
+    "arm1StaticJsTs": 12,
+    "arm1StaticPyGo": 14,
+    "arm2aPreFixJsTs": 0,
+    "arm2bPostFixJsTs": 1,
+    "arm3DynamicZeroNewJsTs": 0,
+    "arm4UnionZeroNewTotal": 26,
+    "arm4UnionZeroNewPct": 86.67,
+    "arm4UnionZeroNewJsTs": 12,
+    "arm4UnionWithPostFixTotal": 26,
+    "arm4UnionWithPostFixPct": 86.67,
+    "t3codeStaticStayedFps": 2,
+    "t3codeStaticFpsRefutedByStage2": 0
+  },
+  "byRepo": {
+    "t3code": {
+      "total": 9,
+      "arm1Static": 6,
+      "arm2aPreFix": 0,
+      "arm2bPostFix": 0,
+      "arm3DynamicZeroNew": 0,
+      "arm4UnionZeroNew": 6,
+      "arm4UnionWithPostFix": 6
+    },
+    "email-mcp": {
+      "total": 4,
+      "arm1Static": 4,
+      "arm2aPreFix": 0,
+      "arm2bPostFix": 1,
+      "arm3DynamicZeroNew": 0,
+      "arm4UnionZeroNew": 4,
+      "arm4UnionWithPostFix": 4
+    },
+    "anything-llm": {
+      "total": 2,
+      "arm1Static": 2,
+      "arm2aPreFix": 0,
+      "arm2bPostFix": 0,
+      "arm3DynamicZeroNew": 0,
+      "arm4UnionZeroNew": 2,
+      "arm4UnionWithPostFix": 2
+    },
+    "PageIndex": {
+      "total": 8,
+      "arm1Static": 8,
+      "arm2aPreFix": 0,
+      "arm2bPostFix": 0,
+      "arm3DynamicZeroNew": 0,
+      "arm4UnionZeroNew": 8,
+      "arm4UnionWithPostFix": 8
+    },
+    "agenthub": {
+      "total": 1,
+      "arm1Static": 1,
+      "arm2aPreFix": 0,
+      "arm2bPostFix": 0,
+      "arm3DynamicZeroNew": 0,
+      "arm4UnionZeroNew": 1,
+      "arm4UnionWithPostFix": 1
+    },
+    "redmine-cli": {
+      "total": 6,
+      "arm1Static": 5,
+      "arm2aPreFix": 0,
+      "arm2bPostFix": 0,
+      "arm3DynamicZeroNew": 0,
+      "arm4UnionZeroNew": 5,
+      "arm4UnionWithPostFix": 5
+    }
+  },
+  "ndjsonCliChecks": [
+    {
+      "label": "dwg-mcp-web/backend audit --stream",
+      "command": "audit",
+      "exitCode": 0,
+      "totalMs": 867.29,
+      "eventTypes": [
+        "stage1",
+        "witness",
+        "witness",
+        "witness",
+        "witness",
+        "summary"
+      ],
+      "validNdjson": true,
+      "stage1TsMs": 183.96,
+      "summaryTsMs": 641.01,
+      "airGapBlockedCount": 0
+    },
+    {
+      "label": "emailmcp-03 diff --stream",
+      "command": "diff",
+      "exitCode": 0,
+      "totalMs": 297.56,
+      "eventTypes": [
+        "stage1",
+        "witness",
+        "witness",
+        "witness",
+        "witness",
+        "witness",
+        "witness",
+        "summary"
+      ],
+      "validNdjson": true,
+      "stage1TsMs": 93.49,
+      "summaryTsMs": 101.88,
+      "airGapBlockedCount": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "t3code-01",
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "c7a3f02e3851923ced8ebd000db79f641e11b038",
+      "subject": "fix(desktop): Local environment off survives an unreadable value in desktop-settings.json (#36168)",
+      "category": "config-error-handling",
+      "changedProdFiles": [
+        "apps/desktop/src/settings/DesktopAppSettings.ts"
+      ],
+      "changedTestFiles": [
+        "apps/desktop/src/settings/DesktopAppSettings.test.ts"
+      ],
+      "arm1Static": {
+        "elapsedMs": 207.91,
+        "diffStatus": "equivalent",
+        "procsCompared": 22,
+        "divergedProcs": 0,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": false
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [
+          "apps/desktop/src/settings/DesktopAppSettings.test.ts"
+        ],
+        "postFixTestFiles": [
+          "apps/desktop/src/settings/DesktopAppSettings.test.ts"
+        ],
+        "preFixRuns": [
+          {
+            "specFile": "apps/desktop/src/settings/DesktopAppSettings.test.ts",
+            "targetFile": "apps/desktop/src/settings/DesktopAppSettings.ts",
+            "beforeOk": true,
+            "afterOk": true,
+            "beforeTestsTotal": 14,
+            "beforeTestsPassed": 14,
+            "afterTestsTotal": 14,
+            "afterTestsPassed": 14,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "airGapBlockedCount": 0
+          }
+        ],
+        "postFixRuns": [
+          {
+            "specFile": "apps/desktop/src/settings/DesktopAppSettings.test.ts",
+            "targetFile": "apps/desktop/src/settings/DesktopAppSettings.ts",
+            "beforeOk": true,
+            "afterOk": true,
+            "beforeTestsTotal": 15,
+            "beforeTestsPassed": 15,
+            "afterTestsTotal": 15,
+            "afterTestsPassed": 15,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "airGapBlockedCount": 0
+          }
+        ],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 279.46
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 315.17,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 1,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "No dynamic divergence or before-only zero-wiring probe hit"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": false,
+        "caughtWithPostFixTests": false,
+        "caughtBy": [],
+        "missDiagnosis": "No dynamic divergence or before-only zero-wiring probe hit"
+      }
+    },
+    {
+      "id": "t3code-02",
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "08be7829df166d6758ff651a993ee3e2ec2de422",
+      "subject": "fix(server): a link forgotten mid-resolve says it is not linked (#36132)",
+      "category": "async-race-state",
+      "changedProdFiles": [
+        "apps/server/src/peer/PeerLinks.ts"
+      ],
+      "changedTestFiles": [
+        "apps/server/src/peer/PeerLinks.test.ts"
+      ],
+      "arm1Static": {
+        "elapsedMs": 224.38,
+        "diffStatus": "diverged",
+        "procsCompared": 44,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 1,
+        "auditAfterTotal": 1,
+        "auditGoneInChanged": 0,
+        "auditStayed": 1,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [
+          "chaos:unbounded-io-without-timeout@apps/server/src/peer/PeerMcpClient.ts:post"
+        ],
+        "caught": true
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [
+          "apps/server/src/peer/PeerLinks.test.ts"
+        ],
+        "postFixTestFiles": [
+          "apps/server/src/peer/PeerLinks.test.ts"
+        ],
+        "preFixRuns": [
+          {
+            "specFile": "apps/server/src/peer/PeerLinks.test.ts",
+            "targetFile": "apps/server/src/peer/PeerLinks.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"./imageMime.ts\" from /tmp/c9-snap-t3code-02-24148/before/apps/server/src",
+            "afterError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"./imageMime.ts\" from /tmp/c9-snap-t3code-02-24148/after/apps/server/src",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "postFixRuns": [
+          {
+            "specFile": "apps/server/src/peer/PeerLinks.test.ts",
+            "targetFile": "apps/server/src/peer/PeerLinks.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"./imageMime.ts\" from /tmp/c9-snap-t3code-02-24148/before/apps/server/src",
+            "afterError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"./imageMime.ts\" from /tmp/c9-snap-t3code-02-24148/after/apps/server/src",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 219.68,
+        "primaryFailureReason": "Test load error: Error: Zero-Adapter runtime: unresolved import \"./imageMime.ts\" from /tmp/c9-snap-t3code-02-24148/before/apps/server/src"
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 772.93,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 1,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "VM suite/module load blocked: Test load error: Error: Zero-Adapter runtime: unresolved import \"./imageMime.ts\" from /tmp/c9-snap-t3code-02-24148/before/apps/server/src"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "t3code-03",
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "d06ba271669e035dd4094497b367072ccc8986be",
+      "subject": "fix(device): Simlock viewer stops retrying an ended lease and keeps its reason (#35994)",
+      "category": "retry-lifecycle",
+      "changedProdFiles": [
+        "packages/client-runtime/src/device/stream.ts"
+      ],
+      "changedTestFiles": [
+        "packages/client-runtime/src/device/stream.test.ts"
+      ],
+      "arm1Static": {
+        "elapsedMs": 291.96,
+        "diffStatus": "diverged",
+        "procsCompared": 54,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [
+          "packages/client-runtime/src/device/stream.test.ts"
+        ],
+        "postFixTestFiles": [
+          "packages/client-runtime/src/device/stream.test.ts"
+        ],
+        "preFixRuns": [
+          {
+            "specFile": "packages/client-runtime/src/device/stream.test.ts",
+            "targetFile": "packages/client-runtime/src/device/stream.ts",
+            "beforeOk": true,
+            "afterOk": true,
+            "beforeTestsTotal": 16,
+            "beforeTestsPassed": 3,
+            "afterTestsTotal": 16,
+            "afterTestsPassed": 3,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "airGapBlockedCount": 0
+          }
+        ],
+        "postFixRuns": [
+          {
+            "specFile": "packages/client-runtime/src/device/stream.test.ts",
+            "targetFile": "packages/client-runtime/src/device/stream.ts",
+            "beforeOk": true,
+            "afterOk": true,
+            "beforeTestsTotal": 17,
+            "beforeTestsPassed": 3,
+            "afterTestsTotal": 17,
+            "afterTestsPassed": 3,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "airGapBlockedCount": 0
+          }
+        ],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 169.84
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 503.05,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 1,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "No dynamic divergence or before-only zero-wiring probe hit"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "t3code-04",
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "004f7a768f3f6bba8a4c435b076b7c826448d7ae",
+      "subject": "fix(server): interrupted SSH device bootstrap no longer leaks its forward (#35928)",
+      "category": "resource-leak",
+      "changedProdFiles": [
+        "apps/server/src/device/SshDeviceHost.ts"
+      ],
+      "changedTestFiles": [
+        "apps/server/src/device/SshDeviceHost.test.ts"
+      ],
+      "arm1Static": {
+        "elapsedMs": 212.83,
+        "diffStatus": "diverged",
+        "procsCompared": 15,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 2,
+        "auditAfterTotal": 2,
+        "auditGoneInChanged": 0,
+        "auditStayed": 2,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [
+          "chaos:unbounded-io-without-timeout@apps/server/src/device/DeviceHubOperations.ts:fetchJson",
+          "chaos:retry-loop-without-backoff@apps/server/src/device/SshDeviceHost.ts:connect"
+        ],
+        "caught": true
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [
+          "apps/server/src/device/SshDeviceHost.test.ts"
+        ],
+        "postFixTestFiles": [
+          "apps/server/src/device/SshDeviceHost.test.ts"
+        ],
+        "preFixRuns": [
+          {
+            "specFile": "apps/server/src/device/SshDeviceHost.test.ts",
+            "targetFile": "apps/server/src/device/SshDeviceHost.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: TypeError: vitest_1.it.effect.each is not a function. (In 'vitest_1.it.effect.each([\n    {\n        name: \"a Windows PowerShell login shell\",\n        exitCode: 1,\n ",
+            "afterError": "Test load error: TypeError: vitest_1.it.effect.each is not a function. (In 'vitest_1.it.effect.each([\n    {\n        name: \"a Windows PowerShell login shell\",\n        exitCode: 1,\n ",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "postFixRuns": [
+          {
+            "specFile": "apps/server/src/device/SshDeviceHost.test.ts",
+            "targetFile": "apps/server/src/device/SshDeviceHost.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: TypeError: vitest_1.it.effect.each is not a function. (In 'vitest_1.it.effect.each([\n    {\n        name: \"a Windows PowerShell login shell\",\n        exitCode: 1,\n ",
+            "afterError": "Test load error: TypeError: vitest_1.it.effect.each is not a function. (In 'vitest_1.it.effect.each([\n    {\n        name: \"a Windows PowerShell login shell\",\n        exitCode: 1,\n ",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 139.15,
+        "primaryFailureReason": "Test load error: TypeError: vitest_1.it.effect.each is not a function. (In 'vitest_1.it.effect.each([\n    {\n        name: \"a Windows PowerShell login shell\",\n        exitCode: 1,\n "
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 281.9,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 1,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "VM suite/module load blocked: Test load error: TypeError: vitest_1.it.effect.each is not a function. (In 'vitest_1.it.effect.each([\n    {\n        name: \"a Windows PowerShell login shell\",\n        exitCode: 1,\n "
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "t3code-05",
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "2e0bd97e86c700a59c9b5c35ea1b8bb85414161b",
+      "subject": "fix(server): Force stop no longer tears down a queued follow-up that started during cleanup (#31038)",
+      "category": "concurrency-cleanup-race",
+      "changedProdFiles": [
+        "apps/server/src/orchestration-v2/ProviderSessionManager.ts",
+        "apps/server/src/orchestration-v2/ThreadManagementService.ts",
+        "packages/contracts/src/orchestrationV2.ts"
+      ],
+      "changedTestFiles": [
+        "apps/server/src/orchestration-v2/ProviderSessionManager.test.ts",
+        "apps/server/src/orchestration-v2/ThreadStop.test.ts"
+      ],
+      "arm1Static": {
+        "elapsedMs": 745.1,
+        "diffStatus": "diverged",
+        "procsCompared": 143,
+        "divergedProcs": 4,
+        "auditBeforeTotal": 6,
+        "auditAfterTotal": 6,
+        "auditGoneInChanged": 0,
+        "auditStayed": 6,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [
+          "diskSchema:disk-io-in-loop@apps/server/src/orchestration-v2/ProviderSessionManager.ts:writeReleasedRuntimeRequestEvents",
+          "diskSchema:disk-io-in-loop@apps/server/src/orchestration-v2/ProviderSessionManager.ts:writeReleasedRuntimeRequestEvents",
+          "diskSchema:disk-io-in-loop@apps/server/src/orchestration-v2/ProviderSessionManager.ts:writeReleasedRuntimeRequestEvents",
+          "diskSchema:disk-io-in-loop@apps/server/src/orchestration-v2/ProviderSessionManager.ts:readReleasedProviderThreads",
+          "diskSchema:disk-io-in-loop@apps/server/src/orchestration-v2/ProviderSessionManager.ts:writeReleasedRosterEvents",
+          "chaos:retry-loop-without-backoff@apps/server/src/orchestration-v2/ProviderSessionManager.ts:writeReleasedRosterEvents"
+        ],
+        "caught": true
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [
+          "apps/server/src/orchestration-v2/ProviderSessionManager.test.ts",
+          "apps/server/src/orchestration-v2/ThreadManagementService.test.ts",
+          "apps/server/src/orchestration-v2/ThreadStop.test.ts",
+          "packages/contracts/src/orchestrationV2.test.ts"
+        ],
+        "postFixTestFiles": [
+          "apps/server/src/orchestration-v2/ProviderSessionManager.test.ts",
+          "apps/server/src/orchestration-v2/ThreadManagementService.test.ts",
+          "apps/server/src/orchestration-v2/ThreadStop.test.ts",
+          "packages/contracts/src/orchestrationV2.test.ts"
+        ],
+        "preFixRuns": [
+          {
+            "specFile": "apps/server/src/orchestration-v2/ProviderSessionManager.test.ts",
+            "targetFile": "apps/server/src/orchestration-v2/ProviderSessionManager.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"../cloud/pinnedRuntime.ts\" from /tmp/c9-snap-t3code-05-24148/before/apps/server/src/cli",
+            "afterError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"../cloud/pinnedRuntime.ts\" from /tmp/c9-snap-t3code-05-24148/after/apps/server/src/cli",
+            "airGapBlockedCount": 0
+          },
+          {
+            "specFile": "apps/server/src/orchestration-v2/ThreadManagementService.test.ts",
+            "targetFile": "apps/server/src/orchestration-v2/ThreadManagementService.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"../cloud/pinnedRuntime.ts\" from /tmp/c9-snap-t3code-05-24148/before/apps/server/src/cli",
+            "afterError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"../cloud/pinnedRuntime.ts\" from /tmp/c9-snap-t3code-05-24148/after/apps/server/src/cli",
+            "airGapBlockedCount": 0
+          },
+          {
+            "specFile": "apps/server/src/orchestration-v2/ThreadStop.test.ts",
+            "targetFile": "apps/server/src/orchestration-v2/ProviderSessionManager.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"./Errors.ts\" from /tmp/c9-snap-t3code-05-24148/before/apps/server/src/persistence",
+            "afterError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"./Errors.ts\" from /tmp/c9-snap-t3code-05-24148/after/apps/server/src/persistence",
+            "airGapBlockedCount": 0
+          },
+          {
+            "specFile": "packages/contracts/src/orchestrationV2.test.ts",
+            "targetFile": "packages/contracts/src/orchestrationV2.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"./sourceControl.ts\" from /tmp/c9-snap-t3code-05-24148/before/packages/contracts/src",
+            "afterError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"./sourceControl.ts\" from /tmp/c9-snap-t3code-05-24148/after/packages/contracts/src",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "postFixRuns": [
+          {
+            "specFile": "apps/server/src/orchestration-v2/ProviderSessionManager.test.ts",
+            "targetFile": "apps/server/src/orchestration-v2/ProviderSessionManager.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"../cloud/pinnedRuntime.ts\" from /tmp/c9-snap-t3code-05-24148/before/apps/server/src/cli",
+            "afterError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"../cloud/pinnedRuntime.ts\" from /tmp/c9-snap-t3code-05-24148/after/apps/server/src/cli",
+            "airGapBlockedCount": 0
+          },
+          {
+            "specFile": "apps/server/src/orchestration-v2/ThreadManagementService.test.ts",
+            "targetFile": "apps/server/src/orchestration-v2/ThreadManagementService.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"../cloud/pinnedRuntime.ts\" from /tmp/c9-snap-t3code-05-24148/before/apps/server/src/cli",
+            "afterError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"../cloud/pinnedRuntime.ts\" from /tmp/c9-snap-t3code-05-24148/after/apps/server/src/cli",
+            "airGapBlockedCount": 0
+          },
+          {
+            "specFile": "apps/server/src/orchestration-v2/ThreadStop.test.ts",
+            "targetFile": "apps/server/src/orchestration-v2/ProviderSessionManager.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"./Errors.ts\" from /tmp/c9-snap-t3code-05-24148/before/apps/server/src/persistence",
+            "afterError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"./Errors.ts\" from /tmp/c9-snap-t3code-05-24148/after/apps/server/src/persistence",
+            "airGapBlockedCount": 0
+          },
+          {
+            "specFile": "packages/contracts/src/orchestrationV2.test.ts",
+            "targetFile": "packages/contracts/src/orchestrationV2.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"./sourceControl.ts\" from /tmp/c9-snap-t3code-05-24148/before/packages/contracts/src",
+            "afterError": "Test load error: Error: Zero-Adapter runtime: unresolved import \"./sourceControl.ts\" from /tmp/c9-snap-t3code-05-24148/after/packages/contracts/src",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 1109.61,
+        "primaryFailureReason": "Test load error: Error: Zero-Adapter runtime: unresolved import \"../cloud/pinnedRuntime.ts\" from /tmp/c9-snap-t3code-05-24148/before/apps/server/src/cli"
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 5176.72,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 1,
+        "dynamicTwinExecutedTargets": 2,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "VM suite/module load blocked: Test load error: Error: Zero-Adapter runtime: unresolved import \"../cloud/pinnedRuntime.ts\" from /tmp/c9-snap-t3code-05-24148/before/apps/server/src/cli"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "t3code-06",
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "6bc3726eb3ba9775dd912a5d76eaab234a64be24",
+      "subject": "fix(ssh): a slow reconnect no longer replaces a healthy port forward (#35874)",
+      "category": "reconnect-race",
+      "changedProdFiles": [
+        "packages/ssh/src/tunnel.ts"
+      ],
+      "changedTestFiles": [
+        "packages/ssh/src/tunnel.test.ts"
+      ],
+      "arm1Static": {
+        "elapsedMs": 234.5,
+        "diffStatus": "equivalent",
+        "procsCompared": 37,
+        "divergedProcs": 0,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": false
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [
+          "packages/ssh/src/tunnel.test.ts"
+        ],
+        "postFixTestFiles": [
+          "packages/ssh/src/tunnel.test.ts"
+        ],
+        "preFixRuns": [
+          {
+            "specFile": "packages/ssh/src/tunnel.test.ts",
+            "targetFile": "packages/ssh/src/tunnel.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: TypeError: vitest_1.it.effect.skipIf is not a function. (In 'vitest_1.it.effect.skipIf(HostProcess.Platform.defaultValue() === \"win32\")', 'vitest_1.it.effect.skipI",
+            "afterError": "Test load error: TypeError: vitest_1.it.effect.skipIf is not a function. (In 'vitest_1.it.effect.skipIf(HostProcess.Platform.defaultValue() === \"win32\")', 'vitest_1.it.effect.skipI",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "postFixRuns": [
+          {
+            "specFile": "packages/ssh/src/tunnel.test.ts",
+            "targetFile": "packages/ssh/src/tunnel.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: TypeError: vitest_1.it.effect.skipIf is not a function. (In 'vitest_1.it.effect.skipIf(HostProcess.Platform.defaultValue() === \"win32\")', 'vitest_1.it.effect.skipI",
+            "afterError": "Test load error: TypeError: vitest_1.it.effect.skipIf is not a function. (In 'vitest_1.it.effect.skipIf(HostProcess.Platform.defaultValue() === \"win32\")', 'vitest_1.it.effect.skipI",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 204.82,
+        "primaryFailureReason": "Test load error: TypeError: vitest_1.it.effect.skipIf is not a function. (In 'vitest_1.it.effect.skipIf(HostProcess.Platform.defaultValue() === \"win32\")', 'vitest_1.it.effect.skipI"
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 267.49,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 1,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "VM suite/module load blocked: Test load error: TypeError: vitest_1.it.effect.skipIf is not a function. (In 'vitest_1.it.effect.skipIf(HostProcess.Platform.defaultValue() === \"win32\")', 'vitest_1.it.effect.skipI"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": false,
+        "caughtWithPostFixTests": false,
+        "caughtBy": [],
+        "missDiagnosis": "VM suite/module load blocked: Test load error: TypeError: vitest_1.it.effect.skipIf is not a function. (In 'vitest_1.it.effect.skipIf(HostProcess.Platform.defaultValue() === \"win32\")', 'vitest_1.it.effect.skipI"
+      }
+    },
+    {
+      "id": "t3code-07",
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "47a99882999c4927fcab8d27ed8d5c2587ccabc5",
+      "subject": "fix(server): server updates retry when a release download fails briefly (#33896)",
+      "category": "retry-network",
+      "changedProdFiles": [
+        "apps/server/src/cloud/pinnedRuntime.ts"
+      ],
+      "changedTestFiles": [
+        "apps/server/src/cloud/pinnedRuntime.test.ts",
+        "apps/server/src/cloud/selfUpdate.test.ts"
+      ],
+      "arm1Static": {
+        "elapsedMs": 268.52,
+        "diffStatus": "diverged",
+        "procsCompared": 23,
+        "divergedProcs": 3,
+        "auditBeforeTotal": 1,
+        "auditAfterTotal": 1,
+        "auditGoneInChanged": 0,
+        "auditStayed": 1,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [
+          "audit:destructive-effect-before-commit@apps/server/src/cloud/pinnedRuntime.ts:installPinnedRuntime"
+        ],
+        "caught": true
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [
+          "apps/server/src/cloud/pinnedRuntime.test.ts",
+          "apps/server/src/cloud/selfUpdate.test.ts"
+        ],
+        "postFixTestFiles": [
+          "apps/server/src/cloud/pinnedRuntime.test.ts",
+          "apps/server/src/cloud/selfUpdate.test.ts"
+        ],
+        "preFixRuns": [
+          {
+            "specFile": "apps/server/src/cloud/pinnedRuntime.test.ts",
+            "targetFile": "apps/server/src/cloud/pinnedRuntime.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: TypeError: undefined is not an object (evaluating 'it.effect')",
+            "afterError": "Test load error: TypeError: undefined is not an object (evaluating 'it.effect')",
+            "airGapBlockedCount": 0
+          },
+          {
+            "specFile": "apps/server/src/cloud/selfUpdate.test.ts",
+            "targetFile": "apps/server/src/cloud/pinnedRuntime.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: TypeError: undefined is not an object (evaluating 'it.effect')",
+            "afterError": "Test load error: TypeError: undefined is not an object (evaluating 'it.effect')",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "postFixRuns": [
+          {
+            "specFile": "apps/server/src/cloud/pinnedRuntime.test.ts",
+            "targetFile": "apps/server/src/cloud/pinnedRuntime.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: TypeError: undefined is not an object (evaluating 'it.effect')",
+            "afterError": "Test load error: TypeError: undefined is not an object (evaluating 'it.effect')",
+            "airGapBlockedCount": 0
+          },
+          {
+            "specFile": "apps/server/src/cloud/selfUpdate.test.ts",
+            "targetFile": "apps/server/src/cloud/pinnedRuntime.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: TypeError: undefined is not an object (evaluating 'it.effect')",
+            "afterError": "Test load error: TypeError: undefined is not an object (evaluating 'it.effect')",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 561.12,
+        "primaryFailureReason": "Test load error: TypeError: undefined is not an object (evaluating 'it.effect')"
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 200.83,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 1,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "VM suite/module load blocked: Test load error: TypeError: undefined is not an object (evaluating 'it.effect')"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "t3code-08",
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "3406bd78d482d3a8700a84b5ef42981e671c2d06",
+      "subject": "fix(server): background status fetch no longer breaks a concurrent git pull (#26568)",
+      "category": "concurrent-lock-vcs",
+      "changedProdFiles": [
+        "apps/server/src/vcs/GitVcsDriverCore.ts"
+      ],
+      "changedTestFiles": [
+        "apps/server/src/vcs/GitVcsDriverCore.test.ts"
+      ],
+      "arm1Static": {
+        "elapsedMs": 839.62,
+        "diffStatus": "equivalent",
+        "procsCompared": 153,
+        "divergedProcs": 0,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": false
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [
+          "apps/server/src/vcs/GitVcsDriverCore.test.ts"
+        ],
+        "postFixTestFiles": [
+          "apps/server/src/vcs/GitVcsDriverCore.test.ts"
+        ],
+        "preFixRuns": [
+          {
+            "specFile": "apps/server/src/vcs/GitVcsDriverCore.test.ts",
+            "targetFile": "apps/server/src/vcs/GitVcsDriverCore.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: TypeError: vitest_1.it.effect.each is not a function. (In 'vitest_1.it.effect.each([\"root\", \"nested\", \"worktree\"])', 'vitest_1.it.effect.each' is undefined)",
+            "afterError": "Test load error: TypeError: vitest_1.it.effect.each is not a function. (In 'vitest_1.it.effect.each([\"root\", \"nested\", \"worktree\"])', 'vitest_1.it.effect.each' is undefined)",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "postFixRuns": [
+          {
+            "specFile": "apps/server/src/vcs/GitVcsDriverCore.test.ts",
+            "targetFile": "apps/server/src/vcs/GitVcsDriverCore.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: TypeError: vitest_1.it.effect.each is not a function. (In 'vitest_1.it.effect.each([\"root\", \"nested\", \"worktree\"])', 'vitest_1.it.effect.each' is undefined)",
+            "afterError": "Test load error: TypeError: vitest_1.it.effect.each is not a function. (In 'vitest_1.it.effect.each([\"root\", \"nested\", \"worktree\"])', 'vitest_1.it.effect.each' is undefined)",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 960.77,
+        "primaryFailureReason": "Test load error: TypeError: vitest_1.it.effect.each is not a function. (In 'vitest_1.it.effect.each([\"root\", \"nested\", \"worktree\"])', 'vitest_1.it.effect.each' is undefined)"
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 2036.44,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 1,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "VM suite/module load blocked: Test load error: TypeError: vitest_1.it.effect.each is not a function. (In 'vitest_1.it.effect.each([\"root\", \"nested\", \"worktree\"])', 'vitest_1.it.effect.each' is undefined)"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": false,
+        "caughtWithPostFixTests": false,
+        "caughtBy": [],
+        "missDiagnosis": "VM suite/module load blocked: Test load error: TypeError: vitest_1.it.effect.each is not a function. (In 'vitest_1.it.effect.each([\"root\", \"nested\", \"worktree\"])', 'vitest_1.it.effect.each' is undefined)"
+      }
+    },
+    {
+      "id": "t3code-09",
+      "repo": "t3code",
+      "language": "ts",
+      "sha": "1c44b29395e23bd1eb3a437443893b777b0e0a6d",
+      "subject": "fix(server): migrate-dev-db refuses unimported legacy threads (#23191)",
+      "category": "db-migration-guard",
+      "changedProdFiles": [
+        "apps/server/scripts/migrate-dev-db.ts"
+      ],
+      "changedTestFiles": [
+        "apps/server/scripts/migrate-dev-db.test.ts"
+      ],
+      "arm1Static": {
+        "elapsedMs": 177.87,
+        "diffStatus": "diverged",
+        "procsCompared": 23,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [
+          "apps/server/scripts/migrate-dev-db.test.ts"
+        ],
+        "postFixTestFiles": [
+          "apps/server/scripts/migrate-dev-db.test.ts"
+        ],
+        "preFixRuns": [
+          {
+            "specFile": "apps/server/scripts/migrate-dev-db.test.ts",
+            "targetFile": "apps/server/scripts/migrate-dev-db.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: SyntaxError: Invalid character: '#'",
+            "afterError": "Test load error: SyntaxError: Invalid character: '#'",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "postFixRuns": [
+          {
+            "specFile": "apps/server/scripts/migrate-dev-db.test.ts",
+            "targetFile": "apps/server/scripts/migrate-dev-db.ts",
+            "beforeOk": false,
+            "afterOk": false,
+            "beforeTestsTotal": 0,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 0,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "beforeError": "Test load error: SyntaxError: Invalid character: '#'",
+            "afterError": "Test load error: SyntaxError: Invalid character: '#'",
+            "airGapBlockedCount": 0
+          }
+        ],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 150.72,
+        "primaryFailureReason": "Test load error: SyntaxError: Invalid character: '#'"
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 147.7,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 1,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "VM suite/module load blocked: Test load error: SyntaxError: Invalid character: '#'"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "emailmcp-01",
+      "repo": "email-mcp",
+      "language": "ts",
+      "sha": "bf34efcc297cb06b937b0424814117208f32e21a",
+      "subject": "fix: resolve race condition, escapeAS newlines, and redundant null coalescing",
+      "category": "race-condition-escaping",
+      "changedProdFiles": [
+        "src/services/local-calendar.service.ts",
+        "src/services/reminders.service.ts",
+        "src/tools/calendar.tool.ts",
+        "src/utils/calendar-state.ts"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 352.05,
+        "diffStatus": "diverged",
+        "procsCompared": 55,
+        "divergedProcs": 6,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [
+          "src/services/local-calendar.service.test.ts"
+        ],
+        "postFixTestFiles": [
+          "src/services/local-calendar.service.test.ts"
+        ],
+        "preFixRuns": [
+          {
+            "specFile": "src/services/local-calendar.service.test.ts",
+            "targetFile": "src/services/local-calendar.service.ts",
+            "beforeOk": true,
+            "afterOk": true,
+            "beforeTestsTotal": 9,
+            "beforeTestsPassed": 9,
+            "afterTestsTotal": 9,
+            "afterTestsPassed": 9,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "airGapBlockedCount": 0
+          }
+        ],
+        "postFixRuns": [
+          {
+            "specFile": "src/services/local-calendar.service.test.ts",
+            "targetFile": "src/services/local-calendar.service.ts",
+            "beforeOk": true,
+            "afterOk": true,
+            "beforeTestsTotal": 9,
+            "beforeTestsPassed": 9,
+            "afterTestsTotal": 9,
+            "afterTestsPassed": 9,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "airGapBlockedCount": 0
+          }
+        ],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 52.48
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 192.22,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 4,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "No dynamic divergence or before-only zero-wiring probe hit"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "emailmcp-02",
+      "repo": "email-mcp",
+      "language": "ts",
+      "sha": "bd6f94d6f0d1f7f4beca5aa8061f2892a40f0ce0",
+      "subject": "fix(labels): fix critical parameter swap and multiple label bugs",
+      "category": "param-swap-logic",
+      "changedProdFiles": [
+        "src/services/hooks.service.ts",
+        "src/services/imap.service.ts",
+        "src/services/label-strategy.ts",
+        "src/tools/label.tool.ts"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 539.37,
+        "diffStatus": "diverged",
+        "procsCompared": 67,
+        "divergedProcs": 2,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [
+          "src/services/imap.service.test.ts"
+        ],
+        "postFixTestFiles": [
+          "src/services/imap.service.test.ts"
+        ],
+        "preFixRuns": [
+          {
+            "specFile": "src/services/imap.service.test.ts",
+            "targetFile": "src/services/imap.service.ts",
+            "beforeOk": true,
+            "afterOk": true,
+            "beforeTestsTotal": 8,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 8,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "airGapBlockedCount": 0
+          }
+        ],
+        "postFixRuns": [
+          {
+            "specFile": "src/services/imap.service.test.ts",
+            "targetFile": "src/services/imap.service.ts",
+            "beforeOk": true,
+            "afterOk": true,
+            "beforeTestsTotal": 8,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 8,
+            "afterTestsPassed": 0,
+            "traceDivergedCount": 0,
+            "changedChannels": [],
+            "regressionFailBeforePassAfter": false,
+            "airGapBlockedCount": 0
+          }
+        ],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 97.31
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 668.34,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 4,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "No dynamic divergence or before-only zero-wiring probe hit"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "emailmcp-03",
+      "repo": "email-mcp",
+      "language": "ts",
+      "sha": "7847da07b4241e73282b2a36a9dd1a362dfb8656",
+      "subject": "fix: defer post-connect work until MCP handshake completes",
+      "category": "handshake-ordering",
+      "changedProdFiles": [
+        "src/logging.ts",
+        "src/main.ts"
+      ],
+      "changedTestFiles": [
+        "src/logging.test.ts"
+      ],
+      "arm1Static": {
+        "elapsedMs": 84.27,
+        "diffStatus": "diverged",
+        "procsCompared": 5,
+        "divergedProcs": 3,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [],
+        "postFixTestFiles": [
+          "src/logging.test.ts"
+        ],
+        "preFixRuns": [],
+        "postFixRuns": [
+          {
+            "specFile": "src/logging.test.ts",
+            "targetFile": "src/logging.ts",
+            "beforeOk": true,
+            "afterOk": true,
+            "beforeTestsTotal": 5,
+            "beforeTestsPassed": 0,
+            "afterTestsTotal": 5,
+            "afterTestsPassed": 5,
+            "traceDivergedCount": 5,
+            "changedChannels": [
+              "boundaryCalls",
+              "exportReturns",
+              "test-status"
+            ],
+            "regressionFailBeforePassAfter": true,
+            "airGapBlockedCount": 0
+          }
+        ],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": true,
+        "postFixCaughtBy5ChannelDiff": true,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 23.65
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 50.9,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 0,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "No dynamic divergence or before-only zero-wiring probe hit"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static",
+          "arm2b-postfix-test-fail",
+          "arm2b-postfix-5ch-diff"
+        ]
+      }
+    },
+    {
+      "id": "emailmcp-04",
+      "repo": "email-mcp",
+      "language": "ts",
+      "sha": "3c44c226e7b3bf2666479e4d5761c8777d8c5e9c",
+      "subject": "fix: virtual folder detection and find_email_folder reliability",
+      "category": "lookup-reliability",
+      "changedProdFiles": [
+        "src/services/imap.service.ts"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 337.79,
+        "diffStatus": "diverged",
+        "procsCompared": 46,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [],
+        "postFixTestFiles": [],
+        "preFixRuns": [],
+        "postFixRuns": [],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 0,
+        "primaryFailureReason": "no unit test files in commit or repo"
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 164.25,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 0,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "VM suite/module load blocked: no unit test files in commit or repo"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "anythingllm-01",
+      "repo": "anything-llm",
+      "language": "js",
+      "sha": "a048cf451a4acff86812d3e2fb5553385fd9ceaa",
+      "subject": "hot fix storage path for unix",
+      "category": "storage-path-bug",
+      "changedProdFiles": [
+        "server/endpoints/utils.js",
+        "server/utils/vectorDbProviders/weaviate/index.js"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 210.42,
+        "diffStatus": "diverged",
+        "procsCompared": 26,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [],
+        "postFixTestFiles": [],
+        "preFixRuns": [],
+        "postFixRuns": [],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 0,
+        "primaryFailureReason": "no unit test files in commit or repo"
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 189,
+        "airGapBlockedCount": 4,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 0,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "VM suite/module load blocked: no unit test files in commit or repo"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "anythingllm-02",
+      "repo": "anything-llm",
+      "language": "js",
+      "sha": "82d132427cc7dea00546d6891f5be2353f4aa3eb",
+      "subject": "dump error message to frontend instead of generic error (#114)",
+      "category": "error-propagation",
+      "changedProdFiles": [
+        "frontend/src/components/WorkspaceChat/ChatContainer/index.jsx",
+        "frontend/src/utils/chat/index.js",
+        "server/endpoints/chat.js",
+        "server/utils/openAi/index.js"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 204.17,
+        "diffStatus": "diverged",
+        "procsCompared": 9,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm2Tests": {
+        "preFixTestFiles": [],
+        "postFixTestFiles": [],
+        "preFixRuns": [],
+        "postFixRuns": [],
+        "preFixCaughtByFailure": false,
+        "preFixCaughtBy5ChannelDiff": false,
+        "postFixCaughtByFailure": false,
+        "postFixCaughtBy5ChannelDiff": false,
+        "airGapBlockedCount": 0,
+        "elapsedMs": 0,
+        "primaryFailureReason": "no unit test files in commit or repo"
+      },
+      "arm3DynamicHybrid": {
+        "elapsedMs": 120.08,
+        "airGapBlockedCount": 0,
+        "beforeConfirmed": 0,
+        "afterConfirmed": 0,
+        "beforeDynamicOnly": 0,
+        "afterDynamicOnly": 0,
+        "beforeRefutedStaticFps": 0,
+        "afterRefutedStaticFps": 0,
+        "dynamicFindingsGoneAfterFix": [],
+        "dynamicFindingsNewAfterFix": [],
+        "dynamicTwinBehavioralDiffCount": 0,
+        "dynamicTwinReusedTargets": 0,
+        "dynamicTwinExecutedTargets": 0,
+        "dynamicCaughtZeroNewTests": false,
+        "staticTimeoutFpRefutedCount": 0,
+        "missOrSkipReason": "VM suite/module load blocked: no unit test files in commit or repo"
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "pageindex-01",
+      "repo": "PageIndex",
+      "language": "py",
+      "sha": "ac9ceaf2eece5b41151a332f77fdc523c5dafb63",
+      "subject": "fix: prevent infinite loop in extract_toc_content",
+      "category": "infinite-loop",
+      "changedProdFiles": [
+        "pageindex/page_index.py"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 260.92,
+        "diffStatus": "diverged",
+        "procsCompared": 39,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 3,
+        "auditAfterTotal": 3,
+        "auditGoneInChanged": 0,
+        "auditStayed": 3,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [
+          "chaos:unbounded-io-without-timeout@pageindex/utils.py:ChatGPT_API_with_finish_reason",
+          "chaos:unbounded-io-without-timeout@pageindex/utils.py:ChatGPT_API",
+          "chaos:unbounded-io-without-timeout@pageindex/utils.py:ChatGPT_API_async"
+        ],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "pageindex-02",
+      "repo": "PageIndex",
+      "language": "py",
+      "sha": "f413c66fee0bfbb7291c389333f9cc1adac68d57",
+      "subject": "fix: prevent KeyError crash and context exhaustion in TOC processing (#188)",
+      "category": "keyerror-crash-context",
+      "changedProdFiles": [
+        "pageindex/page_index.py"
+      ],
+      "changedTestFiles": [
+        "tests/test_issue_163.py"
+      ],
+      "arm1Static": {
+        "elapsedMs": 358.63,
+        "diffStatus": "diverged",
+        "procsCompared": 51,
+        "divergedProcs": 14,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "pageindex-03",
+      "repo": "PageIndex",
+      "language": "py",
+      "sha": "87962b4d421de3cf37439341df4a80f6d806abbf",
+      "subject": "fix: make ChatGPT_API_with_finish_reason return consistent tuple",
+      "category": "return-contract-error",
+      "changedProdFiles": [
+        "pageindex/utils.py"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 103.34,
+        "diffStatus": "diverged",
+        "procsCompared": 66,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 3,
+        "auditAfterTotal": 3,
+        "auditGoneInChanged": 0,
+        "auditStayed": 3,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [
+          "chaos:unbounded-io-without-timeout@pageindex/utils.py:ChatGPT_API_with_finish_reason",
+          "chaos:unbounded-io-without-timeout@pageindex/utils.py:ChatGPT_API",
+          "chaos:unbounded-io-without-timeout@pageindex/utils.py:ChatGPT_API_async"
+        ],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "pageindex-04",
+      "repo": "PageIndex",
+      "language": "py",
+      "sha": "85f17f9955edc2318cab3a0afff0e3c00184af8c",
+      "subject": "Fix list_index variable shadowing in fix_incorrect_toc",
+      "category": "variable-shadowing",
+      "changedProdFiles": [
+        "pageindex/page_index.py"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 212.21,
+        "diffStatus": "diverged",
+        "procsCompared": 39,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 3,
+        "auditAfterTotal": 3,
+        "auditGoneInChanged": 0,
+        "auditStayed": 3,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [
+          "chaos:unbounded-io-without-timeout@pageindex/utils.py:ChatGPT_API_with_finish_reason",
+          "chaos:unbounded-io-without-timeout@pageindex/utils.py:ChatGPT_API",
+          "chaos:unbounded-io-without-timeout@pageindex/utils.py:ChatGPT_API_async"
+        ],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "pageindex-05",
+      "repo": "PageIndex",
+      "language": "py",
+      "sha": "b625906c788f6b3b15b3a5e832750fe22b256405",
+      "subject": "fix(security): harden document boundary validation",
+      "category": "boundary-validation",
+      "changedProdFiles": [
+        "pageindex/page_index.py"
+      ],
+      "changedTestFiles": [
+        "tests/test_page_index.py"
+      ],
+      "arm1Static": {
+        "elapsedMs": 297.03,
+        "diffStatus": "diverged",
+        "procsCompared": 58,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "pageindex-06",
+      "repo": "PageIndex",
+      "language": "py",
+      "sha": "564bc97c0fe40d804cd6cce08df113aa09ad269a",
+      "subject": "Chat process follow-ups: a mid-stream error raises, .events survives partial reads, bad show_process chokes first (#470)",
+      "category": "stream-error-handling",
+      "changedProdFiles": [
+        "pageindex/client.py",
+        "pageindex/cloud_api.py",
+        "pageindex/local_chat.py"
+      ],
+      "changedTestFiles": [
+        "tests/test_client.py",
+        "tests/test_local_chat.py"
+      ],
+      "arm1Static": {
+        "elapsedMs": 387.61,
+        "diffStatus": "diverged",
+        "procsCompared": 124,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 1,
+        "auditAfterTotal": 1,
+        "auditGoneInChanged": 0,
+        "auditStayed": 1,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [
+          "chaos:unbounded-io-without-timeout@pageindex/cloud_api.py:submit_document"
+        ],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "pageindex-07",
+      "repo": "PageIndex",
+      "language": "py",
+      "sha": "eba75a30d5ad4dc508f780e21dfa547756bf7c60",
+      "subject": "fix(flash): expand asks again after a reply it cannot parse (#571)",
+      "category": "parse-retry",
+      "changedProdFiles": [
+        "pageindex/tree_optimize.py"
+      ],
+      "changedTestFiles": [
+        "tests/test_tree_format.py"
+      ],
+      "arm1Static": {
+        "elapsedMs": 212.55,
+        "diffStatus": "diverged",
+        "procsCompared": 61,
+        "divergedProcs": 2,
+        "auditBeforeTotal": 1,
+        "auditAfterTotal": 1,
+        "auditGoneInChanged": 0,
+        "auditStayed": 1,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [
+          "chaos:unbounded-io-without-timeout@pageindex/cloud_api.py:submit_document"
+        ],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "pageindex-08",
+      "repo": "PageIndex",
+      "language": "py",
+      "sha": "2fade4e4eea96e08535e254445c0f5dae05f7706",
+      "subject": "fix(cloud): submit_document(mode=) accepts only \"standard\" and \"flash\"",
+      "category": "input-validation",
+      "changedProdFiles": [
+        "pageindex/client.py",
+        "pageindex/cloud_api.py"
+      ],
+      "changedTestFiles": [
+        "tests/test_client.py"
+      ],
+      "arm1Static": {
+        "elapsedMs": 257.1,
+        "diffStatus": "diverged",
+        "procsCompared": 85,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 1,
+        "auditAfterTotal": 1,
+        "auditGoneInChanged": 0,
+        "auditStayed": 1,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [
+          "chaos:unbounded-io-without-timeout@pageindex/cloud_api.py:submit_document"
+        ],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "agenthub-01",
+      "repo": "agenthub",
+      "language": "go",
+      "sha": "1008281b0b34ceee4f064df4348fd047d6f16d82",
+      "subject": "harden against abuse: rate limits, size limits, input validation",
+      "category": "rate-size-validation",
+      "changedProdFiles": [
+        "cmd/agenthub-server/main.go",
+        "internal/server/board_handlers.go",
+        "internal/server/git_handlers.go",
+        "internal/server/server.go"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 294.05,
+        "diffStatus": "diverged",
+        "procsCompared": 23,
+        "divergedProcs": 7,
+        "auditBeforeTotal": 4,
+        "auditAfterTotal": 4,
+        "auditGoneInChanged": 0,
+        "auditStayed": 4,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [
+          "ioWorld:uncertain-commit-no-reconcile@internal/server/git_handlers.go:handleGitPush",
+          "diskSchema:disk-io-in-loop@internal/server/git_handlers.go:handleGitPush",
+          "diskSchema:disk-io-in-loop@internal/server/git_handlers.go:handleGitPush",
+          "diskSchema:disk-io-in-loop@internal/server/git_handlers.go:handleGitPush"
+        ],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "redmine-01",
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "f287076869755955da0edbc7e4716172e23cdb46",
+      "subject": "fix(config): enhance configuration loading logic to prioritize local settings and improve error handling",
+      "category": "config-loading-error",
+      "changedProdFiles": [
+        "internal/config/config.go"
+      ],
+      "changedTestFiles": [
+        "internal/config/config_test.go"
+      ],
+      "arm1Static": {
+        "elapsedMs": 84.18,
+        "diffStatus": "diverged",
+        "procsCompared": 23,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "redmine-02",
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "a585da81e4517db0b84853f7de6d8df98ff2e932",
+      "subject": "Fix error messages to use lowercase and handle missing config file gracefully",
+      "category": "missing-file-error",
+      "changedProdFiles": [
+        "internal/config/config.go"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 76.82,
+        "diffStatus": "diverged",
+        "procsCompared": 20,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "redmine-03",
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "01d4e6b11cc11a28562003fa9ad67ac91f0e6591",
+      "subject": "fix #85",
+      "category": "api-helper-bug",
+      "changedProdFiles": [
+        "internal/cmd/project/helpers.go"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 94.77,
+        "diffStatus": "diverged",
+        "procsCompared": 3,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "redmine-04",
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "1c8c4ffb85733bc1474a5348ccadcf59120f6c43",
+      "subject": "better error handling on edit fixed #32",
+      "category": "error-handling",
+      "changedProdFiles": [
+        "internal/cmd/issue/edit.go"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 171.12,
+        "diffStatus": "diverged",
+        "procsCompared": 12,
+        "divergedProcs": 1,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "redmine-05",
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "9aca76205238ff42146b659a4ff092f566cb3cc4",
+      "subject": "Bugfix #26",
+      "category": "logic-bug",
+      "changedProdFiles": [
+        "internal/print/list.go"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 71.33,
+        "diffStatus": "diverged",
+        "procsCompared": 8,
+        "divergedProcs": 8,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": true
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": true,
+        "caughtWithPostFixTests": true,
+        "caughtBy": [
+          "arm1-static"
+        ]
+      }
+    },
+    {
+      "id": "redmine-06",
+      "repo": "redmine-cli",
+      "language": "go",
+      "sha": "6f5a76c523c361b193bae883a07e8f86e4ab0c1f",
+      "subject": "fix #37",
+      "category": "issue-view-bug",
+      "changedProdFiles": [
+        "internal/cmd/issue/view.go",
+        "internal/util/util.go"
+      ],
+      "changedTestFiles": [],
+      "arm1Static": {
+        "elapsedMs": 171.51,
+        "diffStatus": "equivalent",
+        "procsCompared": 15,
+        "divergedProcs": 0,
+        "auditBeforeTotal": 0,
+        "auditAfterTotal": 0,
+        "auditGoneInChanged": 0,
+        "auditStayed": 0,
+        "auditNewAfterFix": 0,
+        "auditStayedKinds": [],
+        "caught": false
+      },
+      "arm4Union": {
+        "caughtZeroNewTests": false,
+        "caughtWithPostFixTests": false,
+        "caughtBy": [],
+        "missDiagnosis": "non-JS/TS static miss (Python/Go dynamic runtime out of JS/TS VM scope)"
+      }
+    }
+  ]
+}

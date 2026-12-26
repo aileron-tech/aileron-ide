@@ -1,0 +1,14 @@
+# Build context of deploy/onprem/Dockerfile: only what the image needs. BuildKit reads this file for
+# `docker build -f deploy/onprem/Dockerfile .` instead of a .dockerignore at the repository root.
+*
+!aileron-agent/package.json
+!aileron-agent/bun.lock
+!aileron-agent/tsconfig.json
+!aileron-agent/src
+!aileron-ide/package.json
+!aileron-ide/bun.lock
+!aileron-ide/tsconfig.json
+!aileron-ide/src
+!deploy/onprem/pilot-scorecard.ts
+!deploy/onprem/entrypoint.sh
+!deploy/onprem/wheelhouse

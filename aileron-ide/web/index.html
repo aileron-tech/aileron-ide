@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta id="meta-theme-color" name="theme-color" content="#f7f7f4" />
+    <title>Aileron Twin Studio</title>
+    <script>
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("aileron-theme");
+        } catch (e) {}
+        var mode = saved === "dark" ? "dark" : "light";
+        document.documentElement.classList.add(mode);
+        var cs = document.querySelector('meta[name="color-scheme"]');
+        if (cs) cs.setAttribute("content", mode);
+        var meta = document.getElementById("meta-theme-color");
+        if (meta) meta.setAttribute("content", mode === "dark" ? "#04080f" : "#f7f7f4");
+      })();
+    </script>
+  </head>
+  <body class="bg-grid min-h-screen antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
