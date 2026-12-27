@@ -3,7 +3,7 @@
 
 import { createHash } from "node:crypto";
 
-type Step = { readonly id: string; readonly after: readonly string[] };
+import { causalEdges, prerequisites, type CausalStep as Step } from "./behavior-ir-v2/causality.ts";
 type Scope = {
   readonly revision: string;
   readonly run: string;
@@ -24,7 +24,7 @@ export function checkOrder(
       e.operation === rule.operation &&
       e.attempt === rule.attempt,
   );
-  const links = new Map(local.map((e) => [e.id, e.after]));
+  const links = new Map(local.map((e) => [e.id, prerequisites(e)]));
   if (
     !rule.revision ||
     !rule.run ||
@@ -37,15 +37,15 @@ export function checkOrder(
     !links.has(rule.after)
   )
     return "unknown";
-  const degree = new Map(local.map((e) => [e.id, e.after.length]));
+  const degree = new Map(local.map((e) => [e.id, prerequisites(e).length]));
   const children = new Map(local.map((e) => [e.id, [] as string[]]));
   for (const event of local) {
-    for (const from of event.after) {
+    for (const from of prerequisites(event)) {
       if (!from || !children.has(from)) return "unknown";
       children.get(from)!.push(event.id);
     }
   }
-  const queue = local.filter((e) => !e.after.length).map((e) => e.id);
+  const queue = local.filter((e) => !prerequisites(e).length).map((e) => e.id);
   const before = new Set([rule.before]);
   const after = new Set([rule.after]);
   for (const src of queue) {
@@ -71,7 +71,7 @@ export function* schedules(events: readonly Step[]): Generator<readonly string[]
       return;
     }
     for (const step of events) {
-      if (!prefix.includes(step.id) && step.after.every((id) => prefix.includes(id)))
+      if (!prefix.includes(step.id) && prerequisites(step).every((id) => prefix.includes(id)))
         yield* walk([...prefix, step.id]);
     }
   }
@@ -84,24 +84,25 @@ type Summary = Terminal & { readonly cost: number; readonly path: string };
 type Trace = Scope & {
   readonly complete: boolean;
   readonly nodes: readonly Observation[];
-  readonly edges: readonly { source: string; target: string; kind: "happens-before" | "terminates-at" }[];
+  readonly edges: readonly { source: string; target: string; kind: "happens-before" | "derived-from" | "terminates-at" }[];
   readonly terminals: readonly Summary[];
 };
 
 function causalPaths(nodes: readonly Observation[]) {
   const summaries = new Map<string, string>();
   const byId = new Map(nodes.map((n) => [n.id, n]));
-  const degree = new Map(nodes.map((n) => [n.id, n.after.length]));
+  const degree = new Map(nodes.map((n) => [n.id, prerequisites(n).length]));
   const followers = new Map(nodes.map((n) => [n.id, [] as string[]]));
-  for (const n of nodes) for (const prev of n.after) followers.get(prev)?.push(n.id);
-  const ready = nodes.filter((n) => !n.after.length).map((n) => n.id);
+  for (const n of nodes) for (const prev of prerequisites(n)) followers.get(prev)?.push(n.id);
+  const ready = nodes.filter((n) => !prerequisites(n).length).map((n) => n.id);
   for (const id of ready) {
     const node = byId.get(id)!;
     const parents = node.after.map((p) => summaries.get(p)).sort();
+    const inputs = node.derivedFrom?.map((p) => summaries.get(p)).sort();
     summaries.set(
       id,
       createHash("sha256")
-        .update(JSON.stringify([node.label, parents]))
+        .update(JSON.stringify(inputs?.length ? [node.label, parents, inputs] : [node.label, parents]))
         .digest("hex"),
     );
     for (const child of followers.get(id)!) {
@@ -130,7 +131,7 @@ export function traceGraph(scope: Scope, nodes: readonly Observation[]): Trace {
     byId.size === nodes.length
   );
   for (const n of nodes) {
-    for (const from of n.after) edges.push({ source: from, target: n.id, kind: "happens-before" });
+    edges.push(...causalEdges(n));
     if (!n.terminal) continue;
     const { key, outcome } = n.terminal;
     if (keys.has(key) || !key || !outcome || outcome === "unknown") complete = false;
@@ -148,7 +149,7 @@ export function traceGraph(scope: Scope, nodes: readonly Observation[]): Trace {
       }
       slice.set(id, node);
       reached.add(id);
-      for (const prev of node.after) stack.push(prev);
+      for (const prev of prerequisites(node)) stack.push(prev);
     }
     const path = paths.get(n.id) ?? "unknown";
     terminals.push({ key, outcome, cost: slice.size, path });

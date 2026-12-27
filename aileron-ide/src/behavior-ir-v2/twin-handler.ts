@@ -157,6 +157,29 @@ const runBranchesSequential = <W>(
   return Ok({ values, world, trace: collected, steps: totalSteps });
 };
 
+// Registry worlds contain Maps. JSON.stringify loses every entry and makes
+// conflicting writes look identical. Compare data recursively, ignoring key order.
+function sameWorld(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) return true;
+  if (!a || !b || typeof a !== "object" || typeof b !== "object") return false;
+  if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+  if (a instanceof Map && b instanceof Map) {
+    if (a.size !== b.size) return false;
+    for (const [key, value] of a) {
+      if (!b.has(key) || !sameWorld(value, b.get(key))) return false;
+    }
+    return true;
+  }
+  if (a instanceof Set && b instanceof Set) {
+    return a.size === b.size && Array.from(a).every(value => b.has(value));
+  }
+  if (a instanceof Date && b instanceof Date) return a.getTime() === b.getTime();
+  if (Array.isArray(a) && Array.isArray(b) && a.length !== b.length) return false;
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length && keys.every(key =>
+    Object.hasOwn(b, key) && sameWorld(Reflect.get(a, key), Reflect.get(b, key)));
+}
+
 export const runFreePaths = <A, W>(
   program: FreeProgram<A>,
   handler: EffectHandler<W>,
@@ -239,7 +262,7 @@ export const runFreePaths = <A, W>(
           const revOrder = [...fwdOrder].reverse();
           const rev = runBranchesSequential(prog.branches, revOrder, handler, curWorld, options, barrierId);
           if (rev.tag === "Err") return rev;
-          if (!rev.value.failed && JSON.stringify(fwd.value.world) !== JSON.stringify(rev.value.world)) {
+          if (!rev.value.failed && !sameWorld(fwd.value.world, rev.value.world)) {
             const ports = Array.from(new Set(fwd.value.trace.map((t) => t.portId))).sort();
             return Err({
               kind: "ParallelRaceDetected",
@@ -331,6 +354,8 @@ export const runFree = <A, W>(
   if (!first) {
     return Err({ kind: "StepLimitExceeded", limit: options.maxSteps ?? 128 });
   }
+  // Only divergent paths need a canonical trace key.
+  if (paths.length === 1) return Ok(first);
   const uniqueKeys = new Set(paths.map(runResultKey));
   if (uniqueKeys.size > 1) {
     const guard = first.pathConditions?.[0] ?? "unknown";

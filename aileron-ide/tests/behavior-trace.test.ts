@@ -1,4 +1,8 @@
+// Copyright (c) 2026 Aileron Technologies SAS
+// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Aileron-Commercial
+
 import { expect, test } from "bun:test";
+import { derivedInputs } from "../src/behavior-ir-v2/browser.ts";
 import { checkOrder, schedules, traceGraph, compareTerminals } from "../src/behavior-trace.ts";
 
 const events = [
@@ -100,4 +104,44 @@ test("replay renumbers events without changing the route, and isolates sibling e
     { key: "audit", pathChanged: false, outcomeChanged: true },
   ]);
   expect(compareTerminals(before, make("b", "missing"))).toHaveLength(1);
+});
+
+/* REQ-BEH-018: Time order alone does not establish a data dependency. */
+test("tracks provenance separately from ordering and joins both checks", () => {
+  const nodes = [
+    { id: "scan", label: "observation", after: [] },
+    { id: "intent", label: "command", after: [] },
+    { id: "plan", label: "proposal", after: [], derivedFrom: ["intent", "scan"] },
+    { id: "power", label: "supply", after: [], derivedFrom: ["plan"] },
+    { id: "pose", label: "geometry", after: [], derivedFrom: ["plan"] },
+    { id: "barrier", label: "clock", after: [] },
+    {
+      id: "out",
+      label: "decision",
+      after: ["barrier"],
+      derivedFrom: ["power", "pose"],
+      terminal: { key: "drive", outcome: "held" },
+    },
+  ];
+  expect([...derivedInputs(nodes, "out")].sort()).toEqual(["intent", "plan", "pose", "power", "scan"]);
+  const trace = traceGraph(context, nodes);
+  expect(trace.complete).toBe(true);
+  expect(trace.edges).toContainEqual({ source: "pose", target: "out", kind: "derived-from" });
+  expect(trace.edges).toContainEqual({ source: "barrier", target: "out", kind: "happens-before" });
+  const timed = nodes.map((n) => ({ ...n, ...context }));
+  expect(checkOrder(timed, { ...context, before: "power", after: "pose" })).toBe("unknown");
+  expect(checkOrder(timed, { ...context, before: "intent", after: "out" })).toBe("observed");
+  const swapped = nodes.map((n) =>
+    n.id === "out" ? { ...n, after: ["power", "pose"], derivedFrom: ["barrier"] } : n,
+  );
+  expect(compareTerminals(trace, traceGraph(context, swapped))).toMatchObject([
+    { pathChanged: true, outcomeChanged: false },
+  ]);
+  expect(
+    traceGraph(
+      context,
+      nodes.map((n) => (n.id === "intent" ? { ...n, derivedFrom: ["out"] } : n)),
+    ).complete,
+  ).toBe(false);
+  expect(traceGraph(context, nodes.slice(1)).complete).toBe(false);
 });

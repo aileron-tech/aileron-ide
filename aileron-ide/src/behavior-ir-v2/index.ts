@@ -13,3 +13,4 @@ export * from "./v2-gate-adapter.ts";
 export * from "./delta-spec.ts";
 export * from "./delta-planner.ts";
 export * from "./delta-session.ts";
+export * from "./control.ts";
