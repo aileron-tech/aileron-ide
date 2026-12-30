@@ -1,0 +1,35 @@
+{
+  "name": "aileron-ide",
+  "version": "0.2.0",
+  "description": "Aileron IDE: local causal runtime, Aileron Solver, zero-CDN Studio UI, ailerond daemon, and pre-write hooks for coding agents and CI",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aileron-tech/aileron-ide.git"
+  },
+  "homepage": "https://aileron-tech.com/aileron-ide",
+  "bin": {
+    "aileron-ide": "./bin/aileron-ide.ts",
+    "aileron-gate": "./aileron-ide/src/behavioral-gate-cli.ts",
+    "aileron-ide-mcp": "./aileron-ide/src/mcp-server.ts"
+  },
+  "files": [
+    "bin/",
+    "aileron-ide/src/",
+    "aileron-ide/web/dist/",
+    "aileron-ide/package.json",
+    "integrations/",
+    "scripts/",
+    "LICENSE",
+    "NOTICE",
+    "COMMERCIAL_LICENSE.md",
+    "README.md"
+  ],
+  "engines": {
+    "bun": ">=1.1.0"
+  },
+  "dependencies": {
+    "typescript": "^5.7.3"
+  }
+}

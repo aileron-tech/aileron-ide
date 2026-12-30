@@ -10,7 +10,7 @@ Aileron IDE pairs a local code graph (`Wingbox`), a deterministic verifier (`Ail
 ```
 Unit tests pass (`1 pass, 0 fail`). `Aileron Solver` blocks the edit before disk (`lost-update-without-cas`, schedule `ABAB`).
 
-**5-min local install (zero cloud):** `./scripts/install-local.sh && ./scripts/init-repo.sh /path/to/repo`  
+**Install via Bun (GitHub Release, zero cloud):** `bun add -g github:aileron-tech/aileron-ide && aileron-ide init /path/to/repo`  
 **Reproducible benchmark:** [benchmarks/reproducible-2026-12](benchmarks/reproducible-2026-12/README.md) (`36/36` vs `7/36`, `0.0%` AVR on Polyglot ArchBench; `4/10` vs `1/10` on SWE-rebench-V2 TS-10).  
 **License:** Core open-source under [`AGPL-3.0-only`](LICENSE); [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md) for proprietary embedding, closed hosted services, enterprise connectors, SSO/RBAC, and compliance packs.
 
@@ -25,16 +25,19 @@ Coding agents write implementations quickly, while human review and unit tests m
 
 Source code stays 100% on your machine or inside your VPC. No telemetry, no external CDN assets, no cloud keys required.
 
-## 5-Minute Local Setup
+## Quick Install (GitHub Releases + Bun)
 
-Prerequisites: `bun >= 1.1` and `wingbox` (`0.32.0`, installed automatically via `uv` or `pipx` by `install-local.sh`).
+Prerequisites: `bun >= 1.1` and `wingbox` (`pipx install wingbox` or Homebrew `aileron-tech/wingbox`).
 
 ```bash
-# 1. Install dependencies and start the local Wingbox daemon
-./scripts/install-local.sh
+# Install globally from GitHub via Bun
+bun add -g github:aileron-tech/aileron-ide
 
-# 2. Initialize any target repository (builds graph, local state, and hook configs)
-./scripts/init-repo.sh /path/to/your/repo
+# Or install directly from the latest GitHub Release archive
+bun add -g https://github.com/aileron-tech/aileron-ide/releases/latest/download/aileron-ide.tgz
+
+# Initialize any target repository (builds graph, local state, and hook configs)
+aileron-ide init /path/to/your/repo
 ```
 
 `init-repo.sh` generates ready-to-use local configurations inside `<repo>/.aileron/integrations/`:

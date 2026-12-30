@@ -1,0 +1,55 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Build zero-CDN Studio UI bundle
+        working-directory: aileron-ide/web
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+
+      - name: Install root runtime dependencies and verify CLI
+        run: |
+          bun install
+          chmod +x bin/aileron-ide.ts aileron-ide/src/behavioral-gate-cli.ts aileron-ide/src/mcp-server.ts scripts/*.sh
+          bun bin/aileron-ide.ts --version
+          bun bin/aileron-ide.ts --help
+
+      - name: Pack release archive and checksums
+        run: |
+          set -euo pipefail
+          mkdir -p dist-release
+          bun pm pack --destination dist-release
+          tgz=$(ls dist-release/aileron-ide-*.tgz | head -n 1)
+          test -s "$tgz"
+          cp "$tgz" dist-release/aileron-ide.tgz
+          (cd dist-release && sha256sum "$(basename "$tgz")" aileron-ide.tgz > SHA256SUMS)
+          ls -la dist-release
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$GITHUB_REF_NAME" \
+            --verify-tag \
+            --generate-notes \
+            --title "Aileron IDE $GITHUB_REF_NAME" \
+            dist-release/*.tgz \
+            dist-release/SHA256SUMS
