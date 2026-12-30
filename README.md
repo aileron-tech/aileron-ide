@@ -103,7 +103,7 @@ bun src/twin-ui-server.ts --port 4318
 ## Licensing and Contributions
 
 - **Open Source (`AGPL-3.0-only`)**: Free to run, inspect, modify, and self-host under the GNU Affero General Public License v3.0 only. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
-- **Commercial License**: Required for closed-source embedding, proprietary hosted services without AGPL-3.0 Section 13 source disclosure, or enterprise extensions (industrial connectors `OPC-UA`/`PLC`/`SAP/PLM`, `SSO/RBAC`, signed compliance attestations, hosted router control plane, SLA support). See [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md) or email `ceo@aileron-tech.fr`.
+- **Commercial License**: Required for closed-source embedding, proprietary hosted services without AGPL-3.0 Section 13 source disclosure, or enterprise extensions (industrial connectors `OPC-UA`/`PLC`/`SAP/PLM`, `SSO/RBAC`, signed compliance attestations, SLA support). See [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md) or email `contact@aileron-tech.fr`.
 - **Contributions**: Every pull request requires accepting the Contributor License Agreement in [CLA.md](CLA.md) so Aileron Technologies SAS retains full dual-licensing rights.
 
 ## Documentation

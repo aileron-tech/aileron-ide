@@ -19,7 +19,6 @@ A separate commercial license from Aileron Technologies SAS is required if you:
 - Operate a modified version as a hosted or internal network service without providing Corresponding Source under AGPL-3.0 Section 13.
 - Require commercial warranties, indemnification, priority support SLAs, or patent/IP assurances outside AGPL-3.0.
 - Deploy proprietary enterprise extensions maintained separately by Aileron Technologies SAS, including:
-  - Hosted Proven Code Router billing and control plane
   - Industrial and enterprise connectors (`OPC-UA`, `PLC`, `SAP/PLM`)
   - Enterprise identity and access management (`SSO/RBAC`)
   - Signed compliance attestations and audit packs
@@ -29,5 +28,5 @@ A separate commercial license from Aileron Technologies SAS is required if you:
 To request a commercial license, enterprise deployment terms, or a scoped on-premise evaluation:
 
 - Licensor: Aileron Technologies SAS, Aix-en-Provence, France
-- Email: `ceo@aileron-tech.fr`
+- Email: `contact@aileron-tech.fr` / `ceo@aileron-tech.fr`
 - Web: https://aileron-tech.com
